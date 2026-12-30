@@ -1,6 +1,8 @@
 # Quantitative Basic Reduction for the Genus-Four Family y^5 = x(x-1)(x-t)
 
-Preprint v1.0.0, December 30, 2026.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775453.svg)](https://doi.org/10.5281/zenodo.25775453)
+
+Preprint v1.0.0, December 30, 2026. Concept DOI: `10.5281/zenodo.25775453` (`v1.0.0`: `10.5281/zenodo.25775454`).
 
 **Sole responsible author** omoriray
 
