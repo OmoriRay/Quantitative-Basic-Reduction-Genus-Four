@@ -5,6 +5,7 @@
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{corollary}{Corollary}[theorem]
+\newtheorem*{conditional}{Conditional corollary}
 \newtheorem{lemma}{Lemma}[section]
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
@@ -31,25 +32,27 @@
 \setcounter{tocdepth}{1}
 \title[Quantitative basic reduction in genus four]{Quantitative Basic Reduction for the Genus-Four Family $y^5 = x(x-1)(x-t)$}
 \author{omoriray}
-\date{December 30, 2026 (v1.0.0)}
+\date{December 30, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11G10, 11G18. Secondary 11M41, 11N36, 14H40}
 \keywords{Basic reduction, cyclic covers, CM cycles, quaternion orders, Hecke characters}
 \begin{document}
 \begin{abstract}
-We count primes at which the Jacobian of a cyclic quintic cover of the line
-has basic reduction. Theorem D gives our strongest unconditional bound
-for non-CM algebraic moduli with a real conjugate below $27/4$.
-It subsumes the bounds of Theorem A and Corollary A.1. Theorem A
-avoids $5$-adic concentration, and A.1 identifies the rational
-singular stable reduction criterion $v_5(J)\le2$. Theorem B gives
-an independent single-prime argument free of Siegel's theorem.
-Theorem C determines the canonical CM orbit, arc midpoint and
-discriminant of the common lattice controlling collisions. Examples
-show the limits of stronger contact and splitting criteria.
+For a non-CM algebraic modulus with a real conjugate below $27/4$,
+we prove an unconditional lower bound $\exp(c\log_2 x/(\log_3 x)^2)$
+for the number of good basic
+primes of the genus-four cyclic quintic family over $\Q(\sqrt5,J)$.
+The primes have relative residue degree one over $\Q(\sqrt5)$
+and $4J-27$ is nonsquare in their residue fields. Theorem A uses
+composite CM cycles. Theorem B gives an independent single-prime
+bound in the same range without Siegel's theorem. Theorem C determines
+the canonical orbit, arc midpoint and exact lattice discriminant.
+For rational moduli these primes satisfy $p\equiv\pm1\bmod5$.
+We prove a linear $5$-adic depth estimate and give a separate
+improvement under Hecke GRH.
 \end{abstract}
 \maketitle
 \tableofcontents
-\section{Statements and conventions}
+\section{Statements and conventions}\label{statements}
 Let $C_t$ denote the smooth completion of the curve in the title,
 $t\ne0,1$, and put
 \[
@@ -60,18 +63,6 @@ Changing to a fixed form over that field affects good reduction at
 only finitely many primes and preserves the geometric Newton polygon.
 Basic means that each local block for the cyclotomic action is isoclinic.
 In one residue class this allows ordinary slopes. CM refers to the Jacobian.
-
-Theorem~\ref{extension} gives the strongest unconditional estimate.
-It strictly extends the scope of the numerical bounds in
-Theorem~\ref{main} and Corollary~\ref{rational}. The direct proof
-of Theorem~\ref{main} avoids $5$-adic concentration. The corollary
-records the rational criterion $v_5(J)\le2$ for singular stable
-reduction. Theorem~\ref{single} gives an independent single-prime
-route without Siegel's theorem. Extending that route by norm products
-would require new counts for ramified contacts and the dropped prime
-over $k(J)$. Theorem~\ref{common} supplies the canonical orbit,
-midpoint and exact lattice discriminant. The accompanying
-counterexamples delimit the contact and splitting rules.
 
 \subsection*{Notation table}
 \begin{center}\small
@@ -88,35 +79,46 @@ $Y=\log x,\ V=\log Y$ & auxiliary scale and its logarithm
 \end{center}
 Valuations are normalized to have value group $\Z$ in the indicated
 local field. Write $\gg0$ for total positivity and $\log_i$ for the
-$i$-fold natural logarithm. Let $B_J(x,S)$ count good basic primes of
-$k$ outside a fixed finite set $S$ with $Nv\le x$.
-
-\begin{theorem}\label{main}
-Suppose $J\in k$, $27/4-J\gg0$, $v_w(J)<5$, and $C_t$ is non-CM.
-For all sufficiently large $x$,
+$i$-fold natural logarithm. Throughout the two counts let $J$ be
+algebraic and non-CM with at least one real conjugate below $27/4$.
+Put $M'=k(J)$ and fix a finite set $S$ of primes of $k$.
+Let $B_J(x,S)$ count good basic primes $W$ of $M'$ with
 \[
- B_J(x,S)\ge \exp\{c_0\log_2 x/(\log_3 x)^2\}
+ v=W\cap O\notin S,\quad NW\le x,\quad f(W/v)=1,\quad
+ 4J-27\in\kappa(W)^\times\setminus\kappa(W)^{\times2},
 \]
-with an absolute effective $c_0>0$. The same holds for distinct underlying
-rational primes after decreasing $c_0$.
-\end{theorem}
-\begin{corollary}\label{rational}
-This holds for every non-CM rational modulus $J<27/4$ with singular
-stable reduction at 5, equivalently $v_5(J)\le2$, without any restriction
-on the parity of $v_5(J-27/4)$.
-\end{corollary}
-This quantifies the non-CM rational case of \cite[Theorem 1.1]{LMPT}.
-We use that preprint only for comparison. The condition concerns the
-modulus since $4J-27=((t+1)(2t-1)(t-2)/(t(t-1)))^2$.
-We do not compute $x_0(J,S)$ numerically. In particular the fixed-curve
-height comparison and the separation of real thresholds affect it.
+where $\kappa(W)$ is the residue field.
 
-\begin{theorem}\label{single}
-Under the hypotheses of Theorem~\ref{main}, maximal-order cycles with
-$(q)$ prime and $Y\le Nq\le2Y$ alone yield $\gg_{J,S}V/\log V$
-distinct good basic primes outside $S$ up to $x$. We count odd inert
-contacts and allow one ramified output per auxiliary ideal.
+\begin{theorem}\label{extension}
+For all sufficiently large $x$ and an absolute effective $c_0>0$,
+\[
+ B_J(x,S)\ge \exp\{c_0\log_2 x/(\log_3 x)^2\}.
+\]
 \end{theorem}
+\begin{theorem}\label{single}
+Maximal-order cycles with $(q)$ prime and $Y\le Nq\le2Y$ alone give
+$B_J(x,S)\gg_{J,S}V/\log V$, without Siegel's theorem.
+\end{theorem}
+Both bounds hold for distinct underlying rational primes, decreasing
+$c_0$ if necessary, since the multiplicity is at most $[M':\Q]$.
+For rational $J$ a nonsquare cannot come from $\F_p$ in $\F_{p^2}$,
+so outside finitely many primes
+$p\equiv\pm1\bmod5$ and $\left(\frac{4J-27}{p}\right)=-1$.
+Over a field containing $t$ the identity
+\[
+ 4J-27=\left(\frac{(t+1)(2t-1)(t-2)}{t(t-1)}\right)^2
+\]
+precludes this nonsquare condition. Geometric basicness persists
+under extension, but residue degrees and norms can increase.
+
+\noindent\textbf{Direct special case.}
+For $J\in k$, $27/4-J\gg0$ and $v_w(J)<5$, Sections~\ref{amp}
+and~\ref{one} give both bounds without concentration. For rational
+$J<27/4$ the local condition is equivalent to $v_5(J)\le2$, precisely
+singular stable reduction at 5 (Section~\ref{local}). This quantifies
+the non-CM rational case of \cite[Theorem 1.1]{LMPT}, used only for
+comparison. Neither bound for rational $J$ requires a parity hypothesis on
+$v_5(J-27/4)$. We do not compute the threshold $x_0(J,S)$.
 \begin{theorem}\label{common}
 For the cycles $\lambda=aq$ constructed in Section~\ref{cycles}, with
 $t$ fixed prime factors in $a$ and one variable factor $q$, the two
@@ -127,9 +129,10 @@ conjugation $\iota$ at that root,
  k(\beta_0)=H_K^{\langle\iota\rangle}.
 \]
 Every root field over $k$ contains the square roots of all fixed factors.
-The arc midpoint has $J=-625/32$. At each odd inert output over $p>5$
-one rank-two $O$-lattice contains all the corresponding specialized
-generators. For these optimal witnesses split at $2$, its trace
+The arc midpoint has $J=-625/32$. For each fixed target
+reduction at $W/v$ with $f(W/v)=1$ over $p>5$, one rank-two
+$O$-lattice contains the specialized generators of all selected
+linear inert contacts with $Y\le Nq\le2Y$, when any occur. For these optimal witnesses split at $2$, its trace
 discriminant and norm covolume are
 \[
  \mathfrak d=(4w\pi_v),\qquad
@@ -141,14 +144,19 @@ in the indicated interval contribute there.
 Here and below $\mathfrak d$ denotes an ideal. Sections~\ref{geometry}--\ref{examples}
 prove Theorem~\ref{common} and give counterexamples to stronger contact
 and splitting rules. The two counts then use separate exclusion arguments.
-Neither count invokes the following extension.
-\begin{theorem}\label{extension}
-Theorem~\ref{main} holds over $k(J)$ for any non-CM algebraic
-$J\ne0,27/4$ having at least one real embedding below $27/4$.
-In particular it includes all such rational moduli, even with potentially
-good reduction at 5. For $J\in k$ with $27/4-J\gg0$ the single-prime
-bound also survives removal of the condition at 5.
-\end{theorem}
+Section~\ref{wild} completes both arguments over $M'$.
+\subsection*{Related work}
+Li--Mantovan--Pries--Tang \cite{LMPT} developed the triangle and
+real CM geometry for this family and proved qualitative infinitude
+in restricted cases. Our quantitative argument uses composite
+cycles, controls repeated primes, and treats the wild place even
+for potentially good reduction. Chen's Mumford examples
+\cite[Theorem 1.3]{Chen1} use totally real cubic fields.
+In \cite[Theorems 1.1 and 6.1]{Chen2} the quaternion algebra
+splits at every finite place, and the quantitative supersingular
+estimate assumes Hecke GRH. Here $B_0$ ramifies at $w$, and basic
+reduction need not be supersingular.
+
 % BEGIN_DISCLOSURE
 \subsection*{Methodology and AI Assistance Disclosure}
 omoriray directed the research and bears sole responsibility for the
@@ -416,7 +424,7 @@ $w,3,w$. Thus there are precisely $2^t$ real roots on each side.
 
 \subsection{Identifying the coordinate over the reflex field}
 Apply the canonical model theorem and special point reciprocity
-\cite{Deligne} to $\mathrm{Res}_{k/\Q}PB_0^\times$, with the two
+\cite[2.2.5, Theorem 2.7.20 and Corollary 2.7.21]{Deligne} to $\mathrm{Res}_{k/\Q}PB_0^\times$, with the two
 half-planes at the active place, trivial datum at the compact place
 and level $U$ the finite projective normalizer of $\OO$.
 The cocharacter class marks exactly the active embedding, giving
@@ -438,17 +446,25 @@ is projectively $\diag(1,-1)$. Conversely an integral isometry
 normalizes the skew space and its integral intersection. Skolem--Noether
 and $B_0\otimes_k F=M_2(F)$ identify it projectively with a positive
 normalizer since the residual centralizer is scalar. Thus the group
-is exactly $\Gamma$. A sufficiently small torsion-free normal level
-gives a cover over $k$ with three different geometric branch indices
-$10,3,2$. Each branch point is therefore $k$-rational. The unique
+is exactly $\Gamma$. Take a neat normal open subgroup of $U$.
+Functoriality of canonical models gives the finite level map over
+$k$, even if its source is disconnected. On each complex component
+the source stabilizers are trivial, so the ramification indices
+are the orders of the effective target stabilizers. The branch
+indices $10,3,2$ distinguish the three points over $k$. The target
+has geometric genus zero and a rational point, hence is $\mathbf P^1_k$. The unique
 coordinate sending them to $\infty,0,27/4$ is the analytic $J$ above.
 
 At an optimal embedding write the point as $[x,1]$. The torus is
 $\mathrm{Res}_{k/\Q}(K^\times/k^\times)$ with cocharacter
 $(z,1)$ modulo the diagonal at the active place and trivial elsewhere.
 Its Galois stabilizer fixes the selected embedding of $K$, so
-the special reflex field is $K$. Multiplying the conjugate cocharacters
-over the embeddings gives the natural idele projection or its inverse.
+the special reflex field is $K$. On splitting the source
+$\mathrm{Res}_{K/\Q}\mathbf G_m$, each embedding contributes its
+conjugate cocharacter. The two above each embedding of $k$ thus
+send $(a_1,a_2)$ to $[(a_1,a_2)]$ in the corresponding quotient.
+Hence the reflex norm on finite ideles is projection modulo
+$\widehat k^\times$, up to inversion by the Artin convention.
 The rational stabilizer is the torus since the active stabilizer is
 the rotation group. At split algebra places a stable lattice is an
 invertible fractional local $O_K$-ideal, with homothety stabilizer
@@ -461,9 +477,14 @@ $K_w^\times$ by unramifiedness. Reciprocity therefore acts through
 faithfully and transitively on the torus orbit since $h_k=1$.
 Every other embedding can be brought to the chosen one by rational
 conjugacy, reversing its sign first to match the active orientation.
-In the resulting $[x,g]$ each split component lattice is an
-$O_{K,v}$-ideal, so $g_v\in K_v^\times U_v$ projectively, automatic
-at $w$. Conversely these translates preserve optimality and can be
+In the resulting $[x,g]$ identify the local two-space at each
+split algebra place with the regular $K_v$-module (in the product
+case each idempotent has rank one). Both the reference lattice
+and its $g_v$-translate are stable under $O_{K,v}$. Over a DVR
+or a product of DVRs these fractional ideals differ by a generator
+in $K_v^\times$, a unit almost everywhere. Thus projectively
+$g_v\in K_v^\times U_v$, automatic at $w$. Conversely these
+translates preserve optimality and can be
 returned to level representative 1 by connectedness. This proves
 there is precisely one orbit.
 
@@ -518,7 +539,7 @@ point blowups add only rational curves \cite{Lipman}. The genus budget
 forces a tree and stability removes all possible rational tails or
 chains. Since a collision gives $\nu(J)<0$ and otherwise
 $\nu(J)=3m$, the dividing value is $5/2$. This proves the equivalence
-in Corollary~\ref{rational}, since $v_w=2\nu$ on $k$.
+for rational targets stated in Section~\ref{statements}, since $v_w=2\nu$ on $k$.
 
 In the second case the marked factors are isomorphic over the residue
 closure. Normalize both equations to $(Y')^5-Y'=Z^2$ and conjugate
@@ -534,8 +555,9 @@ $\lambda\equiv\pm2\bmod w$. Every root is integral at $w$ and hence
 $v_w(P_\lambda(j))=n_\lambda v_w(j)$ for $v_w(j)<0$.
 
 \subsection{Denominators and ramification}
-Enlarge $S$ by the primes over $2,3,5$, bad primes and zeros and
-poles of $j,j-c$. Auxiliary ideals avoid $S$. For each local root
+Enlarge $S$ by primes over $2,3,5$ and below all bad primes,
+zeros and poles of $j,j-c$ in $M'$. Auxiliary ideals avoid $S$.
+First take $j\in k$ in the local product formulas. For each local root
 orbit put $D=k_v(\beta)$, with indices $e_D,f_D$ relative to $k_v$.
 The projection formula for local Hilbert symbols (cup product
 followed by the local invariant) gives
@@ -577,16 +599,18 @@ change since any branch collision gives a pole. Inertia negating
 $s$ acts by a marked automorphism whose affine permutation has even
 order, the kernel having order five. Centering the three roots
 makes the group cyclic and an involution forces the set
-$\{0,\pm d'\}$. Hence $\beta\equiv c$. For even $e_D$ the extension
-becomes unramified or trivial. In the absence of any root reducing to
-the target at this prime we conclude
+$\{0,\pm d'\}$. Hence $\beta\equiv c$.
+
+For $a=1$ the unique prime of $K$ over $(q)$ is
+$(\sqrt{-q})$, by squaring ideals. It splits completely in $H_K/K$
+by principality. Thus every completion of $H_K$ there is $K_{(q)}$.
+For $e_D=1$ we have $D=k_v$ and $\beta\equiv c$, so
+$(j-\beta)/(j-c)$ is a principal unit. For $e_D=2$ we have
+$D=K_v$ and the symbol is trivial even at a contact. Since the
+number of linear terms has parity $n_q$, this proves unconditionally
 \begin{equation}\label{ram}
- \chi_v(P_\lambda(j))=\chi_v(j-c)^{n_\lambda}.
+ \chi_v(P_q(j))=\chi_v(j-c)^{n_q}\qquad(v=(q)).
 \end{equation}
-Indeed negative valuations contribute trivially by Lemma~\ref{den}.
-On units the ramified character is the residue symbol, so odd $e_D$
-contributes $\chi_v(j-c)^{f_D}$ and $\sum e_D f_D=n_\lambda$.
-For a single prime a contact here gives the ramified output directly.
 
 For composites designate one of the $t$ factors by $r_0$ and require
 \begin{equation}\label{neighbors}
@@ -617,17 +641,26 @@ is the absolute norm of the denominator ideal. Multiplication preserves
 all symbols and makes any odd valuation positive.
 
 For $a=1$, $n_q$ is odd by the unique real root. Make every prime
-of $S$ away from $2,w$ split. Unless there is a ramified contact,
-apply reciprocity to $(j-c)P_q(j)$ using \eqref{ram}. The factor
-$j-c$ is totally negative and a unit outside $S$. The required sign
-of $N_{k/\Q}P_q(j)$ is therefore
+of $S$ away from $2,w$ split. Write $N=N_{M'/k}$ on target
+elements and $N_{\rm abs}=N_{M'/\Q}$ (signed). Put
+$U_\lambda=N(P_\lambda(j))$. Apply reciprocity to $U_q N(j-c)$.
+At $(q)$ the linear terms above still agree with $j-c$ modulo
+principal units after base change, and the quadratic terms still
+contain $K_v$ in each component. Thus \eqref{ram} cancels the
+correction by norm projection. Outside $S$ the correction is a unit.
+Using $v_w(U_q)\equiv v_w(N(j))\pmod2$ (immediate in the direct
+case, proved generally in Section~\ref{wild}), an odd inert valuation
+is forced by
 \begin{equation}\label{singleSign}
- -(-1)^{v_w(j)+v_w(j-c)} .
+ \sgn N_{k/\Q}U_q=
+ -\sgn N_{\rm abs}(j-c)\,(-1)^{v_w(N(j))+v_w(N(j-c))}.
 \end{equation}
 For example $j=c-w^{-4}$ gives valuations $-5,-4$ and requires
 positive sign. Rational $J$ gives two odd valuations. In comparing
 with \cite[Remark 10.3]{LMPT}, scaling subtracts five from
-$v_w(J-27/4)$, reversing parity. Neither count imposes that parity.
+$v_w(J-27/4)$, reversing parity. In particular the parity clause in their Theorem 10.2 does
+not follow for rational moduli from that remark. This observation
+concerns the conversion of hypotheses. Neither count imposes that parity.
 
 \section{Reduction and a common lattice}\label{lattice}
 At a positive contact outside $S$ the two cubic models have identical
@@ -676,9 +709,42 @@ $p=Nq\equiv4\bmod5$ and inertia joins both signs, giving two hits
 in four and basic reduction. Indeed centrality of the Newton
 cocharacter means scalar slopes in each geometric rank-two block.
 The table also clarifies the biquadratic splitting issue in
-\cite{LMPT}. An unramified decomposition group is cyclic, so two
+\cite[proof of Proposition 3.15]{LMPT}. An unramified decomposition group is cyclic, so two
 inert quadratic restrictions give two degree-two branches.
 
+\subsection{The branch permutation}
+Work first with any auxiliary root over $D_0=k(\beta)$.
+For its Jacobian $A$ the group $A[1-\zeta]$ has order
+$5^2$ by the rank-two $F$-module structure. It is generated by
+$D_i=[P_i-P_\infty]$ for the three finite ramification points
+$P_i$ over $x_i$, since the deck group fixes each $P_i$ and
+$P_\infty$ and the following calculation gives rank two.
+Indeed $\operatorname{div}(x-x_i)=5(P_i-P_\infty)$, and $y$ gives $\sum D_i=0$. If a divisor
+supported on these four points is principal, its function is a deck
+eigenfunction since its translates have the same divisor. It has
+form $y^m g(x)$, so its three finite orders are congruent modulo
+five. This proves the assertion and identifies the Galois module
+with $\F_5^3/\F_5(1,1,1)$.
+
+The matrix of $s$ on this space has irreducible polynomial
+$X^2+\lambda$ since $\lambda\bmod w=\pm2$. Galois over $D_0$
+conjugates $s$ by the character of $\sqrt{-\lambda}$.
+An even branch permutation has odd order and cannot negate $s$.
+A transposition has distinct eigenlines over $\F_5$ and cannot
+commute with $s$. Thus the character is the permutation sign.
+Since $108z^2(z-1)=(54z)^2/(4J_\beta-27)$, this proves
+\[
+ 4J_\beta-27\in-\lambda D_0^{\times2},\qquad
+ D_0(\sqrt{4J_\beta-27})=H_K
+\]
+by \eqref{orbit} and normality. At an inert odd contact the
+selected odd orbit is linear by the reflection action. Thus
+$D_0$ embeds locally in $k_v$, Frobenius negates $s$, and the
+unit $4J_\beta-27$ is nonsquare modulo $v$.
+The identical smooth cubic reduction transfers this
+condition to $4J-27$ at every such contact with $f(W/v)=1$.
+Specialization of $s$ is Frobenius equivariant there since the
+two residue fields agree.
 \subsection{The rational algebra}
 For a geometric basic fiber $A_v$ put $C=\End^0_{O_F}(A_v)$.
 Over a finite field defining all endomorphisms write $\pi$ for
@@ -706,13 +772,47 @@ The standard involution $x\mapsto\trd(x)-x$ commutes with Rosati.
 Their composite is a semilinear automorphism with fixed algebra $B$.
 Galois descent gives $C=B\otimes_k F$ and $B^0$ consists of the
 trace-zero skew-adjoint elements. Positivity makes $B$ definite at
-both real places. Away from $p$ polarized Tate specialization identifies
-the intersection $\mathcal R=B\cap\End(A_v)$ locally with the maximal
-order of Section~\ref{geometry}. Indeed integrality is equivalent to
-preserving the Tate lattice, since killing $\ell^n$-torsion gives
-factorization through multiplication by $\ell^n$. The same saturation
-argument with Dieudonn\'e theory on $A_v[p^n]$ works at $p$, using
-approximation modulo $p^n$ for completed endomorphisms.
+both real places.
+
+\subsection{A coarse collision bound}
+Fix one such $W/v$ and its polarized reduction. Restrict to the
+selected linear inert contacts there and put $\mathcal R=B\cap\End(A_v)$.
+Arithmetic Frobenius preserves both involutions, fixes $k$ and
+acts on $B$ by $\Ad(b)$ by Skolem--Noether. The linear orbit
+above gives $\Ad(b)s=-s$ for every witness. With one hit,
+$s^{-1}bs=-b$ implies $\trd b=0$. Thus all hits lie in the
+plane perpendicular to $1,b$ for the reduced norm pairing.
+The integral intersection is an $O$-lattice, and reduced traces
+and norms are integral by integrality of endomorphisms.
+
+For distinct moving ideals the witnesses are independent since
+their norm ratio is not a square. Put
+$\Delta=4\lambda_1\lambda_2-\trd(s_1s_2)^2\gg0$.
+The commutator $[s_1,s_2]$ squares to $-\Delta$ and kills an
+active one-dimensional Lie eigenspace since both maps act there
+by scalars. As $O$ acts there through $v$, we have $v\mid\Delta$.
+Modulo each $(r_i)$ the binary norm on the plane lattice either
+vanishes identically or has zeros covered by at most two lines
+(use any line for the origin alone). In the first case impose no
+condition. Within each of at most $2^t$ resulting classes the
+polar pairing vanishes modulo every $(r_i)$, so
+$a\mid\trd(s_1s_2)$ and $(a)^2v\mid(\Delta)$.
+The product of the two real angle sines in absolute value is
+$\sqrt{N\Delta}/(4\sqrt{N\lambda_1 N\lambda_2})\ge\sqrt{Nv}/(8Y)$.
+Packing on the first projective circle of length $\pi$ gives
+$O(2^t(1+Y/\sqrt{Nv}))$ hits independently of maximality.
+
+\subsection{Saturation and inactive orders}
+For any prime $\ell$, if $\ell^{-n}x$ with
+$x\in\End(A_v)\otimes\Z_\ell$ preserves the integral Tate lattice
+(or the Dieudonn\'e lattice for $\ell=p$), then $x$ kills
+$A_v[\ell^n]$, by finite Dieudonn\'e faithfulness at $p$.
+Choose an actual endomorphism congruent to $x$ modulo $\ell^n$.
+It kills the same subgroup scheme and hence factors through
+$[\ell^n]$, proving divisibility in the completed order.
+Intersection with $B$ commutes with completion by flatness.
+Away from $p$ polarized Tate specialization therefore identifies
+$\mathcal R$ locally with the maximal order of Section~\ref{geometry}.
 
 At the inactive place when $p\equiv1$ the two dual blocks are
 multiplicative and etale. Arbitrary integral matrices on one determine
@@ -740,21 +840,10 @@ by parity of ramification, since in the degree-two rows there is
 only one prime above $p$.
 
 \subsection{Odd descent and the active order}
-Arithmetic Frobenius at $v$ preserves $B$ and $\mathcal R$ and fixes
-$k$, hence acts by $\Ad(b)$ of finite order by Skolem--Noether and
-finite definition of endomorphisms. This chooses a representative in
-$B$ even when Frobenius acts nontrivially on $F$. At an inert odd
-contact, specialization gives $\Ad(b)^{f_D}s=-s$ since $f_D$ is odd.
+Recall that $bs=-sb$ by linearity of the local orbit.
 In the unique maximal order of $B_v$, $s$ generates the quadratic
 residue field modulo the radical. Units act trivially there and a
 uniformizer acts by conjugation. Thus $v(\nrd b)$ is odd.
-If $\xi$ is the eigenvalue ratio, then
-$(\trd b)^2/\nrd b=2+\xi+\xi^{-1}\in k$ and $\xi$ is a root of
-unity of degree at most four. Its order lies in
-$1,2,3,4,5,6,8,10,12$. Except for order two, $1+\xi$ has norm
-supported on $2,3,5$ by evaluating the cyclotomic polynomial at
-$-1$. A nonzero left side has odd valuation, impossible for $p>5$.
-Hence $\trd b=0$ and odd descent gives $bs=-sb$.
 At $w$ the same residue action gives odd valuation. At every
 remaining place normalization of a split maximal order gives even
 valuation by lattice homothety. Narrow principality and square
@@ -772,9 +861,14 @@ there. The one-step index cycles for $p=1,4,2,3\bmod5$ are
 $(1)(4),(1\,4),(1\,2\,4\,3),(1\,3\,4\,2)$ on the relevant indices.
 After $f_v$ steps the sign reverses and the index is $i$ or $\bar i$.
 Each step on a line has index zero or one since $pM\subset\mathcal F M$.
-The sum over signs is the target Hodge multiplicity or its complement.
-Exactly one target is active in each such path, even starting at
-2 or 3 when $f_v=2$. Thus $|e_{i,+}-e_{i,-}|=1$. Commutation gives
+Indeed the length of the target block modulo the incoming image
+is the sum of the two indices. By the Dieudonn\'e description of
+Lie this is the Hodge multiplicity (or its complement under duality).
+Thus active targets have indices $0,1$ in some order, inactive
+targets two equal indices. In the four-cycles every pair of successive
+targets contains exactly one of $1,4$ and in the shorter cycles
+every target is active. Adding along the two paths, which always
+have opposite signs, gives $|e_{i,+}-e_{i,-}|=1$. Commutation gives
 \[
  h_{i,+}+e_{i,-}=e_{i,+}+h_{i,-},\qquad
  h_{i,\pm}=(1\pm(e_{i,+}-e_{i,-}))/2\in\{0,1\}.
@@ -801,11 +895,14 @@ with $b$ (scale the inert generator locally). The bases $1,b$ and
 $i_0,i_0 b$ both have discriminant valuation one. Thus only $2$ could divide
 the index. There $(1+s)/2$ generates $O_{K,2}\simeq O_2\times O_2$.
 The two primitive orthogonal idempotents split the underlying rank-two lattice
-into two lines exchanged by $b$ since $bs=-sb$. As $b^2=-w\pi_v$
-is a unit, in an adapted integral basis
+into two lines exchanged by $b$ since $bs=-sb$. Indeed $b$
+normalizes $M_2(O_2)$, hence is a scalar times an integral unit.
+Its unit determinant forces the scalar to be a unit, so in an
+adapted integral basis
 $b=\left(\begin{smallmatrix}0&a'\\c'&0\end{smallmatrix}\right)$
-with $a',c'\in O_2^\times$. Thus $x+yb\in M_2(O_2)$ forces
-$x,y\in O_2$, proving $S_{b,2}=O_2[b]$ and $\fr d=(4w\pi_v)$.
+with $a',c'\in O_2^\times$. Reading a diagonal and an off-diagonal
+entry of $x+yb\in M_2(O_2)$ gives $x,y\in O_2$ without division
+by two. Thus $S_{b,2}=O_2[b]$ and $\fr d=(4w\pi_v)$.
 Rational trace multiplies the norm determinant by $5^2$ using
 $1,u$ twice. The norm metric halves the pairing in dimension four, so
 \[
@@ -937,12 +1034,13 @@ $K_v$. The first condition of \eqref{neighbors} fails here.
 
 \section{Degree and height}\label{height}
 Use $X=N\lambda$ and write $h_{\rm W}$ for absolute logarithmic
-Weil height. By \eqref{orbit}, $|d_K|=25X$ and Minkowski's bound,
-$n_\lambda\ll\sqrt X\log^3(2X)$. Indeed each class has an ideal of
-norm $O(\sqrt X)$ and the four local Euler factors give at most
-$d_4(n)$ ideals of norm $n$. Summing over three divisors gives
-the stated logarithms. This equality of degree and class number
-concerns the auxiliary CM orbit even when the target is non-CM.
+Weil height. By \eqref{orbit}, $|d_K|=25X$ and $n_\lambda=h_K$. The analytic
+class number formula applied to $\zeta_K/\zeta_k$ gives
+$h_K\asymp\sqrt X L(1,K/k)$ with absolute constants. Indeed the
+number of roots of unity is bounded in degree four, and every CM
+unit divided by its conjugate is a root of unity by Kronecker.
+Thus modulo torsion its square comes from $k$, giving index at
+most two on the rank-one free parts and comparable regulators.
 
 With $E^+=k(\sqrt{w\lambda})$, biquadratic factorization gives
 $L(s,E/E^+)=L(s,F/k)L(s,K/k)$ for finite parts.
@@ -955,42 +1053,57 @@ $\Re(1+1/H'-\rho)^{-1}$ by $O(H')$ using Stirling and the absolute
 Euler bound. Moving to any real point in $[1,1+1/H']$ increases
 each summand at most a bounded factor by the zero-free region at
 height at most one and direct denominator comparison elsewhere.
-Thus $|L'/L(1,K/k)|\ll H'$ effectively. The functional equation
-gives the same bound at zero since the character is odd at both
-real places.
+Hence $|L'/L|\ll H'$ effectively on this interval. At its right
+endpoint the Euler product is bounded above by $\zeta_k(1+1/H')\ll H'$.
+Integrating gives $L(1,K/k)\ll H'$ and $h_K\ll\sqrt X H'$. Since the character is odd at both
+real places, logarithmic differentiation of the functional equation
+gives $|(L'/L)(0,K/k)|\ll H'$ (the gamma terms are regular).
 
 The discriminant is $|d_E|=125^2 X^2$ by coprimality. The averaged
 Colmez formula \cite[Theorem 1.1]{YZ} bounds the mean stable Faltings
 height over the sixteen types by $O(H')$ since its variable terms
 are the logarithmic derivative at zero and a logarithmic discriminant
-ratio. The uniform lower bound in fixed dimension
-(by \cite[Theorem 1.1 and Remark 1.2]{Pazuki}, the height is
-$2h_\Theta+O(\log(2+h_\Theta))$ at fixed even level)
-then bounds each height above by $O(H')$. The required action is
-by the full ring $O_E$. At a fixed sufficiently high even theta
-level, \cite[Corollary 1.3]{Pazuki} gives
+ratio. Bost's lower bound \cite[(2.2)]{vK} gives
+$h_{\rm Fal}\ge-C_4$ for every abelian fourfold, allowing a fixed
+normalization shift and requiring no principal polarization.
+Thus each type has height at most sixteen times the mean plus
+$15C_4$, hence $O(H')$. The action is by the full ring $O_E$.
+For our principally polarized Jacobians at fixed sufficiently high
+even theta level, \cite[Corollary 1.3]{Pazuki} gives
 $h_\Theta\ll1+\max(0,h_{\rm Fal})$. On the normalization of a
 finite level cover of the parameter curve the theta map is nonconstant
 by the theta embedding and Torelli. It and the $J$ map extend to
 the complete curve by properness. A sufficiently large multiple
 of the theta hyperplane pullback minus the pole divisor of $J$ has
 positive degree, hence height bounded below by ampleness. Functoriality
-gives $h_{\rm W}(\beta)\ll1+h_\Theta$. Consequently
+gives $h_{\rm W}(\beta)\ll1+h_\Theta$. Consequently for $j\in k$ we have
 \begin{equation}\label{heights}
 \begin{aligned}
  \sum_\beta(h_{\rm W}(\beta)+h_{\rm W}(j)+\log2)
- &\ll_j \sqrt X\log^4(3X),\\
+ &\ll_j \sqrt X\log^2(3X),\\
  h_{\rm W}(P_\lambda(j))+h_{\rm W}(W_\lambda)
- +|\log|N_{k/\Q}P_\lambda(j)||&\ll_{j,\epsilon} X^{1/2+\epsilon}.
+ +|\log|N_{k/\Q}P_\lambda(j)||&\ll_j\sqrt X\log^2(3X).
 \end{aligned}
 \end{equation}
 Indeed the polynomial height here is the height of its value, bounded
 by the first sum, and $\log d_\lambda\le2h_{\rm W}(P_\lambda(j))$.
-Even before cancellation each positive local contribution to
-\eqref{product}, weighted by $\log Nv$, is bounded by twice the
-sum by the product formula in each root field. Thus $Na\le Y^{.01}$
+For arbitrary $j\in M'$ the first bound still holds. Write
+$M'\otimes_k k(\beta_0)=\prod_i F_i$ and let $z_i$ be the image
+of $j\otimes1-1\otimes\beta_0$. Before cancellation we have
+\[
+ \begin{aligned}
+ \sum_i\sum_{\fr p\subset\OO_{F_i}}
+ \max(0,v_{\fr p}(z_i))\log N\fr p
+ &\le\sum_i[F_i:\Q]h_{\rm W}(z_i)\\
+ &\le 2[M':k]\sum_\beta
+ (h_{\rm W}(j)+h_{\rm W}(\beta)+\log2).
+ \end{aligned}
+\]
+Here the inner sum runs over finite primes. Apply the product
+formula to each factor and use $\sum_i[F_i:k]=[M':k]n_\lambda$
+and invariance of absolute height under conjugation. Thus $Na\le Y^{.01}$
 and $Nq\le2Y$ suffice for $Nv\le x$ since $X\le2Y^{1.01}$ and
-$1.01(1/2+.1)<1$. A ramified output is already bounded by $X$.
+$1.01(1/2+.1)<1$.
 
 \section{Two angles and a uniform prime estimate}\label{zeros}
 \subsection{Characters on the octic field}
@@ -1093,89 +1206,28 @@ Decreasing $c_*$ gives Page uniqueness across moduli. A real twist
 must have frequency zero. The argument applies also over $k,\Q$
 with fixed archimedean parities. All constants here are effective.
 
-\subsection{Box mean square}
-For fixed ray modulus take $U\ge2,\ M\ge U^8$, and ideals
-$\fr b$ with $M<n=N\fr b\le2M$. Within a ray class write each
-ideal as a fixed representative times a principal ideal, reducing
-the generator by ray units so all four moduli are $\asymp M^{1/8}$
-by Dirichlet's theorem. In the coordinates
-$(V_T,\log(n/M))$ a box of width $1/U$ contains $O(M/U^3)$ ideals.
-Indeed after scaling to fixed annuli the three independent logarithmic
-rows and a complementary row have bounded Jacobian in polar coordinates.
-The remaining row and four arguments are bounded. Expanding by a
-fundamental cell of the fixed fractional lattice increases each width
-by $O(M^{-1/8})$, and only boundedly many translates occur. Hence
-\begin{equation}\label{box}
- \sum_{|m_1|,|m_2|,|l|\le3U}
- \left|\sum_{\fr b} a_{\fr b}\Psi_m(\fr b)n^{-il}\right|^2
- \ll M\log^3(2U)\sum |a_{\fr b}|^2 .
-\end{equation}
-For the Gram row sum, group each distance in intervals $[i/U,(i+1)/U)$.
-The three geometric sums contribute at most $\prod CU/(1+i)$,
-using $\log2<\pi$ in the last coordinate. Sum harmonically and
-use symmetry, combining the finitely many classes by Cauchy.
-
-\subsection{Detection without logarithmic losses}
-For growing modulus we prove directly
+\subsection{Log-free density and sieve weights}
+For growing modulus we use
 \begin{equation}\label{density}
  \sum_{\chi\bmod\fr f,\ |m|_\infty\le e^H}
  N(1-d',2e^H,\chi\Psi_m)\ll \exp(Cd'H),\quad 1/H\le d'\le1/10 ,
 \end{equation}
 where $N$ counts primitive nontrivial zeros to the right of or on
 the indicated line within the height range, with multiplicities.
-The total number is $e^{O(H)}$ by the ray class bound
-$h_{\fr f}\le h_T N\fr f$ and \eqref{had}, so assume $d'\le d_0$
-small. Write $D=d'$ in this subsection.
+Apply Thorner--Zaman \cite[Theorem 1.2]{TZ} with $n=1$ over $T$.
+The characters are unitary and trivial on diagonally embedded
+positive real scalars since each logarithmic difference kills
+that direction. Distinct pairs give distinct primitive characters:
+the frequency difference must vanish by the principal-ray test,
+then the ray characters agree by restriction to ideals prime to
+the common modulus. The finite conductor divides $\fr f$, and
+each archimedean parameter is $O(1+|m|_\infty)$ by the fixed rows.
+Thus the analytic conductor is at most $Q_0=e^{C_T H}$. With
+height $2e^H$ their bound is a fixed power of
+$(Q_0(2e^H)^8)^{d'}$. Taking the line $1-2d'$ includes equality
+at $1-d'$. This proves \eqref{density}.
 
-For each zero $\beta+i\gamma$ counted take $\xi=1+D+i\gamma$
-and the $n_0$ zeros within $RD$ of $\xi$ for fixed $R>e^{10}$.
-Here $1\le n_0\ll RDH$ by \eqref{had} after shrinking $d_0$.
-Put $z_j=D/(\xi-\rho_j)$, so $\max |z_j|\ge1/2$.
-For $M_0=\lceil B DH\rceil$ with $B$ large there is
-$M_0<l\le M_0+n_0$ with $|\sum z_j^l|\ge e^{-2l}$.
-To see this normalize the maximum modulus to one and form
-\[
- D_1(z)=\prod_j(1-z_jz),\qquad
- F_1(z)=\sum_j z_j^{M_0+1}/(1-z_jz).
-\]
-The polynomial $D_1F_1$ has degree below $n_0$ and coefficients
-bounded by $2^{n_0}$ times the maximum of the first $n_0$ indicated
-normalized power sums. Some radius $1<r'<1+n_0/M_0$ gives
-$|D_1|\ge(c'n_0/M_0)^{n_0}$ throughout its circle. Indeed average
-$\sum\log|1-|z_j|r'|$ on the radius interval. Terms with modulus
-below $1/3$ are bounded below, and scaling the interval to unit
-length reduces the others to $\int_0^1\log|x-a|\,dx\ge-1-\log2$
-plus $\log(n_0/(3M_0))$. The residues of $z^{M_0}F_1(z)$ sum
-to minus the number of enclosed poles with multiplicity, at least
-one in absolute value. Bounding the integral and undoing normalization
-therefore gives for some $l$ the lower bound
-$2^{-l}\exp(-C n_0(1+\log(M_0/n_0)))$, sufficient since
-$n_0/M_0\ll R/B$ and $(r')^{M_0+n_0}\le e^{2n_0}$.
-
-Differentiate $-L'/L$ at $\xi$ $l-1$ times and multiply by
-$(-1)^{l-1}D^l/(l-1)!$. The other nontrivial zeros cost
-$O((1+DH)R^{2-l})$ since \eqref{had} bounds
-$\sum |D/(\xi-\rho)|^2\ll1+DH$. Gamma progressions of real
-distance at least one cost $O_T(D^l)$ by summing inverse powers.
-For the principal function any detected ordinate stays a fixed
-distance from the pole by its isolated neighborhood. Increasing
-$B$ then reducing $d_0$ gives for the primitive character $\psi$
-\begin{equation}\label{detect}
- \left|\sum_{\fr b}\frac{\Lambda_T(\fr b)\psi(\fr b)}{n^{1+i\gamma}}
- D e^{-D\log n}\frac{(D\log n)^{l-1}}{(l-1)!}\right|\gg e^{-2l}.
-\end{equation}
-Here $\Lambda_T$ is $\log N\fr p$ on prime powers and zero elsewhere.
-Fix an arbitrarily large $A_1$, increase $B$ further and choose
-$A_2\gg B$. Only primes in $A_1H\le\log n\le A_2H$ are needed.
-Indeed rational Chebyshev gives $\sum_{j\le\log n<j+1}\Lambda_T/n\ll1$.
-For $m'=l-1$, the low tail is
-$O((1+A_1DH)(2e A_1/B)^{m'})$ by the usual lower bound for the factorial.
-Above $A_2DH$, $y^{m'}/m'!\le e^{y/2}$ makes the upper tail
-$O(e^{-A_2DH/2})$. Higher powers in the middle cost
-$O_T(H^2e^{-A_1H/2})$ by summing over their bases. Shrink $d_0$
-again so these errors are negligible. Middle primes avoid $\fr f$.
-
-\subsection{A sifted Gram matrix}
+\subsection{Sieve weights for Section~\ref{one}}
 For squarefree multiplicative densities $0<g(\fr p)<1$ on a
 chosen prime set put $h_g(\fr p)=g(\fr p)/(1-g(\fr p))$ and
 $G(z)=\sum_{Nd\le z}\mu^2(d)h_g(d)$ over its products.
@@ -1188,63 +1240,6 @@ absolute value is
 $\prod_{\fr p\mid d}(1+h_g(\fr p))$ times the sum of $h_g$
 on squarefree ideals prime to $d$ up to $z/Nd$, divided by $G(z)$.
 Multiplying each such ideal by every divisor of $d$ proves the bound.
-
-Use all primes with $g(\fr p)=1/N\fr p$ and $z=e^H$.
-Then $G(z)\gg H$ by partial summation since squarefree ideals have
-positive density. Indeed linear ideal counting by unit reduction and
-lattice volume gives $\#\{N\fr b\le x\}\sim c_T x$, and summing
-$\mu(d)$ over square divisors multiplies the constant by
-$1/\zeta_T(2)$ by dominated convergence.
-Set $W(\fr b)=(\sum_{d\mid\fr b}\lambda_d)^2$, equal to one on
-middle primes. For each fixed detecting $l$ take rows indexed by
-$(\psi,\gamma)$, repeated with multiplicity, of the form
-\[
- W(\fr b)^{1/2}n^{-1/2-i\gamma}\psi_{\fr f}(\fr b)
- \phi(\log n/H)
-\]
-where $\phi$ is smooth, supported in $[A_1/2,2A_2]$, equal to one
-on $[A_1,A_2]$, and the subscript deletes common bad factors.
-
-Expand each inner product. For $a'=[d,e]$ prime to $\fr f$,
-Mellin inversion gives the following product of the imprimitive function and a local factor,
-\[
- L_{\fr f}(1+s+i\Delta,\psi\bar\psi')\,
- (\psi\bar\psi')(a')(Na')^{-1-s-i\Delta},
-\]
-with
-$\Delta=\gamma-\gamma'$, against $\int\phi^2(u/H)e^{su}du$.
-Move to $\Re s=-1/2$. The functional equation on the left boundary
-and Euler convergence on the right, with Phragm\'en--Lindel\"of
-between $-1/2,3/2$ after removing a possible pole, give a critical
-line bound $e^{C_T H}(2+|\Im s|)^{C_T}$ by Stirling. Removed factors
-cost at most $2^{O(H)}$, sieve pairs $O(e^{2H})$, and integration
-by parts bounds the transform by
-$O_N(H e^{-A_1H/4}(1+|\Im s|)^{-N})$. Thus $A_1$ can be fixed
-to make each error $\ll e^{-10H}$ or smaller than the reciprocal
-of the total row count by an exponential factor.
-Only identical characters give a pole by frequency independence.
-Its residue at $-i\Delta$ is bounded by a constant times
-\[
- \frac{H}{(1+H|\Delta|)^2}
- \prod_{\fr p\mid\fr f}(1-1/N\fr p)
- \sum_{(de,\fr f)=1}\frac{\lambda_d\lambda_e}{N[d,e]} .
-\]
-The product times the sum is at most $1/G(z)$ since it is the
-expectation of $W$ times the indicator of avoiding bad primes under
-independent divisibility events of probabilities $1/N\fr p$.
-Each ordinate interval of length $1/H$ has $O(1+DH)$ matching
-rows by \eqref{had} with radius $3D$. Thus the absolute Gram row
-sums are $O(1+DH)$.
-
-Input a column supported on middle primes with entries
-\[
- n^{-1/2}(D\log n)e^{-D\log n}(D\log n)^{l-1}/(l-1)! .
-\]
-The squared norm is $O((DH)^2)$ by Chebyshev and partial summation
-of $1/N\fr p$ over the middle interval. Each output has modulus
-$\gg e^{-2l}$ by \eqref{detect}. The row count is therefore
-$O(e^{4l}(1+DH)^3)$ by the Gram bound. Summing over $O(1+DH)$
-possible $l=O(DH)$ proves \eqref{density}.
 
 \subsection{Mellin inversion and three supplies}\label{supply}
 Fix a nonnegative smooth weight $\psi_0$ supported in $(1,2)$
@@ -1274,7 +1269,7 @@ The remaining single real term is negative with modulus at most $Y$.
 We record the precise applications.
 
 \begin{enumerate}
-\item For moving primes in Theorem~\ref{main} the modulus including
+\item For moving primes in Theorem~\ref{extension} the modulus including
 the second condition in \eqref{neighbors} is fixed. No fixed character
 has a zero at one, so eventually none is exceptional. Put
 $H=b_2V/\log V,\ U=e^H$ with fixed $0<b_2<1$.
@@ -1442,7 +1437,7 @@ Discarding at most one run per shift leaves a valid choice.
 
 \subsection{Parity rectangles and the first count}
 On each side take the distinct real target thresholds $0<d_j<1/2$
-on the folded arc, one per side for Theorem~\ref{main}.
+on the folded arc, one per side in the direct case.
 First choose $r_0$ so all $\pm d_j\pm\theta_0$ are distinct
 on that side. Only finitely many angles are forbidden, avoided
 on both sides by the fixed box supply before imposing any neighbor
@@ -1474,16 +1469,15 @@ larger than $e^s$ by exclusion. By \eqref{collision} total capacity is
  \ll e^{\delta_0s/2+10^{-5}s\log2}(1+Ye^{-s/2})
  =o(e^{-s/8}Y/V),
 \]
-since $\log V=o(s)$. This contradiction proves Theorem~\ref{main}
-with $c_0=\delta_0\kappa/2$ or smaller. Each rational prime supports
-at most two primes, absorbed by decreasing $c_0$. The stable reduction
-criterion proves Corollary~\ref{rational}.
+since $\log V=o(s)$. This proves the direct case of
+Theorem~\ref{extension} with $c_0=\delta_0\kappa/2$ or smaller.
 
 \section{The independent single-prime count}\label{one}
-Use only $a=1$ and the fixed rectangle for \eqref{singleSign}.
-Put $Z=V^6$ and suppose the distinct outputs up to $x$ from this
-interval, ramified ones included, number less than
-$n=\lfloor c_J V/\log V\rfloor$. At all outputs of norm at most
+Use only $a=1$ and a fixed rectangle for \eqref{singleSign}.
+For general targets use the local and real calculations of
+Section~\ref{wild}. Put $Z=V^6$ and suppose fewer than
+$n=\lfloor c_J V/\log V\rfloor$ distinct base primes under inert
+odd contacts occur up to $x$ in this interval. At those of norm at most
 $Z$ and all primes in $S$ away from $2,w$ require $(-q/v)=1$.
 The product $M_0$ of their norms satisfies
 $\log M_0\le6n\log V+O_S(1)$. Choose $c_J$ small enough to ensure
@@ -1500,11 +1494,13 @@ $M=\prod_{v\in\mathcal V}Nv$. The second supply gives
 \begin{equation}\label{onesupply}
  \gg_J 2^{-m}Y/V\quad\text{distinct ideals},\qquad 2^m=Y^{o(1)} .
 \end{equation}
-Each must hit its own ramified prime or an inert prime with
-$Nv>Z$ or the dropped $v_0$, by \eqref{ram}, \eqref{singleSign}
-and \eqref{heights}. The first possibility costs at most $n$
-ideals. Inert primes above $Y^{1/10}$ in norm cost at most
-$O(n(1+Y^{.95}))$ by \eqref{collision}. Both are negligible.
+By \eqref{ram}, \eqref{singleSign} and \eqref{heights} each ideal
+must hit an inert prime with $Nv>Z$ or the dropped $v_0$.
+There are at most $[M':k]$ reductions to consider per base prime,
+one per degree-one $W$. All lattice bounds below are per reduction,
+so summing costs at most this fixed factor, including at $v_0$.
+Primes with $Nv>Y^{1/10}$ cost $O_J(n(1+Y^{.95}))$ ideals
+by \eqref{collision}, negligible in \eqref{onesupply}.
 
 \subsection{Counting in residue classes}
 Write $P'=Nv\le Y^{1/10}$ for an inert output. Balance $q$ by a
@@ -1592,9 +1588,9 @@ Only here do we increase the fixed ray exponent $d$ of
 Section~\ref{cycles}. We keep all its other conventions.
 
 \begin{lemma}[Concentration]\label{concentration}
-Given $B_0'\ge0$, for all sufficiently large $d$, every root
-$\beta\in k_w$ of every such $P_\lambda$ satisfies
-$v_w(\beta)>B_0'$, uniformly in the number of factors.
+For $d\ge2$ every root $\beta\in k_w$ of every such $P_\lambda$
+satisfies $v_w(\beta)\ge 2^{d-2}$ for $2\le d\le5$ and
+$v_w(\beta)\ge6d-22$ for $d\ge5$, uniformly in the number of factors.
 \end{lemma}
 \begin{proof}
 By Section~\ref{local}, $\beta$ is integral. In its good geometric
@@ -1690,83 +1686,89 @@ of $s$ if necessary gives
  (s-1)/2\equiv\rho\pmod{5^{d-1}\End(\Jac X_0)} .
 \end{equation}
 
-Suppose now that $d\to\infty$ along counterexamples. Compactness
-gives a subsequence $\beta_n\to\beta_*\ne0$ in $O_{k_w}$.
-Since $v_w(c)=-5$, the characteristic-zero cubic model is smooth
-near $\beta_*$. A single finite local extension suffices for good
-reduction of all the Jacobians, their endomorphisms $s$, deck
-actions and full symplectic level 7 structures. Indeed $s$ needs
-at most a quadratic extension, and trivializing 7-torsion costs
-at most $|\mathrm{GL}_8(\F_7)|$. Potential good reduction makes
-inertia finite on the Tate module. Its intersection with the
-torsion-free principal congruence kernel is trivial, so good
-reduction follows by the criterion of \cite{ST}. There are only
-finitely many extensions of bounded degree of a local number
-field. Over the resulting finite residue field the polarized
-level structures on the special fibers give finitely many moduli
-points. A further common unramified extension realizes their
-geometric identifications with $\Jac X_0$ and generators of its
-finitely generated endomorphism group. Denote the resulting
-valuation ring by $R_0$ and its maximal ideal by $\fr n$.
+We now measure the depth of this symmetry. Work over a complete
+DVR $R_0$ with algebraically closed residue field of characteristic
+five, obtained by completing the maximal unramified extension of
+$k_w(\zeta,\alpha)$, where
+\[
+ \alpha^3=\frac{27w^5\beta}{(27-4w^5\beta)\delta^{10}}.
+\]
+Its absolute ramification index $e$ is at most twelve. Write
+$\fr n$ for its maximal ideal. Consider the family over $R_0[[a]]$
+\[
+ ((1+\delta Y)^5-1)/\delta^5=Z^3+aZ .
+\]
+At $a=\alpha\in\fr n$ this is our geometric curve by the scaling
+above (choose the cube root accordingly). The fifth root used in
+scaling changes descent only by deck transformations, commuting
+with $s$. More directly the active eigenvalue rule applies over
+this field to the scaled curve: $-\lambda$ is a square there by
+Hensel, so $s$ is defined there and extends on the abelian scheme.
+No extra ramification is needed. The weighted closure with weights
+$3,5,1$ for $Y,Z$ and the homogenizer is smooth and proper near
+the closed fiber. Indeed the affine derivative in $Y$ is a unit
+on that fiber. At infinity $Y,Z$ are both nonzero, and
+$Z^3/Y^5$ and the homogenizer times $Z/Y^2$ are coordinates
+(the two weight-zero monomials form a lattice basis). The equation
+sets the former equal to one at infinity with unit derivative.
+Properness then excludes any remaining nonsmooth locus.
 
-Modulo $\fr n^m$ any special endomorphism multiplied by $5^{m-1}$
-lifts. Indeed at each successive square-zero thickening smoothness
-gives local lifts as maps. Differences take values in the tangent
-space tensored with the kernel, killed by 5. Postcomposition
-with $[5]$ therefore glues the maps and kills the defect in the
-group law as well. A group lift when it exists is unique, since
-a difference at one step is a homomorphism from a proper connected
-special fiber to a vector group. This also applies to maps to the
-dual. For $m\le d$, subtracting a lift of the multiple in
-\eqref{lift} from the actual lift of $(s-1)/2$ lifts $\rho$.
-Uniqueness preserves its order relation, polarization and
-commutation with the deck action.
+Set $m_0=1$ and $m_{i+1}=m_i+\min(m_i,e)$. In passing from
+depth $m_i$ to $m_{i+1}$ the kernel $I=\fr n^{m_i}/\fr n^{m_{i+1}}$
+has $I^2=5I=0$. Smoothness gives local lifts of a homomorphism
+as maps. By translation their differences are sections of the
+constant Lie module tensored with $I$, killed by $[5]$ on the target.
+Thus postcomposition with $[5]$ glues the lifts and kills the
+group law defect as well. Homomorphic lifts of a given map are
+unique: their difference is a global section of this module on
+the source, zero at the origin. Filter $I$ by residue fields.
+At each successive quotient the section is constant by properness
+and geometric integrality of the special fiber, hence zero. This applies also to
+the dual target. Inductively $5^i$ times any special endomorphism
+lifts modulo $\fr n^{m_i}$. Subtracting the lifted error in
+\eqref{lift} from the integral lift of $(s-1)/2$ lifts $\rho$
+modulo $\fr n^{m_{d-1}}$. Uniqueness applied to its cube and to
+the pulled-back polarization makes it a polarized automorphism.
 
-Use the separated fine moduli scheme of principally polarized
-fourfolds with full symplectic level 7 over $R_0$, fixing a
-primitive seventh root \cite{CO}. Pass to a subsequence with
-constant special point and constant matrices for $\rho$ and
-the deck generator on level structures. These matrices commute
-and have orders three and five by faithfulness on finite order
-automorphisms. All the integral points lie in one affine open
-about the special point. Its $R_0$-points are a closed subset
-of a finite power of $R_0$, so pass to a convergent subsequence.
-For each $m$ the limit modulo $\fr n^m$ is fixed by the first
-level change by the lifts just proved. The equalizer is closed
-and $\bigcap_m\fr n^m=0$, so the generic limit is fixed too.
+We verify that the parameter is detected to first order on the
+polarized Jacobian. On $X_0$ let $P_\infty$ be the pole.
+For the deformation $a=\epsilon$, $\epsilon^2=0$, trivialize
+on the affine chart by keeping $Z$ fixed and replacing $Y$ by
+$Y-\epsilon Z$. Near infinity keep $Y$ fixed and replace $Z$
+by $Z-\epsilon/(3Z)$. This is regular there in the displayed
+coordinates since the relative change involves $1/Z^2$.
+The difference is a tangent field taking $Y$ to $\pm Z$.
+Since $Y,Z$ have pole orders three and five and $dY$ has pole
+order four, this is a simple pole with nonzero principal part.
+It gives a nonzero class in $H^1(X_0,T_{X_0})$ since
+$H^0(T_{X_0}(P_\infty))=0$. Moreover $dZ$ has divisor
+$6P_\infty$ by affine etaleness and genus. Hence
+$1,Y,Z,Y^2$ times $dZ$ are a basis of canonical forms and their
+products give nine distinct pole orders before multiplication by
+$(dZ)^2$, spanning the bicanonical space. By infinitesimal Torelli
+in its multiplication-map form \cite[Theorem 4.3]{Landesman},
+the Jacobian tangent is nonzero as well.
 
-To identify the limit in characteristic zero, choose levels
-continuously on the smooth family near $\beta_*$ by a local inverse of
-the finite etale level cover, extending the field once if needed.
-The original choices differ by a finite group, hence by a constant
-after extraction. Separatedness identifies the generic limit
-with the Jacobian at $\beta_*$ and the second matrix with its
-deck action. The first level change gives a polarized automorphism
-of order three commuting with it, by faithfulness. Torelli again
-gives a curve automorphism. Its affine action permutes the three
-finite roots cyclically since the kernel has order five.
-Centering the roots makes this a multiplication of order three,
-forcing $A=0$ and $J_*=0$, a contradiction.
+Choose a symplectic level seven basis on the family by strict
+henselianity. In the fine moduli scheme \cite{CO} some local
+function thus pulls back to a series $G(a)$ with unit linear
+coefficient. Write $\omega=\zeta_3$ for the multiplier of $\rho$.
+Scaling $Z$ by $\omega$ maps the fiber at $\alpha$ to that at
+$\omega^{-1}\alpha$. Composing with the inverse lifted $\rho$
+on the source gives a polarized isomorphism modulo $\fr n^{m_{d-1}}$
+reducing to the identity. It respects the chosen levels by finite
+etaleness. Therefore $G(\alpha)=G(\omega^{-1}\alpha)$ modulo
+$\fr n^{m_{d-1}}$. The divided difference is a unit, as is $1-\omega$,
+so $\alpha\in\fr n^{m_{d-1}}$. Finally
+$v_w(\beta)=6v_{\fr n}(\alpha)/e\ge 6m_{d-1}/e$.
+The ratios $m_i/e$ iterate the increasing map
+$x\mapsto x+\min(x,1)$ from $1/e\ge1/12$. For $e=12$ the
+depths start at $1,2,4,8,16$ and then increase by twelve per
+step, giving the asserted bounds.
 \end{proof}
 
-\subsection{Norm products and proof of Theorem~\ref{extension}}
-By \eqref{orbit} the local root degrees at $w$ are one or two,
-unramified, since Frobenius is a reflection. For $j\in k^\times$
-take $B_0'\ge\max(0,v_w(j))$. Each linear root contributes
-$v_w(j)$ by Lemma~\ref{concentration} and each quadratic orbit
-an even integer. Thus
-\[
- v_w(P_\lambda(j))\equiv n_\lambda v_w(j)\pmod2 .
-\]
-This suffices both for \eqref{sign} and for \eqref{singleSign}.
-The enlarged modulus is fixed before counting and coprime to
-all variable character primes. Thus the two counts over $k$
-continue to hold under their real hypotheses.
-
-Now write $M'=k(J)$ and apply the composite argument to
-\[
- U_\lambda=N_{M'/k}P_\lambda(j).
-\]
+\subsection{Norm products for both counts}
+Use $U_\lambda=N_{M'/k}(P_\lambda(j))$ in both arguments.
 The product over pairs of embeddings computes this norm even when
 the tensor product of the two fields is disconnected. No factor
 vanishes by the non-CM hypothesis. Above each real place of $k$
@@ -1776,22 +1778,38 @@ positive factors and those below give the distinct thresholds
 of Section~\ref{amp}, since the corresponding image of $w$ is
 positive. At least one side has a jump. On a side without jumps
 use any fixed open interval. The rectangle construction therefore
-gives negative absolute-field norm sign.
+gives negative norm sign for composites. For $a=1$ each side
+has just one real root, so crossing one threshold on a side with
+a jump reverses the product sign. Fix intervals away from all
+thresholds on the other side. This gives fixed open rectangles
+of either sign, in particular the one in \eqref{singleSign}.
 
 Enlarge $S$ downstairs to include the primes below all exclusions,
 ramification of $M'/k$, and the denominators and local index
 primes of the generator $j$ (after clearing denominators).
-For $W\mid w$ choose the common $B_0'$ larger than every
-$v_W(j)/e(W/w)$ and zero. If $f(W/w)$ is even the norm
-valuation is even automatically. Otherwise unramified quadratic
-orbits stay quadratic and each linear term has valuation $v_W(j)$.
-Their number is even since $t>0$. At the other prescribed
-odd primes the nonsquare fixed factor makes every original
-root degree have even residue degree. After tensoring, every
-component still has even residue degree over the base since it
-contains the original local root field. This also excludes
-prescribed small inert outputs. Dyadic splitting persists.
+At $w$ the local root orbits are unramified of degree one or two
+by \eqref{orbit}, since Frobenius is a reflection. Choose $B_0'$
+larger than zero and all $v_W(j)/e(W/w)$ for $W\mid w$, then fix
+$d$ by Lemma~\ref{concentration} before either count. Even
+$f(W/w)$ contributes evenly to the norm valuation. For odd
+$f(W/w)$ quadratic orbits stay quadratic and linear terms have
+valuation $v_W(j)$. Hence
+\[
+ v_w(U_\lambda)\equiv n_\lambda v_w(N_{M'/k}(j))\pmod2.
+\]
+This is even for composites and gives the first exponent in
+\eqref{singleSign} for $a=1$. The enlarged fixed modulus is
+coprime to all variable character primes. Dyadic splitting persists.
+For $a=1$ impose splitting at the remaining prescribed primes
+as in Section~\ref{one}. At $(q)$ the correction in
+Section~\ref{local} applies over every completion. Thus reciprocity
+for $U_q N_{M'/k}(j-c)$ gives an odd inert valuation outside
+$S$ and away from $(q)$.
 
+For composites the nonsquare fixed factor at each prescribed
+odd prime away from $w$ forces even residue degree in every
+tensor component since it contains the original local root field.
+This also excludes prescribed small inert outputs.
 At $(r_i)$ containment of $K_v$ persists in every component.
 At $(q)$ the same applies for $e_D=2$. For $e_D=1$ the
 unramified quadratic pair reduces to $c$ and $j-c$ is a unit.
@@ -1806,16 +1824,62 @@ Lemma~\ref{den}, since the base change is unramified there.
 In fact the original orbit must be linear since a quadratic
 unramified orbit stays quadratic over odd residue degree.
 Thus $j$ reduces into the base residue field, forcing $f(W/v)=1$
-by the index exclusion. The descent and lattice calculation of
-Section~\ref{lattice} applies at $W$ with the same Frobenius
-on $F$. There are at most $[M':k]$ choices per base prime.
-The height sums in \eqref{heights} acquire at most a fixed
-degree factor by summing over the target embeddings. Hence the
-same supply and collision contradiction applies on prescribing
-the base primes below the putative short list. Since $NW=Nv$,
-this proves Theorem~\ref{extension}. For a fixed larger field
-of definition one can start with $x^{1/[M'':k]}$ for the
-compositum $M''$, since extension preserves geometric slopes.
+by the index exclusion. Thus $NW=Nv$ and Section~\ref{lattice}
+gives basic reduction and the required nonsquare at $W$.
+Each such contact contributes at least $\log NW$ to the positive
+sum over the field factors following \eqref{heights}, so $NW\le x$.
+Prescribe the base primes below the putative short list.
+At most $[M':k]$ lattices per base prime multiply the capacity
+in Section~\ref{amp} by a fixed factor, preserving its contradiction.
+In Section~\ref{one} the same factor applies to \eqref{cells}
+and \eqref{return}, whose total relative cost at the dropped
+prime is still $O_J(\log(3P')/\sqrt{P'})+o(1)=o(1)$.
+This completes Theorems~\ref{extension} and~\ref{single}.
+
+\subsection{A conditional improvement}
+\begin{conditional}[Hecke GRH]
+Assume GRH for the finite order Hecke characters of $T$, including
+the principal character. In Theorem~\ref{extension} the lower bound
+can be replaced by $\exp(c_1 V/\log V)$ with an absolute effective
+$c_1>0$, retaining the residue restrictions.
+\end{conditional}
+\begin{proof}
+Only the fixed-factor selection in Section~\ref{amp} changes.
+Use one principal ray pool at $X_1=s^A$ for a sufficiently large
+absolute $A$, with the same fixed exclusions. For any $v\nmid10$
+of norm at most $e^s$, impose $\chi_v^T=-1$. In the smooth
+prime sum of Section~\ref{supply} at $X_1$, the principal term
+is $X_1/(2h_{\fr m})$ by \eqref{chars}. The error is
+\[
+ O_{\fr m}\bigl(X_1^{1/2}(s+\log X_1)^2\bigr).
+\]
+Indeed the log conductor is $O_{\fr m}(1+s)$ and each zero
+contributes $O_N(X_1^{1/2}(1+|\gamma|)^{-N})$ under GRH.
+Sum by the unit-height count and include the deleted prime factors,
+powers and higher degrees as in the Mellin argument. The same
+estimate without the symbol has twice the main term. Sample with
+weights $\psi_0(N\fr R/X_1)\log N\fr R$ on degree-one primes.
+Thus the probability of a nonsquare is at least $1/3$ uniformly
+for large $s$, and every atom costs $O_{\fr m}(\log X_1/X_1)$.
+
+Draw $h=\lceil c_2s\rceil$ times independently, $0<2c_2<10^{-5}$,
+keeping the fixed $r_0$. For $\delta_0<c_2\log(3/2)$ the probability
+of any miss among the prescribed primes or $r_0$ is at most
+$(e^{\delta_0s}+1)(2/3)^h$. Conditioning on each draw, the chance
+that some draw has no nonsquare neighbor among the others is at
+most $h(2/3)^{h-1}$ since $2X_1<e^s$. Repeated rational primes
+cost $O_{\fr m}(h^2\log X_1/X_1)=o(1)$. This gives the first
+condition of \eqref{neighbors}, with the second imposed as before.
+The separation proof uses only independence, the atom bound and
+scales between $A_0\log s$ and $C_8s$. Take $A\ge A_0$, increasing
+it if necessary for the prefix estimate. The same pairwise argument
+handles all shifts. Now $\log Na=O(s\log s)$ with absolute leading
+bound. Put $s=\kappa V/\log V$ with $\kappa$ sufficiently small
+to ensure $Na\le Y^{.01}$ and $\kappa< b_2$. Then
+$e^{-s/16}/8\ge e^{-H/2}$ in the first supply. The moving-prime
+count and collision contradiction use only these bounds,
+$t\le10^{-5}s$ and $\log V=o(s)$, proving the claim.
+\end{proof}
 
 \subsection{CM values and scope}
 The point $P$ is a degeneration. At $Q,M,R$ the respective
@@ -1854,12 +1918,19 @@ for $\fr d=(4w\pi_v)$: independence of $1,b$ modulo $2$ excludes
 dyadic denominators by clearing a minimal power of $2$.
 Exact arithmetic checks the squared constants in the norm covolume
 $5\sqrt{5Nv}$ and separation bound $2\sqrt{5Nv}/Y$.
-Isolated reruns reject all 20 mutations, comprising 9 regression
-tests changing expected results and 11 changing computations
+We also check 240 permutation-matrix pairs, eight residue fields,
+nine bicanonical orders and 588 depth comparisons.
+Isolated reruns reject all 28 mutations, comprising 11 regression
+tests changing expected results and 17 changing computations
 (including numerical inputs).
 These finite tests do not establish uniform estimates.
 
 \begin{thebibliography}{99}
+\bibitem{Chen1} F. Chen, Infinitely many supersingular primes for
+some Mumford's abelian fourfolds, arXiv:2511.06654v1 (2025).
+\bibitem{Chen2} F. Chen, Infinitely many supersingular primes for
+abelian varieties parametrized by Shimura curves,
+arXiv:2612.35850v1 (2026).
 \bibitem{CO} C.-L. Chai and F. Oort, Moduli of abelian varieties
 and $p$-divisible groups, \emph{Clay Math. Proc.} 8 (2009), 439--536.
 \bibitem{Deligne} P. Deligne, Vari\'et\'es de Shimura, interpr\'etation
@@ -1867,17 +1938,20 @@ modulaire, et techniques de construction de mod\`eles canoniques,
 \emph{Proc. Sympos. Pure Math.} 33, part 2 (1979), 247--289.
 \bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
 Amer. Math. Soc. Colloq. Publ. 53, American Mathematical Society, 2004.
+\bibitem{vK} R. von K\"anel, The effective Shafarevich conjecture
+for abelian varieties of $\mathrm{GL}_2$-type,
+\emph{Forum Math. Sigma} 9 (2021), e39, 1--29.
 \bibitem{Kneser} M. Kneser, Strong approximation,
 \emph{Proc. Sympos. Pure Math.} 9 (1966), 187--196.
+\bibitem{Landesman} A. Landesman, The infinitesimal Torelli problem,
+arXiv:1911.02187v1 (2019).
 \bibitem{LMPT} W. Li, E. Mantovan, R. Pries and Y. Tang,
 Infinitely many primes of basic reduction for some abelian fourfolds,
-arXiv:2511.05322 (2025), for comparison only.
+arXiv:2511.05322v1 (2025), for comparison only.
 \bibitem{Lipman} J. Lipman, Desingularization of two-dimensional
 schemes, \emph{Ann. of Math.} 107 (1978), 151--207.
 \bibitem{Pazuki} F. Pazuki, Theta height and Faltings height,
 \emph{Bull. Soc. Math. France} 140 (2012), 19--49.
-\bibitem{ST} J.-P. Serre and J. Tate, Good reduction of abelian
-varieties, \emph{Ann. of Math.} 88 (1968), 492--517.
 \bibitem{Hecke} J. Tate, Fourier analysis in number fields and
 Hecke's zeta-functions, \emph{Algebraic Number Theory},
 ed. J. W. S. Cassels and A. Fr\"ohlich, Academic Press, 1967, 305--347.
@@ -1889,6 +1963,8 @@ Springer, 1967, 158--183.
 \bibitem{Weil} A. Weil, Zum Beweis des Torellischen Satzes,
 \emph{Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II}
 (1957), 33--53.
+\bibitem{TZ} J. Thorner and A. Zaman, An unconditional
+$\mathrm{GL}(n)$ large sieve, arXiv:1906.07717v6 (2021).
 \bibitem{YZ} X. Yuan and S.-W. Zhang, On the averaged Colmez
 conjecture, \emph{Ann. of Math.} 187 (2018), 533--638.
 \end{thebibliography}

@@ -2,14 +2,14 @@
   "title": "Quantitative Basic Reduction for the Genus-Four Family y^5 = x(x-1)(x-t)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-30",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "We count primes of good basic reduction for genus-four cyclic covers. Theorem D uses composite CM cycles to give a lower bound of exp(c log_2(x)/(log_3(x))^2) for non-CM algebraic J with a real conjugate below 27/4. Theorem A avoids 5-adic concentration. Theorem B gives a Siegel-free single-prime argument. For optimal witnesses split at 2, Theorem C gives lattice discriminant d = (4 w pi_v) and norm covolume 5 sqrt(5 Nv). Each edition has 33 pages. Four certificate groups include 32 CM orbit tests, 96 Dieudonne cases, 192 ideal candidates yielding 78 classes, 104 binary forms, 3 Lucas-certified ray norms, the 3*pi^2 counterexample and 20 idempotents giving 180 invertible exchange pairs over F_4. All 20/20 mutations were rejected (9 expected results, 11 computational changes). OpenAI Codex and Gemini assisted with research, drafting, auditing and verification. Sole responsibility rests with omoriray. The finite tests cover examples and identities.",
+  "description": "We count good basic primes W of k(J), k = Q(sqrt(5)), for non-CM algebraic moduli with a real conjugate below 27/4. Both the composite bound exp(c log_2(x)/(log_3(x))^2) and the single-prime bound of order log_2(x)/log_3(x) require 4J-27 nonsquare at W and relative residue degree one. A separate Hecke GRH corollary improves the composite exponent. We give an explicit 5-adic depth bound and an independent coarse collision proof alongside the exact lattice calculation. OpenAI Codex and Gemini assisted with research, drafting, auditing and verification. Sole responsibility rests with omoriray. Finite checks cover examples and identities.",
   "license": "MIT",
   "keywords": [
     "basic reduction",

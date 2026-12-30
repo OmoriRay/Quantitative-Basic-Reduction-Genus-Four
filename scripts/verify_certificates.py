@@ -10,9 +10,56 @@ import round1_probe as first
 import round2_probe as second
 
 
+def refinements():
+    from itertools import permutations
+    # Standard quotient of F_5^3 by the constant vector.
+    def multiply(m, n):
+        a, b, c, d = m
+        x, y, z, w = n
+        return tuple(v % 5 for v in (a*x+b*z, a*y+b*w, c*x+d*z, c*y+d*w))
+
+    matrices = [m for m in product(range(5), repeat=4)
+                if multiply(m, m) in ((2, 0, 0, 2), (3, 0, 0, 3))]
+    assert len(matrices) == 40
+    columns = ((1, 0), (0, 1), (-1, -1))
+    for x, y, z in permutations(range(3)):
+        a, c = columns[x]
+        b, d = columns[y]
+        g = a, b, c, d
+        sign = -1 if a*d-b*c < 0 else 1
+        for m in matrices:
+            left, right = multiply(g, m), multiply(m, g)
+            if left == right or all((u+v) % 5 == 0 for u, v in zip(left, right)):
+                assert left == tuple(sign*v % 5 for v in right)
+
+    for p in (7, 11, 13, 17, 19, 23, 29, 31):
+        for j in range(1, p):
+            delta = (4*j-27) % p
+            if not delta:
+                continue
+            z = 4*j*pow(delta, -1, p) % p
+            assert (108*z*z*(z-1)*delta - 54**2*z*z) % p == 0
+            assert pow(delta, (p*p-1)//2, p) == 1
+    orders = (0, 3, 5, 6)
+    assert len({i+j for i in orders for j in orders}) == 9
+    for e in range(1, 13):
+        m = 1
+        for d in range(2, 51):
+            step = min(m, e)
+            assert 0 < step <= m and step <= e
+            m += step
+            bound = 2**(d-2) if d <= 5 else 6*d-22
+            assert Q(6*m, e) >= bound >= Q(d, 2)
+            if e == 12:
+                assert Q(6*m, e) == bound
+    print("refinements: 240 permutation pairs, 8 residue fields, 9 pole orders, 588 depth checks")
+
+
 def mutations():
     # Recompile only the selected function, with an isolated global namespace.
     regression = [
+        (refinements, "== 9", "== 8"),
+        (refinements, "== 40", "== 39"),
         (first.quaternion_checks, "hilbert_w(-lam, -d) == -1", "hilbert_w(-lam, -d) == 1"),
         (first.check_types, "{half: 8}", "{half: 7}"),
         (second.ray_checks, "leg(ns[1],3) == -1", "leg(ns[1],3) == 1"),
@@ -24,6 +71,12 @@ def mutations():
         (nonmaximal, "514+168*u", "515+168*u"),
     ]
     logic = [
+        (refinements, "54**2", "53**2"),
+        (refinements, "sign = -1", "sign = 1"),
+        (refinements, "p*p-1", "p-1"),
+        (refinements, "Q(6*m, e) >=", "Q(5*m, e) >="),
+        (refinements, "min(m, e)", "min(m, e)+1"),
+        (refinements, "6*d-22", "6*d-21"),
         (first.quaternion_checks, "D = 4*", "D = 3*"),
         (first.real_forms, "2*w*u*a*b", "3*w*u*a*b"),
         (additional, "4*(t*t-t+1)", "4*(t*t-t+2)"),
@@ -180,5 +233,6 @@ if __name__ == "__main__":
     print("4. Local densities, identities and exponent margins")
     second.sieve()
     additional()
+    refinements()
     mutations()
     print("PASS (finite certificates only)")

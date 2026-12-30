@@ -9,7 +9,7 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Quantitative Basic Reduction for the Genus-Four Family y^5 = x(x-1)(x-t)';
 const url = 'https://github.com/OmoriRay/Quantitative-Basic-Reduction-Genus-Four';
-const version = '1.0.0';
+const version = '2.0.0';
 const iso = '2026-12-30';
 const date = 'December 30, 2026';
 const author = 'omoriray';
@@ -114,7 +114,7 @@ function paper() {
   assert.equal(new Set(keys).size, keys.length, 'Duplicate bibliography key');
   assert.deepEqual(refs.filter(k => !labels.includes(k)), [], 'Unresolved references');
   assert.deepEqual(new Set(cites), new Set(keys), 'Citation mismatch');
-  assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([^}]+)\}/g), ['main', 'single', 'common', 'extension']);
+  assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([^}]+)\}/g), ['extension', 'single', 'common']);
   console.log('Metadata and TeX sync PASS, ' + labels.length + ' labels, ' + keys.length + ' references');
 }
 
