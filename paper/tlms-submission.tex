@@ -1,0 +1,1895 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hypertexnames=false,hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantitative Basic Reduction for the Genus-Four Family y\string^5 = x(x-1)(x-t)},pdfauthor={omoriray}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\fr}[1]{\mathfrak{#1}}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\ind}{\mathrm 1}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\nrd}{nrd}
+\DeclareMathOperator{\trd}{trd}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ram}{Ram}
+\DeclareMathOperator{\diag}{diag}
+\raggedbottom
+\emergencystretch=2em
+\setcounter{tocdepth}{1}
+\title[Quantitative basic reduction in genus four]{Quantitative Basic Reduction for the Genus-Four Family $y^5 = x(x-1)(x-t)$}
+\author{omoriray}
+\date{December 30, 2026 (v1.0.0)}
+\subjclass[2020]{Primary 11G10, 11G18. Secondary 11M41, 11N36, 14H40}
+\keywords{Basic reduction, cyclic covers, CM cycles, quaternion orders, Hecke characters}
+\begin{document}
+\begin{abstract}
+We count primes at which the Jacobian of a cyclic quintic cover of the line
+has basic reduction. Theorem D gives our strongest unconditional bound
+for non-CM algebraic moduli with a real conjugate below $27/4$.
+It subsumes the bounds of Theorem A and Corollary A.1. Theorem A
+avoids $5$-adic concentration, and A.1 identifies the rational
+singular stable reduction criterion $v_5(J)\le2$. Theorem B gives
+an independent single-prime argument free of Siegel's theorem.
+Theorem C determines the canonical CM orbit, arc midpoint and
+discriminant of the common lattice controlling collisions. Examples
+show the limits of stronger contact and splitting criteria.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{Statements and conventions}
+Let $C_t$ denote the smooth completion of the curve in the title,
+$t\ne0,1$, and put
+\[
+ J=J(t)=\frac{(t^2-t+1)^3}{t^2(t-1)^2}.
+\]
+We count on the model over the field of moduli constructed below.
+Changing to a fixed form over that field affects good reduction at
+only finitely many primes and preserves the geometric Newton polygon.
+Basic means that each local block for the cyclotomic action is isoclinic.
+In one residue class this allows ordinary slopes. CM refers to the Jacobian.
+
+Theorem~\ref{extension} gives the strongest unconditional estimate.
+It strictly extends the scope of the numerical bounds in
+Theorem~\ref{main} and Corollary~\ref{rational}. The direct proof
+of Theorem~\ref{main} avoids $5$-adic concentration. The corollary
+records the rational criterion $v_5(J)\le2$ for singular stable
+reduction. Theorem~\ref{single} gives an independent single-prime
+route without Siegel's theorem. Extending that route by norm products
+would require new counts for ramified contacts and the dropped prime
+over $k(J)$. Theorem~\ref{common} supplies the canonical orbit,
+midpoint and exact lattice discriminant. The accompanying
+counterexamples delimit the contact and splitting rules.
+
+\subsection*{Notation table}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+$r=\sqrt5,\ u=(1+r)/2,\ w=ur$ & chosen generators\\
+$k=\Q(r),\ O=\Z[u],\ \tau$ & real field, integers and conjugation\\
+$F=\Q(\zeta),\ \zeta=e^{2\pi i/5}$ & deck field (bar denotes conjugation)\\
+$j=J/w^5,\ c=27/(4w^5)$ & scaled coordinate and right endpoint\\
+$P,Q,R$ & points over $\infty,0,27/4$ in the $J$ coordinate\\
+$v,\ Nv,\ f_v$ & prime, absolute norm and residue degree over $p$\\
+$K=k(\sqrt{-\lambda}),\ H_K$ & CM field and its Hilbert class field\\
+$Y=\log x,\ V=\log Y$ & auxiliary scale and its logarithm
+\end{tabular}
+\end{center}
+Valuations are normalized to have value group $\Z$ in the indicated
+local field. Write $\gg0$ for total positivity and $\log_i$ for the
+$i$-fold natural logarithm. Let $B_J(x,S)$ count good basic primes of
+$k$ outside a fixed finite set $S$ with $Nv\le x$.
+
+\begin{theorem}\label{main}
+Suppose $J\in k$, $27/4-J\gg0$, $v_w(J)<5$, and $C_t$ is non-CM.
+For all sufficiently large $x$,
+\[
+ B_J(x,S)\ge \exp\{c_0\log_2 x/(\log_3 x)^2\}
+\]
+with an absolute effective $c_0>0$. The same holds for distinct underlying
+rational primes after decreasing $c_0$.
+\end{theorem}
+\begin{corollary}\label{rational}
+This holds for every non-CM rational modulus $J<27/4$ with singular
+stable reduction at 5, equivalently $v_5(J)\le2$, without any restriction
+on the parity of $v_5(J-27/4)$.
+\end{corollary}
+This quantifies the non-CM rational case of \cite[Theorem 1.1]{LMPT}.
+We use that preprint only for comparison. The condition concerns the
+modulus since $4J-27=((t+1)(2t-1)(t-2)/(t(t-1)))^2$.
+We do not compute $x_0(J,S)$ numerically. In particular the fixed-curve
+height comparison and the separation of real thresholds affect it.
+
+\begin{theorem}\label{single}
+Under the hypotheses of Theorem~\ref{main}, maximal-order cycles with
+$(q)$ prime and $Y\le Nq\le2Y$ alone yield $\gg_{J,S}V/\log V$
+distinct good basic primes outside $S$ up to $x$. We count odd inert
+contacts and allow one ramified output per auxiliary ideal.
+\end{theorem}
+\begin{theorem}\label{common}
+For the cycles $\lambda=aq$ constructed in Section~\ref{cycles}, with
+$t$ fixed prime factors in $a$ and one variable factor $q$, the two
+real lists each have $2^t$ members. For a real root $\beta_0$ and complex
+conjugation $\iota$ at that root,
+\[
+ n_\lambda=h_K,\quad K(\beta_0)=H_K,\quad
+ k(\beta_0)=H_K^{\langle\iota\rangle}.
+\]
+Every root field over $k$ contains the square roots of all fixed factors.
+The arc midpoint has $J=-625/32$. At each odd inert output over $p>5$
+one rank-two $O$-lattice contains all the corresponding specialized
+generators. For these optimal witnesses split at $2$, its trace
+discriminant and norm covolume are
+\[
+ \mathfrak d=(4w\pi_v),\qquad
+ \operatorname{covol}_{\nrd}(\Lambda)=5\sqrt{5Nv},
+\]
+where $(\pi_v)=v$ and $\pi_v\gg0$. At most $O(2^t(1+Y/\sqrt{Nv}))$ distinct moving ideals
+in the indicated interval contribute there.
+\end{theorem}
+Here and below $\mathfrak d$ denotes an ideal. Sections~\ref{geometry}--\ref{examples}
+prove Theorem~\ref{common} and give counterexamples to stronger contact
+and splitting rules. The two counts then use separate exclusion arguments.
+Neither count invokes the following extension.
+\begin{theorem}\label{extension}
+Theorem~\ref{main} holds over $k(J)$ for any non-CM algebraic
+$J\ne0,27/4$ having at least one real embedding below $27/4$.
+In particular it includes all such rational moduli, even with potentially
+good reduction at 5. For $J\in k$ with $27/4-J\gg0$ the single-prime
+bound also survives removal of the condition at 5.
+\end{theorem}
+% BEGIN_DISCLOSURE
+\subsection*{Methodology and AI Assistance Disclosure}
+omoriray directed the research and bears sole responsibility for the
+arguments, citations and computations. OpenAI Codex and Gemini assisted
+with research, drafting, critical review and verification. The calculations
+test finite identities and examples. The proofs of uniform assertions
+are mathematical arguments subject to review.
+% END_DISCLOSURE
+
+\section{The marked disk and its real diameter}\label{geometry}
+Away from the three marked values set $z=4J/(4J-27)$ and use
+\[
+ y^5=x^3-3zx-2z.
+\]
+The discriminant is $108z^2(z-1)$ and the affine invariant of the
+three roots is $27z/(4(z-1))$. Indeed translating a monic cubic to
+$X^3+AX+B$ gives $J=27A^3/(4A^3+27B^2)$ by substituting the roots
+$0,1,t$. Affine changes and a fifth root of the leading coefficient
+identify the covers geometrically. The forms $x^a dx/y^b$ have order
+$3b-5a-6$ at infinity and are regular at finite points for $a\ge0$,
+$1\le b\le4$. This gives one each for $b=2,3$ and two for $b=4$,
+exhausting genus four by Riemann--Hurwitz. Mark the deck generator
+by squaring the usual generator so the multiplicities at indices
+$1,2,3,4$ are $1,2,0,1$. Call the real place below $1,4$ active.
+
+\subsection{Integral uniformization}
+As $t$ tends to zero the outer normalization is $y^5=x^2(x-1)$
+and $x=tX,\ y=t^{2/5}Y$ gives the inner component
+$Y^5=-X(X-1)$. Blowing up the separating disk and normalizing after
+base change gives one totally ramified node (the cluster weight is
+2 modulo 5). Both genera are two. This tame calculation also works
+in residue characteristic different from 5. The limit is of compact
+type with product polarization at $P$. Each factor has homology of
+rank one over $O_F$. The Minkowski bounds for discriminants 125 and
+5 are below two, so both class numbers are one. Also $O^\times=\pm u^\Z$,
+since a unit $1<a<u$ would have integral trace $a\pm1/a$ strictly
+between consecutive integers. The norm of $u$ is $-1$, giving narrow
+class number one and making every totally positive unit a square.
+
+The alternating pairing on each line is the trace of a purely imaginary
+coefficient times $x\bar y$ by adjointness of the deck action. Dividing
+by a common imaginary generator of the inverse different (use a power
+of $\zeta-\zeta^{-1}$) gives unit coefficients by self-duality.
+The two types agree at the inactive place and differ at the active
+one by the multiplicities. Thus their ratio has signs $(-,+)$ and
+rescaling the lines gives the Hermitian matrix $H=\diag(1,-1/u)$
+up to common scale.
+The Riemann relations now identify the marked component with the disk
+of negative lines modulo the projective image $\Gamma$ of the integral
+isometries of $H$. The orthogonal line determines the conjugate
+filtration and the inactive filtration is forced. Conversely these
+filtrations on the fixed lattice give polarized tori by the same
+relations. The period map extends at $P$ by the product just computed.
+Strong Torelli \cite{Weil} identifies marked isomorphisms up to central
+sign with curve isomorphisms commuting with the deck group. They fix
+the unique branch weight 2 and permute the three weight-one points.
+This proves injectivity on the smooth locus, and a product cannot be a
+smooth Jacobian with its canonical polarization. Compactness and openness
+give surjectivity. Centering the three roots makes every affine symmetry
+a scaling, of order three at $Q$ and two at $R$ only. At $P$ the two
+marked types differ and the automorphisms are $\mu_{10}^2$, projectively
+of order ten. Hence the signature is $(0;10,3,2)$.
+
+Put $\alpha=\zeta-\zeta^{-1}$, $\alpha^2=-w$. Solving the trace-zero
+skew-adjoint equations gives
+\[
+ s(D,b)=\begin{pmatrix}-\alpha D&b\\u\bar b&\alpha D\end{pmatrix},
+ \quad D\in k,\quad b\in F,\qquad \det s=wD^2-u b\bar b .
+\]
+Adjoining scalar $k$ gives $B_0=(-w,u)_k$. The integral intersection
+$\OO$ has diagonal $a,\bar a$ and off-diagonal $b,u\bar b$ with
+$a,b\in O_F$. Indeed pure imaginary integers are $\alpha O$ by the
+valuation at $w$ and invertibility elsewhere. The trace form is the
+orthogonal sum of two field pairings up to units and conjugation, so
+its determinant ideal is $(w)^2$. The second real place alone is
+ramified at infinity. Reciprocity and divisibility of the reduced
+discriminant by the algebra discriminant force ramification at $w$
+and maximality. Indeed a maximal local order in a division
+quaternion algebra has trace determinant of valuation two by
+the unramified quadratic presentation, and any proper suborder
+increases this by twice the index valuation.
+
+Set $s_P=s(1,0), s_Q=s(u,2)$. The rotations
+\[
+ A_P=\diag(1,(1+u\alpha)/(-1+u\alpha)),\qquad A_Q=(s_Q-1)/2
+\]
+are integral since $\alpha\equiv u-1\bmod2$ and the ratio is
+$-\zeta^2$. Direct multiplication gives $A_i^\dagger A_i=1$,
+projective orders ten and three, and $\Tr(A_PA_Q)=0$.
+In the positive cone of the determinant form at the active place
+a ray represents the negative eigenline. Normalizing to determinant
+one gives the hyperboloid metric (diagonalize the Hermitian form to
+$(1,-1)$). Its polar product gives
+$\cosh d(P,Q)=wu/\sqrt{3w}=\cot(\pi/10)\cot(\pi/3)$.
+Thus the rotations, up to inversion, are vertex rotations of the
+right triangle with angles $\pi/10,\pi/3,\pi/2$. The Poincar\'e polygon theorem for this reflection triangle
+gives area $2\pi/15$ for the orientation-preserving
+group, equal by Gauss--Bonnet to that of $\Gamma$. This proves
+$\Gamma=\Delta(2,3,10)$ in these coordinates.
+
+\subsection{Arcs and relative units}
+Geodesics are plane sections in the projective cone. Rotating the
+real off-diagonal direction through $\pi/10$ at $P$ gives
+$\alpha\zeta^{-1}k$ or its conjugate. With $s_R=s(-u,-\alpha\zeta^{-1})$
+the determinant of $xs_i+ys_j$ is respectively
+\[
+\begin{aligned}
+ q_{Q,P}&=3x^2+2wuxy+wy^2=-u(X^2-rD^2),\quad X=2x,\ D=y+ux,\\
+ q_{Q,R}&=3x^2-2wxy+wy^2,\qquad
+ q_{P,R}=w(x^2-2uxy+y^2).
+\end{aligned}
+\]
+Here $\Tr_{F/k}(\alpha\zeta^{-1})=w$, giving discriminants
+$16ru^2,4r,20u^3$. The integral $PR$ direction requires
+$b\in\alpha\zeta^{\pm1}O$ by the odd valuation of $\alpha$ at the
+ramified prime. Its determinant is divisible by $w$.
+
+Write $h=5^{1/4}$, $L=k(h)$ of signature $(2,1)$,
+$\eta=u^2+uh$, $A=\log\eta$. We have $O_L=O[h]$ by the
+discriminant $4r$, Eisenstein at $r$ and the fact that $r=2u-1$
+is not a square modulo 4 (its square root modulo 2 would be 1).
+On the $PQ$ line put $z'=X+hD$ and use
+\[
+ s_{\rm arc}=\tfrac12\log|(X+hD)/(X-hD)|,\qquad
+ v(z')=s_{\rm arc}/(2A)\pmod1 .
+\]
+The coordinate is signed distance by the polar product. The three
+successive vertices are at $0,\operatorname{arctanh}(2/(hu)),A$,
+since $\cosh A=u^2$ and $\cosh d(Q,R)=w/\sqrt{3w}$ give the last
+distance by addition. Reflection fixes the three marked values and
+thus induces the ordinary real structure. In the tiling, opposite
+rays at an odd vertex have different edge types and at an even vertex
+the same type. The line continues through $Q$ to a lift of $R$ and
+folds at $P,R$. The two different edges have disjoint interiors on
+the quotient. Consequently $J$ increases strictly from $-\infty$
+to $27/4$ on this segment and equality of projections is exactly
+$s_{\rm arc}\mapsto\pm s_{\rm arc}+2nA$. The remaining real edge is
+$PR$. Write $\|v\|$ for distance to $\Z$.
+
+For a totally positive squarefree integral determinant
+$\lambda\equiv-1\pmod4$, prime to $w$,
+the maximal-order condition on this diameter is
+\begin{equation}\label{par}
+ -u(X^2-rD^2)=\lambda,\quad X,D\in O,\quad (X,D)\equiv(0,u)\pmod2.
+\end{equation}
+Indeed testing the sixteen pairs modulo 2 in the quadratic form
+modulo 4 gives $(0,u),(u^2,1)$, and only the first makes
+$(1+s)/2$ integral. The order $O[(1+\sqrt{-\lambda})/2]$
+has squarefree discriminant ideal $(\lambda)$, hence equals $O_K$.
+Without squarefreeness take $\pi=169-16r$, $\lambda=3\pi^2$
+and $X+hD=(2+uh)(13+4h)^2$. Then $X=514+168u$,
+$D=240+185u$, $\lambda\equiv3\bmod4$ and \eqref{par} holds.
+Yet $X/\pi\notin O$ ($N(X/\pi)=322324/27281$), so the integral
+element $s/\pi$ with square $-3$ lies outside $\OO$ by its
+off-diagonal entry. The induced order is strictly nonmaximal.
+
+Multiplication by $\eta$ sends $(X,D)$ to
+$(u^2X+wD,uX+u^2D)$ and interchanges them.
+The relative norm-one units are $\pm\eta^\Z$. Otherwise reduce a
+positive unit $e=B+Ch$ to $1<e<\eta$. Then
+$0<C<u$ by $e-e^{-1}$ and $|C^\tau|\le1/h$ by the complex
+place. Thus $|NC|<2$ and $C=u^n$ requires simultaneously $n<1$
+and $n\ge1$. Only even powers preserve \eqref{par}.
+
+\subsection{An exact midpoint}
+The pair $X=D=1$ has determinant 2 and distance $A/2$ by substitution.
+It precedes $Q$. Put $g=s(1,1)$, so $g^2=-2$ and $g^\dagger g=2$.
+Over $O_F/2=\F_{16}$ there are five isotropic lines by the norm
+map to $\F_4$, one the image of $g$. The projective action is
+faithful on the reduced group since fixing three lines forces a
+scalar. The rotations retain orders five and three modulo 2 by the
+diagonal ratio and the unit off-diagonal entry. They generate $A_5$
+on the lines since both are even, order 15 would require an element
+of order 15 and order 30 would give an index-two subgroup of $A_5$.
+The order-two permutation is a double transposition.
+
+The line stabilizer is $\Gamma'=\Gamma\cap g\Gamma g^{-1}$ since
+$gO_F^2$ is the inverse image of the line. A projective scalar
+ambiguity has valuation zero by determinants. Thus $g$ acts on the
+cover as an involution, nontrivial by its odd determinant valuation.
+The branching partitions $5,3+1+1,2+2+1$ give genus zero by
+Riemann--Hurwitz. Send the point over $P$, the triple point over $Q$
+and the simple point over $R$ to $\infty,0,1$. Write $f=4J/27$.
+Comparing $f=aT^3(T^2+bT+c')$ and $f-1=a(T-1)(T^2+dT+e)^2$
+gives $ae^2=1$, $e=2d$, $2de=d^2+2e$, whence
+\[
+ f=\tfrac9{64}T^3(T^2+\tfrac53T+\tfrac{40}9),\quad d=4/3,\quad e=8/3 .
+\]
+The orbifold pairs of orders two and three are $\{\infty,1\}$ and
+the two quadratic roots of $f/T^3$. Fixing the first pair pointwise
+would give $2-T$, impossible by the other pair's sum $-5/3$.
+Interchanging the first and fixing the second would require sum 2.
+Interchanging both gives $(T+55/9)/(T-1)$ by substitution.
+Its fixed points $-5/3,11/3$ give $J=-625/32,35937/32$.
+The disk fixed point of $g$ lifts the midpoint $M$, selecting the
+negative value. In particular $v_5(J(M))=4$.
+
+\section{Oriented factors and the canonical orbit}\label{cycles}
+From now on $t$ in a factor count denotes the number of fixed primes.
+Put $L'=k(ih)$, $T=k(h,i)$, $\sigma(h)=ih,\ \sigma(i)=i$.
+The extension $T/k$ is biquadratic. Let $\fr m=(8\cdot5^d)O_T$
+with $d=1$ until Section~\ref{wild}. At $(3)$ both $r,-r$ are
+squares in $\F_9$ since their norms are $-5\equiv1$. Choose the prime
+$\fr A$ of $T$ whose restrictions are generated by $z_0=2+uh$
+and $\sigma z_0$ in $L,L'$. These choices are independent by the
+biquadratic group and $N_{L/k}z_0=-3/u$. Take degree-one primes
+\[
+ \fr Q=\fr A(b),\quad \fr R_i=(b_i),\quad b,b_i\equiv1\bmod\fr m,
+ \quad q=3N_{T/k}b,\quad r_i=N_{T/k}b_i .
+\]
+All underlying rational primes are distinct and avoid $2,3,5$.
+Set $a=\prod_i r_i,\ \lambda=aq$. These generators are integral by
+ideal norms and totally positive by complex pairing. We have
+$q\equiv3,\ r_i\equiv1\bmod8\cdot5^d$. Thus $N\lambda\equiv4\bmod5$
+and $\lambda\bmod w=\pm2$, so $K$ is unramified inert at $w$.
+A unit with norm $1\bmod5$ instead gives splitting there, precluding
+embedding in $(B_0)_w$. At 2 write $-\lambda=1+4H_2$.
+The polynomial $X^2-X-H_2$ splits by Hensel since $\bar H_2=1$
+has trace zero in $\F_4$. The distinct underlying primes give distinct
+degree-one prime ideals $(q),(r_i)$ by ideal norms. Thus every
+moving $\lambda$ is squarefree and
+$O_K=O[(1+\sqrt{-\lambda})/2]$. The relative discriminants
+$(\lambda),(w)$ are coprime, hence $O_E=O_F O_K$ for $E=FK$
+by unramified base change locally.
+
+Let $Z_\lambda$ consist of the distinct scaled coordinates $\beta$
+admitting an $F$-linear trace-zero skew-adjoint $s$ with $s^2=-\lambda$
+and $(1+s)/2$ integral. This means an optimal embedding in $\OO$ fixing
+the point, since commuting with the Hodge decomposition is precisely
+preserving the eigenline. At a fixed point such $s$ is unique up to
+sign. Indeed the real trace-zero stabilizer in $B_0$ is a line and
+independence over $k$ persists after scalar extension. At $P$ the
+marked centralizer is $F\oplus F$, excluding $E$. On the two active
+tangent lines $s$ acts by the same root of $-\lambda$ since the
+orthogonal eigenvalues are opposite and conjugation reverses them.
+The other two dimensions use both roots. Thus up to sign the CM type is
+$\Phi=\{(1,+),(4,+),(2,+),(2,-)\}$.
+Galois over $k$ preserves the conditions even when it interchanges
+the active labels by deck conjugation. Over the field of a root the
+action on $s$ is exactly the sign of $\sqrt{-\lambda}$ by the common
+active eigenvalue.
+
+Let $B_1=N_{T/L}$ and $B_2=\sigma^{-1}N_{T/L'}$. Use $*$ for
+conjugation over $k$ in $L$ and $y^{[+]}=y,\ y^{[-]}=y^*$.
+The real lists for $\lambda$ and $\lambda^\tau$, indexed by $j'=1,2$,
+are the folded angles of
+\begin{equation}\label{angles}
+\begin{aligned}
+ z'&=z_0 B_{j'}(b)\prod_i B_{j'}(b_i)^{[\epsilon_i]},\\
+ v(z')&=\theta_{q,j'}+\sum_i\epsilon_i\theta_{i,j'},\quad
+ \theta_{q,j'}=v(z_0 B_{j'}b),\quad \theta_{i,j'}=v(B_{j'}b_i).
+\end{aligned}
+\end{equation}
+Indeed the norms are $-\lambda/u,-\lambda^\tau/u$, respectively,
+and the pole of $B_{j'}b$ is canceled by $z_0$. All satisfy
+\eqref{par}. Every solution ideal chooses one prime above each
+factor by squarefreeness. Global conjugation fixes the choice over
+$q$ to the one displayed, after which only relative units remain,
+with even exponent by \eqref{par}. Coincident folded angles would
+give the same element up to sign, allowed translation and global
+conjugation, since distance and norm determine the two real images
+up to these choices. Unique factorization of ideals excludes coincidences.
+The other edge is excluded by $w$ and the vertex square classes are
+$w,3,w$. Thus there are precisely $2^t$ real roots on each side.
+
+\subsection{Identifying the coordinate over the reflex field}
+Apply the canonical model theorem and special point reciprocity
+\cite{Deligne} to $\mathrm{Res}_{k/\Q}PB_0^\times$, with the two
+half-planes at the active place, trivial datum at the compact place
+and level $U$ the finite projective normalizer of $\OO$.
+The cocharacter class marks exactly the active embedding, giving
+reflex field $k$. At split places the level is $\mathrm{PGL}_2(O_v)$,
+at $w$ the full projective group. The complex quotient is connected.
+Indeed lift a finite adele, generate its norm ideal totally positively,
+and realize that generator by the Hasse--Schilling norm theorem.
+After division by this rational group element, local units realize
+the remaining unit norms (use the unramified subfield at $w$).
+Strong approximation for $B_0^1$ off the active place then removes
+the norm-one part modulo the open unit subgroup \cite{Kneser}.
+A norm negative at the active place exchanges the half-planes.
+
+A positive rational normalizer has even norm valuations away from
+$w$. Multiply by $s_P$ if necessary to correct parity at $w$.
+Divide by a central generator of the square-root ideal and then by
+a unit to get norm one. The result belongs to $\OO^1$, while $s_P$
+is projectively $\diag(1,-1)$. Conversely an integral isometry
+normalizes the skew space and its integral intersection. Skolem--Noether
+and $B_0\otimes_k F=M_2(F)$ identify it projectively with a positive
+normalizer since the residual centralizer is scalar. Thus the group
+is exactly $\Gamma$. A sufficiently small torsion-free normal level
+gives a cover over $k$ with three different geometric branch indices
+$10,3,2$. Each branch point is therefore $k$-rational. The unique
+coordinate sending them to $\infty,0,27/4$ is the analytic $J$ above.
+
+At an optimal embedding write the point as $[x,1]$. The torus is
+$\mathrm{Res}_{k/\Q}(K^\times/k^\times)$ with cocharacter
+$(z,1)$ modulo the diagonal at the active place and trivial elsewhere.
+Its Galois stabilizer fixes the selected embedding of $K$, so
+the special reflex field is $K$. Multiplying the conjugate cocharacters
+over the embeddings gives the natural idele projection or its inverse.
+The rational stabilizer is the torus since the active stabilizer is
+the rotation group. At split algebra places a stable lattice is an
+invertible fractional local $O_K$-ideal, with homothety stabilizer
+$k_v^\times O_{K,v}^\times$. At $w$ the same expression is all of
+$K_w^\times$ by unramifiedness. Reciprocity therefore acts through
+\[
+ K^\times\backslash\widehat K^\times/
+  (\widehat k^\times\widehat O_K^\times)=\Cl(K),
+\]
+faithfully and transitively on the torus orbit since $h_k=1$.
+Every other embedding can be brought to the chosen one by rational
+conjugacy, reversing its sign first to match the active orientation.
+In the resulting $[x,g]$ each split component lattice is an
+$O_{K,v}$-ideal, so $g_v\in K_v^\times U_v$ projectively, automatic
+at $w$. Conversely these translates preserve optimality and can be
+returned to level representative 1 by connectedness. This proves
+there is precisely one orbit.
+
+Write $P_\lambda(X)=\prod_{\beta\in Z_\lambda}(X-\beta)\in k[X]$,
+$n_\lambda=\deg P_\lambda$. Since $\iota$ fixes a chosen real root
+and inverts ideal classes (the product with a conjugate descends to
+$k$), $\Gal(H_K/k)=\Cl(K)\rtimes\langle\iota\rangle$. We obtain
+\begin{equation}\label{orbit}
+ n_\lambda=h_K,\quad K(\beta_0)=H_K,\quad
+ k(\beta_0)=H_K^{\langle\iota\rangle},\quad
+ k(\sqrt{r_i}:r_i\mid a)\subset k(\beta).
+\end{equation}
+Indeed $K(\sqrt{r_i})/K$ is unramified since the valuation
+at $(r_i)$ becomes even, and $r_i$ is a dyadic square. Its real
+generator is fixed by $\iota$ and the quadratic subfield over $k$
+is normal, so it lies in every root field. The characters are independent
+by valuations. Inversion fixes $\Cl(K)[2]$, of size $2^t$ by the
+real list. Thus these characters exhaust the genus quotient.
+In contrast $q\equiv3\bmod8$ gives the ramified dyadic field $k_2(i)$
+since $-q$ is a square, while $H_K/k$ is unramified there.
+Finally $w^\tau=w/u^2$, so conjugating and changing scale gives
+$P_{\lambda^\tau}(u^{-10}j^\tau)=u^{-10n_\lambda}P_\lambda(j)^\tau$.
+
+\section{Stable reduction and norm signs}\label{local}
+\subsection{The wild fiber for nonintegral targets}
+Normalize $\nu(5)=1$, let $\delta=\zeta-1$, and allow finite base
+change. Permuting the roots makes $t,1-t$ integral with collisions
+at $t=0$ if any. Translate to $f=X^3+AX+B$ with
+$A=-(t^2-t+1)/3$. Write $m=\nu(A)$. If $m\ge5/6$ the roots are
+distinct modulo 5 and $B$ is a unit. Use $X=d'Z$, $\nu(d')=5/12$,
+$y=B^{1/5}(1+\delta Y')$. Subtract constants and divide by $B\delta^5$.
+Since $5/\delta^4\equiv-1$ by the cyclotomic equation, the reduction
+is $(Y')^5-Y'=b_3Z^3+b_1Z$, $b_3\ne0$. For $m<5/6$ take the
+critical points $a_\pm^2=-A/3$, $b_\pm=f(a_\pm)\ne0$. Set
+\[
+ X=a_\pm+d_\pm Z,\quad
+ \nu(d_\pm)=(5/4+\nu(b_\pm)-m/2)/2>m/2,\quad
+ y=b_\pm^{1/5}(1+\delta Y').
+\]
+The expansion $b_\pm+3a_\pm d_\pm^2Z^2+d_\pm^3Z^3$ gives disjoint
+disks and two equations $(Y')^5-Y'=b_2Z^2$ with nonzero coefficients.
+For pole order $n=2,3$ the different exponent is $4(n+1)$.
+Indeed $Z,Y'$ have orders $-5,-n$ at the totally ramified pole.
+Choose $1\le a'\le4$ with $-na'\equiv1\bmod5$ and multiply
+$(Y')^{a'}$ by a power of $Z$ to obtain a uniformizer. Each
+nonidentity translation changes it by a term of order $1+n$.
+Thus Riemann--Hurwitz gives genus $2(n-1)$, yielding genus four or two genera two.
+The smooth affine generic points of the special fibers define
+multiplicity-one divisorial valuations. Resolving together with a
+semistable model preserves these positive-genus components since
+point blowups add only rational curves \cite{Lipman}. The genus budget
+forces a tree and stability removes all possible rational tails or
+chains. Since a collision gives $\nu(J)<0$ and otherwise
+$\nu(J)=3m$, the dividing value is $5/2$. This proves the equivalence
+in Corollary~\ref{rational}, since $v_w=2\nu$ on $k$.
+
+In the second case the marked factors are isomorphic over the residue
+closure. Normalize both equations to $(Y')^5-Y'=Z^2$ and conjugate
+nonzero translations by $(Y',Z)\mapsto(bY',\sqrt b Z)$ for
+$b\in\F_5^\times$. On a factor the centralizer is $F$ by rank one
+on a prime-to-5 Tate space, integrally $O_F$ by maximality. Thus on
+the product it is $M_2(O_F)$ with conjugate transpose. Specialization
+preserves trace by the Tate module and preserves the polarization.
+Consequently $s$ has diagonal $d',-d'$ with $\bar d'=-d'$ and
+off-diagonal $b,-\bar b$. But
+$\lambda=-(d')^2+b\bar b\equiv b^2\bmod(1-\zeta)$ contradicts
+$\lambda\equiv\pm2\bmod w$. Every root is integral at $w$ and hence
+$v_w(P_\lambda(j))=n_\lambda v_w(j)$ for $v_w(j)<0$.
+
+\subsection{Denominators and ramification}
+Enlarge $S$ by the primes over $2,3,5$, bad primes and zeros and
+poles of $j,j-c$. Auxiliary ideals avoid $S$. For each local root
+orbit put $D=k_v(\beta)$, with indices $e_D,f_D$ relative to $k_v$.
+The projection formula for local Hilbert symbols (cup product
+followed by the local invariant) gives
+\begin{equation}\label{product}
+ \chi_v(P_\lambda(j))=\prod_D(-\lambda,j-\beta)_D,\qquad
+ v(P_\lambda(j))=\sum_D f_D v_D(j-\beta),
+\end{equation}
+where $\chi_v(y)=(-\lambda,y)_v$ is the Hilbert symbol. If
+$v\nmid2\lambda$ and some $(r_i/v)=-1$ then all $f_D$ are even
+by \eqref{orbit}, also for fractional values.
+
+\begin{lemma}\label{den}
+For $p>5$, $v_D(\beta)<0$ implies that $KD/D$ is unramified or trivial
+and $v_D(\beta)$ is even.
+\end{lemma}
+\begin{proof}
+The model over $D$ has $z\equiv1$, one simple root and a close pair.
+The outer component is the normalization of the original reduction,
+fixed pointwise by inertia. Scaling by the difference of the close
+roots gives the inner component as at $P$. Inertia preserves the
+components and commutes with the deck group since $\mu_5$ is unramified.
+Each factor has centralizer $F$ by Tate rank one. An inertia element
+negating $s$ would therefore kill both diagonal blocks of $s$,
+impossible since projecting $(1+s)/2$ would give $1/2$ on each
+factor. By the active eigenvalue rule $KD/D$ is unramified or trivial.
+Now inertia fixes $s$. The diagonal blocks are $d',-d'$ and the
+off-diagonal composites are $-\lambda-(d')^2\ne0$ since $K\ne F$.
+These are invertible rationally, so both off-diagonal maps are
+isogenies. Triviality on the outer Jacobian implies triviality on
+the inner one. Faithfulness on the curve excludes interchanging the
+close roots, which would act by $X\mapsto1-X$ in the inner coordinate.
+The discriminant square root is therefore unramified and
+$v_D(108z^2(z-1))=-v_D(\beta)$ is even.
+\end{proof}
+
+At $v\mid\lambda$, odd $e_D$ forces ramification over $D$ and hence
+integrality. An integral $J_\beta$ gives smooth reduction after base
+change since any branch collision gives a pole. Inertia negating
+$s$ acts by a marked automorphism whose affine permutation has even
+order, the kernel having order five. Centering the three roots
+makes the group cyclic and an involution forces the set
+$\{0,\pm d'\}$. Hence $\beta\equiv c$. For even $e_D$ the extension
+becomes unramified or trivial. In the absence of any root reducing to
+the target at this prime we conclude
+\begin{equation}\label{ram}
+ \chi_v(P_\lambda(j))=\chi_v(j-c)^{n_\lambda}.
+\end{equation}
+Indeed negative valuations contribute trivially by Lemma~\ref{den}.
+On units the ramified character is the residue symbol, so odd $e_D$
+contributes $\chi_v(j-c)^{f_D}$ and $\sum e_D f_D=n_\lambda$.
+For a single prime a contact here gives the ramified output directly.
+
+For composites designate one of the $t$ factors by $r_0$ and require
+\begin{equation}\label{neighbors}
+ \forall i\ \exists j'\ne i:\ (r_{j'}/(r_i))=-1,\qquad (r_0/(q))=-1 .
+\end{equation}
+At $(r_i)$ every $D$ contains $\sqrt{r_i}$ and the unramified quadratic
+field, hence $\sqrt{-\lambda}$ since the remaining factor is a unit.
+At $(q)$ all $f_D$ are even. Locally $H_K/k$ has $e=2,f\le2$ since
+the prime of $K$ has principal square. Thus when $e_D=2$ the completion
+is the whole local field of $H_K$, containing $K_v$. When $e_D=1$
+the root reduces to $c$ and gives $\chi_v(j-c)^2=1$. This proves
+unconditional local norm status even allowing contacts.
+
+For each $v\in S$ away from $2,w$ arrange some $(r_i/v)=-1$.
+As $n_\lambda$ is even for $t>0$, the wild factor is trivial.
+Dyadic splitting and global reciprocity now give
+\begin{equation}\label{sign}
+ \sgn N_{k/\Q}P_\lambda(j)=
+ \prod_{\substack{v\notin S,\ v\nmid\lambda\\v\ {\rm inert\ in}\ K}}
+ (-1)^{v(P_\lambda(j))}.
+\end{equation}
+A negative sign yields an odd valuation. At an inert prime Frobenius
+is a reflection in the generalized dihedral group, so $f_D=1,2$.
+Lemma~\ref{den} and \eqref{product} force a positive odd contact with
+odd $f_D$. Every $(r_i/v)$ must be positive. For a globally integral
+value use $W_\lambda=d_\lambda^2 P_\lambda(j)$, where $d_\lambda$
+is the absolute norm of the denominator ideal. Multiplication preserves
+all symbols and makes any odd valuation positive.
+
+For $a=1$, $n_q$ is odd by the unique real root. Make every prime
+of $S$ away from $2,w$ split. Unless there is a ramified contact,
+apply reciprocity to $(j-c)P_q(j)$ using \eqref{ram}. The factor
+$j-c$ is totally negative and a unit outside $S$. The required sign
+of $N_{k/\Q}P_q(j)$ is therefore
+\begin{equation}\label{singleSign}
+ -(-1)^{v_w(j)+v_w(j-c)} .
+\end{equation}
+For example $j=c-w^{-4}$ gives valuations $-5,-4$ and requires
+positive sign. Rational $J$ gives two odd valuations. In comparing
+with \cite[Remark 10.3]{LMPT}, scaling subtracts five from
+$v_w(J-27/4)$, reversing parity. Neither count imposes that parity.
+
+\section{Reduction and a common lattice}\label{lattice}
+At a positive contact outside $S$ the two cubic models have identical
+smooth reduction since $j,j-c$ are units. Use the active embedding to
+label $v\mid p$. For $p\ne5$ the geometric indices of $F$ are
+permuted by multiplication by $p$ modulo 5. On each local factor of
+$E_{\fr p}$ of $E$ the rational crystal has rank one over
+$E_{\fr p}\otimes_{\Q_p}K_0$, where $K_0$ is the fraction field
+of the geometric Witt ring. Indeed the eight
+embeddings occur once by CM comparison, or by faithfulness on the
+local factors and total height eight. Each slope summand is stable
+under this product of fields, and Frobenius permutes the factors
+transitively after grouping by inertia, forcing a single slope.
+By \cite[Conclusion 4.41 and Theorem 4.42, pp.~482--483]{CO}
+its value is dimension divided by height. On a good integral model
+with CM action the corresponding idempotent summand of the Lie
+algebra is a direct summand of a finite free module over a DVR,
+hence free. Its dimension therefore agrees on generic and special
+fibers. The slope is consequently the fraction of the
+decomposition orbit in $\Phi$ by the determinant of Frobenius
+\cite{TateGroups}. In ramification use local degree including inertia
+and the corresponding dimension of the lifted filtration.
+
+Write $U_1=0^2 1^2,\ H_1=(1/2)^4$ with superscripts denoting
+multiplicities. For unramified $K_v$ the results are
+\[
+\begin{array}{c|c|c|c|c}
+ p\bmod5&f_v&F/k\text{ at }v&K_v\text{ split}&K_v\text{ inert}\\ \hline
+ 1&1&\text{split}&U_1^2&U_1H_1\\
+ 4&1&\text{inert}&U_1H_1&H_1^2\\
+ 2&2&\text{inert}&(1/4)^4(3/4)^4&H_1^2\\
+ 3&2&\text{inert}&(1/4)^4(3/4)^4&H_1^2
+\end{array}
+\]
+In the first row inertness pairs each active plus with its minus.
+In the second, simultaneous inertness pairs $(1,+),(4,-)$ and
+$(1,-),(4,+)$, one hit each. With split $K_v$ the two signs
+instead give two hits and none. The inactive place contributes
+$U_1$ or $H_1$ respectively since 2 is full and 3 empty, independently
+of the other splitting, even with ramification. In the last two rows
+$p^2$ takes 1 to 4 with sign reversed precisely for inert $K_v$.
+The four-cycles therefore have counts $3,1$ or $2,2$ regardless of
+the first sign choice. For odd $p$ in these rows the sign is
+$(N\lambda/p)$ by the finite-field norm. At $(q)$ with $a=1$,
+$p=Nq\equiv4\bmod5$ and inertia joins both signs, giving two hits
+in four and basic reduction. Indeed centrality of the Newton
+cocharacter means scalar slopes in each geometric rank-two block.
+The table also clarifies the biquadratic splitting issue in
+\cite{LMPT}. An unramified decomposition group is cyclic, so two
+inert quadratic restrictions give two degree-two branches.
+
+\subsection{The rational algebra}
+For a geometric basic fiber $A_v$ put $C=\End^0_{O_F}(A_v)$.
+Over a finite field defining all endomorphisms write $\pi$ for
+Frobenius. In the semisimple commutative algebra $F[\pi]$ the roots
+above a given embedding of $F$ have equal valuations at each prime
+over $p$ by isoclinicity. Each local factor acts on a nonzero crystal
+by the idempotent decomposition. Ratios of these roots are units
+also away from $p$ by the Weil property, of modulus one at infinity.
+Kronecker's theorem and a common power give $\pi^n\in F$.
+Tate's theorem \cite{Tate} now gives
+$C\otimes\Q_\ell=M_2(F\otimes\Q_\ell)$ for $\ell\ne p$ by taking
+the $F$-centralizer on the rank-two Tate module. Thus $C$ is central
+simple of degree two over $F$. At $p$ injection into the geometric
+crystalline centralizer is equality by dimension, since an isoclinic
+block of rank two over a local field of degree $f$ has centralizer
+dimension $4f$ over $\Q_p$ (descend its matrix algebra along the
+$f$-step Frobenius). For $p\equiv1$ the active height-two half-slope
+blocks give the two division places, the ordinary ones split.
+In the other rows the variety is supersingular, isogenous to four
+copies of a supersingular elliptic curve by Tate's theorem after
+taking a common scalar Frobenius power. The centralizer has Brauer
+class $[D_{p,\infty}\otimes F]$, trivial by even local degrees.
+
+The standard involution $x\mapsto\trd(x)-x$ commutes with Rosati.
+Their composite is a semilinear automorphism with fixed algebra $B$.
+Galois descent gives $C=B\otimes_k F$ and $B^0$ consists of the
+trace-zero skew-adjoint elements. Positivity makes $B$ definite at
+both real places. Away from $p$ polarized Tate specialization identifies
+the intersection $\mathcal R=B\cap\End(A_v)$ locally with the maximal
+order of Section~\ref{geometry}. Indeed integrality is equivalent to
+preserving the Tate lattice, since killing $\ell^n$-torsion gives
+factorization through multiplication by $\ell^n$. The same saturation
+argument with Dieudonn\'e theory on $A_v[p^n]$ works at $p$, using
+approximation modulo $p^n$ for completed endomorphisms.
+
+At the inactive place when $p\equiv1$ the two dual blocks are
+multiplicative and etale. Arbitrary integral matrices on one determine
+the other by the fixed involution, giving a split maximal order.
+For $p\equiv4$ the two Frobenius steps on the dual blocks are an
+isomorphism and $p$ times an isomorphism by Hodge dimensions zero
+and two. On the source $M_1$ of the isomorphism descend by
+$p^{-1}\mathcal F^2=1$ to a free rank-two $\Z_{p^2}$-lattice.
+Indeed Lang's theorem gives a fixed basis modulo $p$, and successive
+corrections solve $X^{p^2}-X=C'$ entrywise over the residue closure.
+On this lattice $\langle x,\mathcal F y\rangle$ is perfect and
+skew Hermitian by
+$\langle\mathcal F x,\mathcal F y\rangle=p\sigma_p\langle x,y\rangle$
+with Witt Frobenius $\sigma_p$. Multiplying by a trace-zero unit
+and diagonalizing gives $(1,-1)$ by surjectivity of unramified unit
+norms. A commuting matrix is determined by its first block and
+preserves both lattices precisely when integral there. The fixed
+order consists of matrices with diagonal $a,\bar a$ and off-diagonal
+$b,\bar b$ for unramified integers $a,b$, of unit trace discriminant.
+This proves splitting and maximality. Consequently in every row
+\[
+ \Ram(B)=\{\infty_1,\infty_2,(w),v\}
+\]
+by parity of ramification, since in the degree-two rows there is
+only one prime above $p$.
+
+\subsection{Odd descent and the active order}
+Arithmetic Frobenius at $v$ preserves $B$ and $\mathcal R$ and fixes
+$k$, hence acts by $\Ad(b)$ of finite order by Skolem--Noether and
+finite definition of endomorphisms. This chooses a representative in
+$B$ even when Frobenius acts nontrivially on $F$. At an inert odd
+contact, specialization gives $\Ad(b)^{f_D}s=-s$ since $f_D$ is odd.
+In the unique maximal order of $B_v$, $s$ generates the quadratic
+residue field modulo the radical. Units act trivially there and a
+uniformizer acts by conjugation. Thus $v(\nrd b)$ is odd.
+If $\xi$ is the eigenvalue ratio, then
+$(\trd b)^2/\nrd b=2+\xi+\xi^{-1}\in k$ and $\xi$ is a root of
+unity of degree at most four. Its order lies in
+$1,2,3,4,5,6,8,10,12$. Except for order two, $1+\xi$ has norm
+supported on $2,3,5$ by evaluating the cyclotomic polynomial at
+$-1$. A nonzero left side has odd valuation, impossible for $p>5$.
+Hence $\trd b=0$ and odd descent gives $bs=-sb$.
+At $w$ the same residue action gives odd valuation. At every
+remaining place normalization of a split maximal order gives even
+valuation by lattice homothety. Narrow principality and square
+positive units permit central rescaling to $b^2=-w\pi_v$.
+
+Over the geometric Witt ring split the active local lattice by
+$O_F$ and $O_v[s]=O_{K,v}$ into lines $M_{i,\pm}$ by unramified
+idempotents and rational rank one. Let $h_{i,\pm}$ be valuations of
+the coefficients of $b$ to the opposite sign with the same index.
+They sum to one by the square relation. Perfect duality between
+$M_{i,\pm}$ and $M_{\bar i,\mp}$ and $b^\dagger=-b$ give
+$h_{i,\pm}=h_{\bar i,\pm}$, where $\bar i=5-i$.
+Let $e_{i,\pm}$ be the indices for $\mathcal F^{f_v}$ starting
+there. The one-step index cycles for $p=1,4,2,3\bmod5$ are
+$(1)(4),(1\,4),(1\,2\,4\,3),(1\,3\,4\,2)$ on the relevant indices.
+After $f_v$ steps the sign reverses and the index is $i$ or $\bar i$.
+Each step on a line has index zero or one since $pM\subset\mathcal F M$.
+The sum over signs is the target Hodge multiplicity or its complement.
+Exactly one target is active in each such path, even starting at
+2 or 3 when $f_v=2$. Thus $|e_{i,+}-e_{i,-}|=1$. Commutation gives
+\[
+ h_{i,+}+e_{i,-}=e_{i,+}+h_{i,-},\qquad
+ h_{i,\pm}=(1\pm(e_{i,+}-e_{i,-}))/2\in\{0,1\}.
+\]
+The calculation uses the whole semilinear cycle. Hence $b$ preserves
+the lattice and the intersection contains $O_{K,v}+O_{K,v}b$,
+the maximal order by the unramified quadratic presentation.
+
+\subsection{Discriminant and angular packing}
+For $T_1(x,y)=\trd(x\bar y)$ with quaternion conjugation put
+$\Lambda=\mathcal R\cap k(b)^\perp$, $S_b=\mathcal R\cap k(b)$.
+Orthogonality to $1,b$ is exactly anticommutation with $b$, so
+$\Lambda$ has rank two and contains every witness for this reduction.
+The inner action determines $b$ up to center independently of the hit.
+The determinant ideal is
+\[
+ \fr d=(\det T_1|_\Lambda)=(4w\pi_v)/[S_b:O[b]]^2 .
+\]
+At split places the order is self-dual. Projection onto the dual of
+either primitive summand is surjective by extension of linear forms,
+so the quotient by their direct sum identifies with either discriminant
+module. At $w,v$ take a trace-zero unramified unit $i_0$ anticommuting
+with $b$ (scale the inert generator locally). The bases $1,b$ and
+$i_0,i_0 b$ both have discriminant valuation one. Thus only $2$ could divide
+the index. There $(1+s)/2$ generates $O_{K,2}\simeq O_2\times O_2$.
+The two primitive orthogonal idempotents split the underlying rank-two lattice
+into two lines exchanged by $b$ since $bs=-sb$. As $b^2=-w\pi_v$
+is a unit, in an adapted integral basis
+$b=\left(\begin{smallmatrix}0&a'\\c'&0\end{smallmatrix}\right)$
+with $a',c'\in O_2^\times$. Thus $x+yb\in M_2(O_2)$ forces
+$x,y\in O_2$, proving $S_{b,2}=O_2[b]$ and $\fr d=(4w\pi_v)$.
+Rational trace multiplies the norm determinant by $5^2$ using
+$1,u$ twice. The norm metric halves the pairing in dimension four, so
+\[
+ N\fr d=80Nv,\quad
+ \operatorname{covol}_{T_1}(\Lambda)=5\sqrt{N\fr d}=20\sqrt{5Nv},
+ \quad \operatorname{covol}_{\nrd}(\Lambda)=5\sqrt{5Nv}.
+\]
+
+At each $(r_i)$ the nonsingular binary form has zero set contained
+in at most two lines. Chinese remaindering gives at most $2^t$
+sublattices of index ideal $(a)$. Two different moving ideals cannot
+give collinear vectors since their norm ratio would be square.
+Since $(1+s_i)/2\in\mathcal R$, both witnesses are $1$ modulo
+$2\mathcal R$. In a common sublattice $M$ as above,
+$s_1-s_2\in 2\Lambda\cap M=2M$ by odd index. Thus
+$s_1\wedge s_2\in 2\bigwedge^2 M=2a\bigwedge^2\Lambda$.
+The totally positive Gram determinant
+$\Delta=4\lambda_1\lambda_2-\trd(s_1s_2)^2$ belongs to
+$(4)\fr d(a)^2$. Since $N\lambda_i\le 2Y Na$, the real angles satisfy
+\[
+ |\sin\theta_1\sin\theta_2|=
+ \frac{\sqrt{N\Delta}}{4\sqrt{N\lambda_1 N\lambda_2}}
+ \ge\frac{4\sqrt{80Nv}\,Na}{8Y Na}=\frac{2\sqrt{5Nv}}Y .
+\]
+The first projective circle has length $\pi$ and each gap between
+successive points is at least the sine bound when there are two
+or more points. Thus
+\begin{equation}\label{collision}
+ H_v\le 2^t\left(1+\frac{\pi Y}{2\sqrt{5Nv}}\right)\ll 2^t(1+Y/\sqrt{Nv}).
+\end{equation}
+This proves Theorem~\ref{common}, including arbitrarily thin lattices.
+
+\section{Counterexamples, scope and remarks}\label{examples}
+For $\lambda=19+8u$ of norm 449, $u=13,19\bmod31$ give split and
+inert primes respectively by Euler's criterion. At the inert one
+$31^2$ has positive even valuation and trivial symbol. At the split
+one even valuation one gives trivial symbol. More geometrically take
+a good prime splitting completely in a normal closure defining a root,
+its marking and $K$. Chebotarev permits avoiding all exceptional primes.
+Approximate the root modulo the prime with difference of order one
+or two, imposing the real and wild inequalities by weak approximation.
+Frobenius fixes the specialized $s$, excluding anticommutation.
+At ramification the algebraic example $s=b$ also commutes.
+
+For the explicit \texttt{ray40} sign test put $h'=ih$ and use the ordered basis
+$1,h,h',hh'$ over $k$. Take $b_1,b_2$ equal to 1 plus 40 times
+the vectors $(0,1,2,-1),(1,0,1,1)$ and $b$ equal to 1 plus 40 times
+$(0,1,4,0)$ multiplied inside this increment by
+$(2-uh)(2-u^\tau h')/3$. Its possible pole is exactly at $\fr A$
+by the two conjugate factors. Relative norms as in Section~\ref{cycles}
+give the prime norms
+\[
+ 121942999613472001,\quad9302481803341121,\quad120780251765595880009 .
+\]
+For reproducibility certify each $n$ by removing all trial prime
+factors below 5000 from $n-1$, recursively certifying the remaining
+factor if greater than one, using trial division below 5000.
+For each larger $n$ the first $2\le a'\le79$ satisfying
+$(a')^{n-1}=1\bmod n$ and
+$\gcd((a')^{(n-1)/l}-1,n)=1$ for every prime $l\mid n-1$
+exists. This forces order $n-1$ modulo every prime divisor.
+Reducing $u$ as $-A/B$ at a generator $A+Bu$ gives both neighbor
+symbols and $(r_1/(q))$ equal to $-1$. Thus \eqref{neighbors} holds with the first fixed factor designated.
+The second norm is $2\bmod3$, so the corresponding element is
+nonsquare in $\F_9$ and excludes $v=(3)$ by \eqref{orbit}.
+For $y=u/113$ the three
+ramified symbols are positive by the same exponentiation. The three
+norms have symbols $+,+,-$ modulo 113, inert in $k$.
+Thus $Ny=-1/113^2$ and the only inert odd valuation is $-1$.
+This refutes an inference from signs alone, without claiming $y$
+is a polynomial value. The square multiplier in $W_\lambda$
+clears this obstruction to positivity. Even at an inert prime a
+positive even valuation alone supplies no odd orbit, whereas the
+split example above rules out deducing anticommutation from
+positive contact alone.
+
+\subsection{A ramified degree-one residue orbit}
+Take $\pi=169-16r$, $N\pi=27281$ prime by trial division,
+$\lambda=3\pi$. Here $(3)$ replaces the degree-one moving prime.
+The orbit proof only needs the optimal embedding and inertness at
+$w$. Multiply $z_0$ by $13+4h$ or its conjugate on the first side,
+and by $13+8u+(8+4u)h$ or its conjugate on the second. The latter
+factors have norms $\pi,\pi^\tau$ respectively by side. Folding
+gives two roots on each side. To check positions, reduce the absolute
+real ratio $|z'/z'^*|$ by powers of $\eta^4$ into
+$[\eta^{-2},\eta^2]$ and invert if below one. Comparing with
+$\eta$ and $|z_0/z_0^*|$ gives counts past $M,Q$ of $(1,1)$
+and $(1,0)$ respectively. Comparisons in $L$ use the signs of
+$X,D$ and, for opposite signs, $X^2-rD^2$.
+
+Here $O_K=O[\theta]$, $\theta^2-\theta+139-24u=0$.
+We detail the finite enumeration. The Minkowski bound
+$(4/\pi_{\rm circ})^2(4!/4^4)\sqrt{25N\lambda}$ is below 380,
+where $\pi_{\rm circ}$ is the circle constant. Factor the polynomial
+over each residue field of norm at most 380. Keep ideals
+$(\fr p,\theta-a')$ for roots $a'$, omitting inert factors,
+conjugate pairs and ramified squares as principal. Form all products
+of norm at most 380 with these restrictions, including the identity.
+For ideals $I_1,I_2$ let $m$ generate the relative norm of their
+product totally positively. Equivalence means $I_1\bar I_2$ is
+principal. Absorbing a unit square, test exactly
+\[
+ (2X+Y'\!)^2=4m-\lambda(Y')^2,\qquad
+ (X+Y'\theta)\bar I_1 I_2\subseteq(m).
+\]
+The inclusion suffices by equal norms. Enumerate
+$\Tr((Y')^2)\le\Tr(4m)/100$ since both images of $\lambda$ exceed
+100. For a square $z$ try both signs of $\sqrt{Nz}$ for the norm
+of its root and recover the trace from $\Tr z+2N(\sqrt z)$ by
+taking both square roots, then test the quadratic roots in $O$.
+Successive removal of equivalent ideals gives 192 candidates,
+78 classes, two fixed by inversion and 39 of each sign for the
+character of $\sqrt\pi$ (reduce the norm modulo $\pi$).
+The ramified classes coincide since their product is principal.
+Their common class $b'$ is nontrivial since $(\pi/(3))=-1$.
+Locally the decomposition group is generated by translation by $b'$
+and an inertia reflection. At 3 it fixes $\sqrt\pi$, at $\pi$ it
+negates it. Since the quotient modulo squares has order two, the
+reflections are conjugate respectively to inversion and its product
+with $b'$. For each class $x'$ group $x',b'x'$ and their inertia
+images. Take $e$ the inertia orbit size and $f$ the group orbit
+size divided by $e$. There are nineteen $(2,2)$ orbits at each
+prime and one further orbit, $(1,2)$ at 3 and $(2,1)$ at $\pi$.
+In the latter the stabilizer is the other reflection, nontrivial
+on $K$. Thus $\sqrt\pi$ alone does not ensure local containment of
+$K_v$. The first condition of \eqref{neighbors} fails here.
+
+
+
+\section{Degree and height}\label{height}
+Use $X=N\lambda$ and write $h_{\rm W}$ for absolute logarithmic
+Weil height. By \eqref{orbit}, $|d_K|=25X$ and Minkowski's bound,
+$n_\lambda\ll\sqrt X\log^3(2X)$. Indeed each class has an ideal of
+norm $O(\sqrt X)$ and the four local Euler factors give at most
+$d_4(n)$ ideals of norm $n$. Summing over three divisors gives
+the stated logarithms. This equality of degree and class number
+concerns the auxiliary CM orbit even when the target is non-CM.
+
+With $E^+=k(\sqrt{w\lambda})$, biquadratic factorization gives
+$L(s,E/E^+)=L(s,F/k)L(s,K/k)$ for finite parts.
+The variable quadratic character and its $\tau$-conjugate differ
+at $(q)$ yet have identical functions by permutation of ideals.
+The Page argument below therefore excludes an exceptional zero.
+For clarity, put $H'=\log(3X)$. At $1+1/H'$ the completed logarithmic
+derivative identity of Section~\ref{zeros} bounds the sum of
+$\Re(1+1/H'-\rho)^{-1}$ by $O(H')$ using Stirling and the absolute
+Euler bound. Moving to any real point in $[1,1+1/H']$ increases
+each summand at most a bounded factor by the zero-free region at
+height at most one and direct denominator comparison elsewhere.
+Thus $|L'/L(1,K/k)|\ll H'$ effectively. The functional equation
+gives the same bound at zero since the character is odd at both
+real places.
+
+The discriminant is $|d_E|=125^2 X^2$ by coprimality. The averaged
+Colmez formula \cite[Theorem 1.1]{YZ} bounds the mean stable Faltings
+height over the sixteen types by $O(H')$ since its variable terms
+are the logarithmic derivative at zero and a logarithmic discriminant
+ratio. The uniform lower bound in fixed dimension
+(by \cite[Theorem 1.1 and Remark 1.2]{Pazuki}, the height is
+$2h_\Theta+O(\log(2+h_\Theta))$ at fixed even level)
+then bounds each height above by $O(H')$. The required action is
+by the full ring $O_E$. At a fixed sufficiently high even theta
+level, \cite[Corollary 1.3]{Pazuki} gives
+$h_\Theta\ll1+\max(0,h_{\rm Fal})$. On the normalization of a
+finite level cover of the parameter curve the theta map is nonconstant
+by the theta embedding and Torelli. It and the $J$ map extend to
+the complete curve by properness. A sufficiently large multiple
+of the theta hyperplane pullback minus the pole divisor of $J$ has
+positive degree, hence height bounded below by ampleness. Functoriality
+gives $h_{\rm W}(\beta)\ll1+h_\Theta$. Consequently
+\begin{equation}\label{heights}
+\begin{aligned}
+ \sum_\beta(h_{\rm W}(\beta)+h_{\rm W}(j)+\log2)
+ &\ll_j \sqrt X\log^4(3X),\\
+ h_{\rm W}(P_\lambda(j))+h_{\rm W}(W_\lambda)
+ +|\log|N_{k/\Q}P_\lambda(j)||&\ll_{j,\epsilon} X^{1/2+\epsilon}.
+\end{aligned}
+\end{equation}
+Indeed the polynomial height here is the height of its value, bounded
+by the first sum, and $\log d_\lambda\le2h_{\rm W}(P_\lambda(j))$.
+Even before cancellation each positive local contribution to
+\eqref{product}, weighted by $\log Nv$, is bounded by twice the
+sum by the product formula in each root field. Thus $Na\le Y^{.01}$
+and $Nq\le2Y$ suffice for $Nv\le x$ since $X\le2Y^{1.01}$ and
+$1.01(1/2+.1)<1$. A ramified output is already bounded by $X$.
+
+\section{Two angles and a uniform prime estimate}\label{zeros}
+\subsection{Characters on the octic field}
+Order the four complex places of $T$ by the two real restrictions
+to $L$ and then the two real restrictions to $L'$ pulled back
+by $\sigma^{-1}$ on elements. With ordinary complex logarithmic
+moduli $l_j$ the increments in \eqref{angles} are
+\[
+ V_T(b)=((l_1-l_2)/(2A),(l_3-l_4)/(2A))\pmod{\Z^2},
+\]
+since a real relative norm here is a squared modulus. For a unit
+$\varepsilon\equiv1\bmod\fr m$ write $N_{T/k}\varepsilon=u^{2n}$.
+Then $u^n\equiv1\bmod2$. Dividing $B_1\varepsilon,B_2\varepsilon$
+by $u^n,(u^\tau)^n$ respectively gives norm-one units congruent
+to 1 modulo 2. They are even powers of $\eta$ up to sign since
+$\eta\bmod2$ has order two. Thus $V_T$ is well-defined on ray
+principal ideals. The two rows are independent on the hyperplane
+of log sum zero. They give a surjective torus map after quotient
+by ray units. Extend the two basic exponentials to fractional ideals
+prime to $\fr m$ by taking roots successively in the finite ray
+quotient. Denote the products of integer powers by $\Psi_m$,
+$m\in\Z^2$. On $\fr A(b)$ a fixed phase converts these into the
+required angle exponentials. Weak approximation on a deeper principal
+ray shows that no nonzero frequency, even squared and twisted by
+a finite character, is a norm power, by independence from the log sum.
+
+For $v\nmid10$ take a positive generator $\pi_v\gg0$ and let $\chi_v^T$
+denote the character of $T(\sqrt{\pi_v})/T$. Reciprocity gives
+\begin{equation}\label{chars}
+ (-q/v)=(\pi_v/(q))=\chi_v^T(\fr Q),\qquad
+ (r_i/v)=\chi_v^T(\fr R_i)
+\end{equation}
+for distinct primes. At 2 the relevant elements $-q,r_i$ are
+squares and at infinity $\pi_v$ is positive. Residue degrees at
+the auxiliary primes are one. Since $T/k$ is unramified away from
+$2,5$, each character ramifies above its own $v$ and none of the
+others. This proves independence modulo fixed ray characters,
+including simultaneous use of $v,v^\tau$ when distinct and of $(3)$.
+The common modulus $\fr f$ can be taken with
+$\log N\fr f\le C_{\fr m}+4\sum_v\log Nv$ by the quadratic
+discriminant bound. Specifying a ray class and $m_0$ signs expands
+into $h_{\fr m}2^{m_0}$ distinct characters with coefficient modulus
+$\rho_0=(h_{\fr m}2^{m_0})^{-1}$ by orthogonality, where
+$h_{\fr m}=|\Cl_{\fr m}(T)|$.
+
+\subsection{Zero-free region and uniqueness}
+For continuation and the functional equation use Tate's thesis
+\cite{Hecke}. The primitive completions here are entire of order
+one after clearing poles (see \cite[Ch.~5]{IK} for the analytic
+framework). Indeed Tate's split zeta integral with standard local
+test functions gives boundedness in fixed vertical strips away
+from poles for each completion (the characters here have no angular part). On $\Re s\ge2$ absolute convergence
+and Stirling give growth $\exp(O(R\log R))$ for $|s|\le R$,
+and reflection covers $\Re s\le-1$. Stirling on the positive
+real axis gives the matching order. Only the principal character
+can be a norm power by the independence above.
+The zeta function of the ray class field factors into the primitive
+$L$-functions of the ray characters. Both it and $\zeta_T$ have
+simple poles at one, so every nonprincipal factor is nonzero there.
+Deleting finitely many Euler factors preserves this conclusion.
+Let $H\ge H_0(T)$, $N\fr f\le e^H$, $|m|_\infty\le e^H$,
+$|t'|\le4e^H$. Take primitive representatives of $\chi\Psi_m$
+with $\chi$ modulo $\fr f$. Write $L$ locally for their functions.
+The log analytic conductor is $O_T(H)$ since the imaginary shifts
+are linear in $m$. All implied constants in the analytic
+conductor estimates depend only on the fixed field $T$. For $1<\sigma'\le2$, $s'=\sigma'+it'$,
+Hadamard factorization gives
+\begin{equation}\label{had}
+ -\Re L'/L(s')\le\ind_{L=\zeta_T}\Re(s'-1)^{-1}
+       +C H-\sum_\rho\Re(s'-\rho)^{-1}.
+\end{equation}
+Indeed the real constant in the logarithmic derivative of the entire
+completion cancels the regularizing terms by reflection about the
+critical line (pair $\rho,1-\bar\rho$ there). Removing the gamma
+factors costs $O(H)$ by Stirling and the pole at zero costs $O(1)$.
+The resulting identity has a two-sided $O(H)$ remainder, also after
+deleting Euler factors since $\sum_{\fr p\mid\fr f}\log N\fr p\le H$.
+At $2+it'$ this gives $O(H)$ zeros per unit height. At $1+d'+it'$
+a disk of radius $d'$ about $1+it'$ contains $O(1+d'H)$ zeros
+since each contributes $\gg1/d'$ and the Euler bound is $O(1/d')$.
+
+Add the Euler expressions for the principal character, the character
+and its square at heights $0,t',2t'$ with weights $3,4,1$ after
+deleting common bad primes. The sum is nonnegative by
+$3+4\cos t+ \cos(2t)\ge0$. Take $\sigma'=1+b/H$ with small fixed
+$b>0$. A zero $\beta+it'$ with $1-\beta<c_*/H$, $c_*\ll b$,
+costs at least $4/(b+c_*)$ after division by $H$, against $3/b+O(1)$.
+For nonreal characters there is no other pole. For real nonprincipal
+ones with $|t'|\ge b/H$ the extra pole costs at most $1/(5b)$.
+For $0<|t'|<b/H$ use the principal plus real character at real
+$1+2b/H$. The conjugate pair contributes at least
+$4b/((2b+c_*)^2+b^2)$ against $1/(2b)+O(1)$, also excluding
+multiple real zeros. For $\zeta_T$ its simple pole excludes a fixed
+neighborhood, and at $|t'|\ge4b/H$ the two extra poles cost at most
+$4/(17b)+1/(65b)$. Finally two distinct real primitive characters
+with such real zeros contradict positivity for the sum of
+$1,\chi,\chi',\chi\chi'$ at $1+b/H$, since two zeros outweigh one
+pole. Taking a common multiple costs at most $2H$ in log modulus.
+Decreasing $c_*$ gives Page uniqueness across moduli. A real twist
+must have frequency zero. The argument applies also over $k,\Q$
+with fixed archimedean parities. All constants here are effective.
+
+\subsection{Box mean square}
+For fixed ray modulus take $U\ge2,\ M\ge U^8$, and ideals
+$\fr b$ with $M<n=N\fr b\le2M$. Within a ray class write each
+ideal as a fixed representative times a principal ideal, reducing
+the generator by ray units so all four moduli are $\asymp M^{1/8}$
+by Dirichlet's theorem. In the coordinates
+$(V_T,\log(n/M))$ a box of width $1/U$ contains $O(M/U^3)$ ideals.
+Indeed after scaling to fixed annuli the three independent logarithmic
+rows and a complementary row have bounded Jacobian in polar coordinates.
+The remaining row and four arguments are bounded. Expanding by a
+fundamental cell of the fixed fractional lattice increases each width
+by $O(M^{-1/8})$, and only boundedly many translates occur. Hence
+\begin{equation}\label{box}
+ \sum_{|m_1|,|m_2|,|l|\le3U}
+ \left|\sum_{\fr b} a_{\fr b}\Psi_m(\fr b)n^{-il}\right|^2
+ \ll M\log^3(2U)\sum |a_{\fr b}|^2 .
+\end{equation}
+For the Gram row sum, group each distance in intervals $[i/U,(i+1)/U)$.
+The three geometric sums contribute at most $\prod CU/(1+i)$,
+using $\log2<\pi$ in the last coordinate. Sum harmonically and
+use symmetry, combining the finitely many classes by Cauchy.
+
+\subsection{Detection without logarithmic losses}
+For growing modulus we prove directly
+\begin{equation}\label{density}
+ \sum_{\chi\bmod\fr f,\ |m|_\infty\le e^H}
+ N(1-d',2e^H,\chi\Psi_m)\ll \exp(Cd'H),\quad 1/H\le d'\le1/10 ,
+\end{equation}
+where $N$ counts primitive nontrivial zeros to the right of or on
+the indicated line within the height range, with multiplicities.
+The total number is $e^{O(H)}$ by the ray class bound
+$h_{\fr f}\le h_T N\fr f$ and \eqref{had}, so assume $d'\le d_0$
+small. Write $D=d'$ in this subsection.
+
+For each zero $\beta+i\gamma$ counted take $\xi=1+D+i\gamma$
+and the $n_0$ zeros within $RD$ of $\xi$ for fixed $R>e^{10}$.
+Here $1\le n_0\ll RDH$ by \eqref{had} after shrinking $d_0$.
+Put $z_j=D/(\xi-\rho_j)$, so $\max |z_j|\ge1/2$.
+For $M_0=\lceil B DH\rceil$ with $B$ large there is
+$M_0<l\le M_0+n_0$ with $|\sum z_j^l|\ge e^{-2l}$.
+To see this normalize the maximum modulus to one and form
+\[
+ D_1(z)=\prod_j(1-z_jz),\qquad
+ F_1(z)=\sum_j z_j^{M_0+1}/(1-z_jz).
+\]
+The polynomial $D_1F_1$ has degree below $n_0$ and coefficients
+bounded by $2^{n_0}$ times the maximum of the first $n_0$ indicated
+normalized power sums. Some radius $1<r'<1+n_0/M_0$ gives
+$|D_1|\ge(c'n_0/M_0)^{n_0}$ throughout its circle. Indeed average
+$\sum\log|1-|z_j|r'|$ on the radius interval. Terms with modulus
+below $1/3$ are bounded below, and scaling the interval to unit
+length reduces the others to $\int_0^1\log|x-a|\,dx\ge-1-\log2$
+plus $\log(n_0/(3M_0))$. The residues of $z^{M_0}F_1(z)$ sum
+to minus the number of enclosed poles with multiplicity, at least
+one in absolute value. Bounding the integral and undoing normalization
+therefore gives for some $l$ the lower bound
+$2^{-l}\exp(-C n_0(1+\log(M_0/n_0)))$, sufficient since
+$n_0/M_0\ll R/B$ and $(r')^{M_0+n_0}\le e^{2n_0}$.
+
+Differentiate $-L'/L$ at $\xi$ $l-1$ times and multiply by
+$(-1)^{l-1}D^l/(l-1)!$. The other nontrivial zeros cost
+$O((1+DH)R^{2-l})$ since \eqref{had} bounds
+$\sum |D/(\xi-\rho)|^2\ll1+DH$. Gamma progressions of real
+distance at least one cost $O_T(D^l)$ by summing inverse powers.
+For the principal function any detected ordinate stays a fixed
+distance from the pole by its isolated neighborhood. Increasing
+$B$ then reducing $d_0$ gives for the primitive character $\psi$
+\begin{equation}\label{detect}
+ \left|\sum_{\fr b}\frac{\Lambda_T(\fr b)\psi(\fr b)}{n^{1+i\gamma}}
+ D e^{-D\log n}\frac{(D\log n)^{l-1}}{(l-1)!}\right|\gg e^{-2l}.
+\end{equation}
+Here $\Lambda_T$ is $\log N\fr p$ on prime powers and zero elsewhere.
+Fix an arbitrarily large $A_1$, increase $B$ further and choose
+$A_2\gg B$. Only primes in $A_1H\le\log n\le A_2H$ are needed.
+Indeed rational Chebyshev gives $\sum_{j\le\log n<j+1}\Lambda_T/n\ll1$.
+For $m'=l-1$, the low tail is
+$O((1+A_1DH)(2e A_1/B)^{m'})$ by the usual lower bound for the factorial.
+Above $A_2DH$, $y^{m'}/m'!\le e^{y/2}$ makes the upper tail
+$O(e^{-A_2DH/2})$. Higher powers in the middle cost
+$O_T(H^2e^{-A_1H/2})$ by summing over their bases. Shrink $d_0$
+again so these errors are negligible. Middle primes avoid $\fr f$.
+
+\subsection{A sifted Gram matrix}
+For squarefree multiplicative densities $0<g(\fr p)<1$ on a
+chosen prime set put $h_g(\fr p)=g(\fr p)/(1-g(\fr p))$ and
+$G(z)=\sum_{Nd\le z}\mu^2(d)h_g(d)$ over its products.
+There are real weights $\lambda_1=1,\ |\lambda_d|\le1$ on these
+squarefree ideals with $\sum_{d,e}\lambda_d\lambda_e g([d,e])=1/G(z)$.
+Indeed expanding by common divisors gives
+$\sum_b h_g(b)^{-1}(\sum_{b\mid d}\lambda_d g(d))^2$.
+Set the inner sum to $\mu(b)h_g(b)/G(z)$ and invert. The resulting
+absolute value is
+$\prod_{\fr p\mid d}(1+h_g(\fr p))$ times the sum of $h_g$
+on squarefree ideals prime to $d$ up to $z/Nd$, divided by $G(z)$.
+Multiplying each such ideal by every divisor of $d$ proves the bound.
+
+Use all primes with $g(\fr p)=1/N\fr p$ and $z=e^H$.
+Then $G(z)\gg H$ by partial summation since squarefree ideals have
+positive density. Indeed linear ideal counting by unit reduction and
+lattice volume gives $\#\{N\fr b\le x\}\sim c_T x$, and summing
+$\mu(d)$ over square divisors multiplies the constant by
+$1/\zeta_T(2)$ by dominated convergence.
+Set $W(\fr b)=(\sum_{d\mid\fr b}\lambda_d)^2$, equal to one on
+middle primes. For each fixed detecting $l$ take rows indexed by
+$(\psi,\gamma)$, repeated with multiplicity, of the form
+\[
+ W(\fr b)^{1/2}n^{-1/2-i\gamma}\psi_{\fr f}(\fr b)
+ \phi(\log n/H)
+\]
+where $\phi$ is smooth, supported in $[A_1/2,2A_2]$, equal to one
+on $[A_1,A_2]$, and the subscript deletes common bad factors.
+
+Expand each inner product. For $a'=[d,e]$ prime to $\fr f$,
+Mellin inversion gives the following product of the imprimitive function and a local factor,
+\[
+ L_{\fr f}(1+s+i\Delta,\psi\bar\psi')\,
+ (\psi\bar\psi')(a')(Na')^{-1-s-i\Delta},
+\]
+with
+$\Delta=\gamma-\gamma'$, against $\int\phi^2(u/H)e^{su}du$.
+Move to $\Re s=-1/2$. The functional equation on the left boundary
+and Euler convergence on the right, with Phragm\'en--Lindel\"of
+between $-1/2,3/2$ after removing a possible pole, give a critical
+line bound $e^{C_T H}(2+|\Im s|)^{C_T}$ by Stirling. Removed factors
+cost at most $2^{O(H)}$, sieve pairs $O(e^{2H})$, and integration
+by parts bounds the transform by
+$O_N(H e^{-A_1H/4}(1+|\Im s|)^{-N})$. Thus $A_1$ can be fixed
+to make each error $\ll e^{-10H}$ or smaller than the reciprocal
+of the total row count by an exponential factor.
+Only identical characters give a pole by frequency independence.
+Its residue at $-i\Delta$ is bounded by a constant times
+\[
+ \frac{H}{(1+H|\Delta|)^2}
+ \prod_{\fr p\mid\fr f}(1-1/N\fr p)
+ \sum_{(de,\fr f)=1}\frac{\lambda_d\lambda_e}{N[d,e]} .
+\]
+The product times the sum is at most $1/G(z)$ since it is the
+expectation of $W$ times the indicator of avoiding bad primes under
+independent divisibility events of probabilities $1/N\fr p$.
+Each ordinate interval of length $1/H$ has $O(1+DH)$ matching
+rows by \eqref{had} with radius $3D$. Thus the absolute Gram row
+sums are $O(1+DH)$.
+
+Input a column supported on middle primes with entries
+\[
+ n^{-1/2}(D\log n)e^{-D\log n}(D\log n)^{l-1}/(l-1)! .
+\]
+The squared norm is $O((DH)^2)$ by Chebyshev and partial summation
+of $1/N\fr p$ over the middle interval. Each output has modulus
+$\gg e^{-2l}$ by \eqref{detect}. The row count is therefore
+$O(e^{4l}(1+DH)^3)$ by the Gram bound. Summing over $O(1+DH)$
+possible $l=O(DH)$ proves \eqref{density}.
+
+\subsection{Mellin inversion and three supplies}\label{supply}
+Fix a nonnegative smooth weight $\psi_0$ supported in $(1,2)$
+of integral one. Mellin invert $-L'/L$ against
+$Y^s\widehat\psi_0(s)$, $\widehat\psi_0(s)=\int\psi_0(y)y^{s-1}dy$.
+Moving to $-1/2$ costs $O(Y^{-1/2}(H+1))$ by the functional equation,
+and trivial zeros on real part zero cost $O_T(1)$ by rapid decay.
+Horizontal sides can avoid ordinates by
+$\gg1/(H+\log(2+|\Im s|))$ along a sequence by the unit height
+count. Subtracting the Hadamard expansion at $2+i\Im s$ bounds the
+logarithmic derivative there by $O((H+\log(2+|\Im s|))^2)$,
+summing the distant terms by inverse squared distance. This leaves
+the principal term $Y$ when present and terms
+$-Y^\rho\widehat\psi_0(\rho)$. The tail above $2e^H$ costs
+$O_N(Y e^{-NH})$ over the family by arbitrary transform decay.
+Bad primes, powers and higher residue degrees cost
+$O_T(HV+\sqrt Y V^2)$ per character by counting rational bases.
+Zeros with real part at most $.9$ cost $O(Y^{.9}e^{CH})$ in all.
+For the others except the possible Page zero use \eqref{density}
+at $\max(d',1/H)$ and integrate the cumulative count against
+$Ve^{-Vd'}$ from $c_*/H$. For $H\le\eta_0 V$ with $\eta_0$ small,
+the sum of absolute nonexceptional errors divided by $Y$ is
+\begin{equation}\label{error}
+ \le C_1e^{-c_1 V/H}+O(e^{-H}+e^{-V/20}).
+\end{equation}
+The remaining single real term is negative with modulus at most $Y$.
+We record the precise applications.
+
+\begin{enumerate}
+\item For moving primes in Theorem~\ref{main} the modulus including
+the second condition in \eqref{neighbors} is fixed. No fixed character
+has a zero at one, so eventually none is exceptional. Put
+$H=b_2V/\log V,\ U=e^H$ with fixed $0<b_2<1$.
+Inside an open rectangle of widths $w_1,w_2\ge U^{-1/2}$ take
+a product of scaled smooth bumps bounded by one. Its mean is
+$\asymp w_1w_2$ and coefficients are
+$O_N(w_1w_2\prod_i(1+w_i|m_i|)^{-N})$ by integration by parts.
+Beyond frequency $U$ their sum is $O_N(U^{-(N-1)/2})=o(w_1w_2)$
+for $N\ge6$, handled by Chebyshev. Within the cutoff every error
+is weighted by $O(\rho_0 w_1w_2)$ and \eqref{error} already sums
+the family. Dividing by the maximum prime weight $O(V)$ and allowing
+at most four lifts gives $\gg_{\fr m,r_0}w_1w_2Y/V$ distinct
+moving ideals. The same holds on the principal class without a
+neighbor condition.
+\item For Theorem~\ref{single} minorize the indicator of a fixed open
+box by a finite trigonometric polynomial of positive mean $\mu$,
+uniformly approximating an interior bump and subtracting the error.
+Take $H=\eta_1 V$ with $\eta_1$ small enough relative to the fixed
+coefficients that \eqref{error} costs less than $\rho_0Y\mu/2$.
+Provided $N\fr f\le e^H$ and there is no unfavorable exceptional
+term this gives $\gg_J 2^{-m_0}Y/V$ ideals. A favorable term adds
+to the mean since an exceptional character has frequency zero.
+\item In the principal ray class require one symbol $\chi_v^T=-1$
+for $Nv\le e^s$. Take $Y=e^{C_4s}$ and $H=\eta_1V$ with
+$C_4\eta_1>5$, using the full torus. Any exceptional character
+involving the variable symbol has coefficient $-\rho_0$, hence
+favorable sign. Fixed exceptions disappear eventually. Comparing
+with the principal ray prime count gives an absolute positive lower
+bound on the proportion, uniformly in $v$. Indeed one may use
+the constant polynomial one, so the choice of $\eta_1,C_4$ is
+absolute and the fixed modulus only affects the starting point.
+\end{enumerate}
+
+\section{Composite amplification}\label{amp}
+\subsection{Excluding a prescribed set}
+Let at most $e^{\delta_0 s}$ primes $v\nmid10$ of norm at most
+$e^s$ be prescribed. Fix $r_0$ in the principal pool avoiding $S$
+and the finite angle restrictions below. Use scales
+$u_j=2^j A_0\log s$ stopping at $s/2\le u_J\le s$ (here the
+terminal subscript is an integer). At scale $u'=u_j$ use all
+degree-one principal ray primes of norm in $[e^{u'},2e^{u'}]$
+avoiding the fixed exclusions. Their number is
+$M\gg_{\fr m}e^{u'}/u'$ by Section~\ref{supply}. For this estimate
+of character sums alone multiply generators by unit squares to make
+both real images $\asymp e^{u'/2}$, possible by powers of $u^2$.
+
+Call $v$ exceptional at this scale if $|\sum_i(r_i/v)|>M/2$
+on the pool. Raise the sum to $l=\lceil5s/u'\rceil$ and group by
+products $\alpha\in O$. The coefficients satisfy
+\[
+ \sum a_\alpha=M^l,\quad 0\le a_\alpha\le4^l l!,\quad
+ \max(|\alpha|,|\alpha^\tau|)\le C^l e^{lu'/2}
+\]
+by unique ideal factorization and the four possible lifts.
+The quadratic Gauss sum and Cauchy bound the squared character sum
+of the products by the sum of squared additive sums over all nonzero
+frequencies modulo $v$, since the Gauss sum has modulus $\sqrt{Nv}$.
+In coordinates dual to $1,u$ the frequencies are separated by
+$\gg e^{-2s}$ on the two-torus. Each coordinate has denominator
+at most $Nv$, and a nontrivial additive character modulo a prime
+has precisely that conductor. For a coefficient box of side
+$D=C'^l e^{lu'/2}$ the additive large sieve gives
+$O((D+s e^{2s})^2\sum |a_\alpha|^2)$. Indeed dualize and partition
+each Gram row into squares of side comparable to $e^{-2s}$, with
+bounded occupancy. In each coordinate the geometric sum is
+$O(\min(D,1/\|t'\|))$, giving $O(D+s e^{2s})$ after summation.
+Dividing by $(M/2)^{2l}$ bounds the exceptional count by
+$(C_{\fr m}lu')^l\le\exp(C_2s\log s/u')$ since $lu'\ge5s$.
+The final $C_2$ can be absolute for sufficiently large $s$.
+A nonexceptional prime has probability at least $1/5$ of a nonsquare
+on one draw, allowing at most four zeros.
+
+Independently sample with replacement $\lceil10(b_j+\log s)\rceil$
+times per scale, where $b_0=\delta_0s$ and
+$b_j=C_2s\log s/u_{j-1}$ for $j>0$. Conditional on earlier success
+there are at most $e^{b_j}$ uncovered primes, so missing any
+nonexceptional one has probability at most $s^{-2}$ by a union
+bound. At most $s^{2C_2}$ remain. Use $C_6\log s$ draws at
+$C_4s$ from the third supply to cover these with probability
+$1-o(1)$, rounding up. For the old factors including $r_0$ apply
+the same supply with $s'=(C_4+2)s$ and $C_7\log s$ new draws.
+Choosing the constants large, every old factor has a new nonsquare
+neighbor with probability tending to one. Delete new factors hitting
+no old one. Reciprocity makes adjacency symmetric since all are
+$1\bmod4$, proving the first condition of \eqref{neighbors}.
+Separation is checked before deletion. Repeated rational primes
+have probability $O(H_0^2/\min M)=o(1)$ for total draw count $H_0$
+by bounded multiplicity. Summation gives
+\begin{equation}\label{budget}
+\begin{aligned}
+ H_0&\le10\delta_0s+20C_2s/A_0+O((\log s)^2),\\
+ t&\le10^{-5}s,\qquad \log Na\le C_3s(\log s)^2 .
+\end{aligned}
+\end{equation}
+Indeed successive $1/u_j$ sum geometrically and each scale costs
+$O(s\log s)$ in log norm over $O(\log s)$ scales. Choose $\delta_0$
+small and $A_0$ large so even two runs use fewer than $10^{-5}s$
+random draws together. All these choices and $C_3$ can be absolute.
+
+\subsection{Separation on both circles}
+Put $\xi=e^{-s/16}$. On either side suppress the second angle index.
+For all random draws excluding $r_0$ require
+\begin{equation}\label{sep}
+ \left\|\sum b_i\theta_i\right\|\ge\xi,\qquad
+ 0\ne(b_i)\in\{0,\pm2,\pm4\}^{H_0}.
+\end{equation}
+We first establish two deterministic bounds. For distinct underlying
+primes with support product $P_0$ the left side is $\gg P_0^{-4}$.
+Replace minus signs by conjugation and take the product of the
+corresponding $L$ generators to the absolute exponents. Its absolute
+norm $N'$ is at most $P_0^4$. Translate the angle to $[-1/2,1/2]$
+by $\eta^{2n}$ and balance the two relative norm images by a $k$
+unit. All four absolute values are now $\asymp(N')^{1/4}$ by the
+bounded ratio and the conjugate complex pair. The real images of
+$X+hD$ have like signs and $D\ne0$ by distinct ideal orientations.
+The complex images give $|D^\tau|\ll(N')^{1/4}$, so
+$|D|\gg(N')^{-1/4}$. The mean value theorem on the log difference
+gives $\gg(N')^{-1/2}$, even stronger than required.
+Second, the number of integral principal ideals of $L$ of norm in
+$[M,2M]$ admitting a generator of angle in an interval of length
+$b'$ is $O(b'M+M^{3/4}+1)$. Reduce and balance as above. In the
+four-dimensional Minkowski lattice scaled by $M^{-1/4}$, the log
+difference is an independent coordinate on bounded annuli. Enlarging
+by a lattice cell adds $O(M^{-1/4})$ to its width. Counting elements
+bounds the number of ideals regardless of nonunique angles.
+
+Work on the union of two independent runs. For each coefficient
+vector group indices by absolute coefficient 2 or 4. If both products
+of the upper norm bounds are below $D_*=e^{s/1024}$ the first
+estimate suffices on the distinctness event. Otherwise take the
+first qualifying group and its shortest prefix with
+$\sum(u'+\log2)\ge\log D_*$. This choice depends only on the
+coefficients and scales. Its length $l\le s/(1024 A_0\log s)+1$
+and actual product $d''$ satisfy
+$D_*2^{-l}\le d''\le2D_*e^{C_8s}$ with an absolute $C_8$ bounding
+the largest scale divided by $s$. Condition on the other draws.
+The product ideal in $L$ of the prefix with exponents one and
+prescribed conjugations recovers the unordered underlying primes.
+There are at most $4^l l!$ choices of lifts and orders, each draw
+having probability at most $C_{\fr m}s/Nr_i$. Failure forces an
+angle of the product into the preimage of an interval of length
+$2\xi$ under multiplication by 2 or 4. Applying the second estimate
+on $O(s)$ dyadic ranges and dividing by the product norm gives
+failure probability at most
+\[
+ O\left(s\,l!(C'_{\fr m}s)^l(\xi+2^{l/4}D_*^{-1/4})\right).
+\]
+Increasing $A_0$ gives $l!(C'_{\fr m}s)^l2^{l/4}\le e^{10^{-5}s}$
+by taking logarithms. Since $1/4096>10^{-5}(1+\log5)$ the union
+over all vectors and both sides still has probability $o(1)$.
+
+For any fixed finite sets of nonzero shifts on the two circles we
+can also impose
+\begin{equation}\label{shift}
+ \left\|t_0-\sum b_i\theta_i\right\|\ge\xi,\qquad
+ t_0\text{ a prescribed shift},\quad b_i\in\{0,\pm2\}.
+\end{equation}
+Use the preceding proof with $4\xi$ in \eqref{sep} and take more
+independent runs than the total number of shifts. With probability
+tending to one every pair has disjoint primes and satisfies the
+stronger separation on its union, and all runs achieve exclusion.
+If two runs failed the same shift, subtraction would contradict
+pairwise separation since the zero vector eventually cannot fail.
+Discarding at most one run per shift leaves a valid choice.
+
+\subsection{Parity rectangles and the first count}
+On each side take the distinct real target thresholds $0<d_j<1/2$
+on the folded arc, one per side for Theorem~\ref{main}.
+First choose $r_0$ so all $\pm d_j\pm\theta_0$ are distinct
+on that side. Only finitely many angles are forbidden, avoided
+on both sides by the fixed box supply before imposing any neighbor
+condition. Use all their nonzero differences as shifts in \eqref{shift}.
+For $\mathcal Z=\{\sum_{r_i\mid a}\pm\theta_i\}$ the jumps
+$\pm d_j-z'$, $z'\in\mathcal Z$, are now separated by at least
+$\xi$ by \eqref{sep} and \eqref{shift}. The number of negative
+real factors is
+$\sum_{j,z'}\ind_{\|\theta_q+z'\|>d_j}$ by monotonicity.
+Nonreal roots pair positively. Each jump changes exactly one
+indicator. Choose open arcs of width $\xi/8$ on either side
+of one jump, giving both parities. Independent choices in the two
+coordinates give a negative product throughout an open rectangle.
+For a single factor with $a=1$ this also gives fixed boxes of
+either sign for \eqref{singleSign}.
+
+Set $s=\kappa V/(\log V)^2$ with $0<\kappa<1/(200C_3)$.
+If there are fewer than $e^{\delta_0 s/2}$ available primes up
+to $x$, prescribe all of these of norm at most $e^s$ and the
+fixed $S$ away from $2,w$. Eventually there are at most
+$e^{\delta_0s}$ targets. By \eqref{budget}, $Na\le Y^{.01}$
+and the fixed factors have norms below $Y$. Since
+$s=o(V/\log V)$ the first supply gives
+$\gg_{J,S}e^{-s/8}Y/V$ distinct moving ideals satisfying
+\eqref{neighbors} and the sign. Each yields an inert odd contact
+by \eqref{sign}, of norm at most $x$ by \eqref{heights}, and
+larger than $e^s$ by exclusion. By \eqref{collision} total capacity is
+\[
+ \ll e^{\delta_0s/2+10^{-5}s\log2}(1+Ye^{-s/2})
+ =o(e^{-s/8}Y/V),
+\]
+since $\log V=o(s)$. This contradiction proves Theorem~\ref{main}
+with $c_0=\delta_0\kappa/2$ or smaller. Each rational prime supports
+at most two primes, absorbed by decreasing $c_0$. The stable reduction
+criterion proves Corollary~\ref{rational}.
+
+\section{The independent single-prime count}\label{one}
+Use only $a=1$ and the fixed rectangle for \eqref{singleSign}.
+Put $Z=V^6$ and suppose the distinct outputs up to $x$ from this
+interval, ramified ones included, number less than
+$n=\lfloor c_J V/\log V\rfloor$. At all outputs of norm at most
+$Z$ and all primes in $S$ away from $2,w$ require $(-q/v)=1$.
+The product $M_0$ of their norms satisfies
+$\log M_0\le6n\log V+O_S(1)$. Choose $c_J$ small enough to ensure
+$M_0\le Y^{.01}$ and the modulus bound in the second supply by
+\eqref{chars}. If there is an unfavorable exceptional character,
+drop the condition at the largest variable prime $v_0$ in its
+primitive conductor. Along any sequence with exceptions,
+$Nv_0\to\infty$ since bounded support gives bounded conductors
+and finitely many functions nonzero at one. Thus eventually no
+fixed condition is dropped. Ramification independence removes this
+character and Page uniqueness at the original $H$ excludes another.
+Write $\mathcal V$ for the remaining set, $m=|\mathcal V|$ and
+$M=\prod_{v\in\mathcal V}Nv$. The second supply gives
+\begin{equation}\label{onesupply}
+ \gg_J 2^{-m}Y/V\quad\text{distinct ideals},\qquad 2^m=Y^{o(1)} .
+\end{equation}
+Each must hit its own ramified prime or an inert prime with
+$Nv>Z$ or the dropped $v_0$, by \eqref{ram}, \eqref{singleSign}
+and \eqref{heights}. The first possibility costs at most $n$
+ideals. Inert primes above $Y^{1/10}$ in norm cost at most
+$O(n(1+Y^{.95}))$ by \eqref{collision}. Both are negligible.
+
+\subsection{Counting in residue classes}
+Write $P'=Nv\le Y^{1/10}$ for an inert output. Balance $q$ by a
+unit square to have both images $\ll\sqrt Y$, multiplying $s$
+by the same unit. This preserves the lattice and residue symbols.
+We count within the norm metric ball of radius $R'=C Y^{1/4}$.
+Its lattice covolume $D=5\sqrt{5P'}$ by Theorem~\ref{common}.
+The first minimum is bounded below since the two positive images
+of a nonzero integral norm have product at least one. Minkowski's
+second theorem gives four independent vectors of length $O(D)$,
+hence covering radius $O(D)$ by their parallelepiped.
+For $\fr l$ of norm $l$ a balanced generator gives $\fr l\Lambda$
+covolume $l^2D$ and a fundamental domain of diameter $O(\sqrt l D)$
+using nearest-point cells. When $\sqrt l D\ll R'$ the count in
+any union of residue classes of proportion $\rho'$ is
+\begin{equation}\label{cells}
+ \rho'\frac{\mathrm{vol}(B_{R'})}{D}+O((R')^3\sqrt l).
+\end{equation}
+Indeed divide the boundary shell volume $O((R')^3\sqrt l D)$
+by $l^2D$ and sum over at most $l^2$ classes.
+
+At $v'\in\mathcal V$, $L'=Nv'$, the negative determinant square
+class is $-w\pi_v$ by the discriminant formula. Let $\chi$ be
+the character of $k(\sqrt{-w\pi_v})/k$. The nonsingular form
+has $L'-\chi(v')$ preimages per nonzero value by the split product
+or the nonsplit field norm. Thus the proportion for the required
+sign is $\tfrac12(1-1/L')(1-\chi(v')/L')\le1/2$.
+Using $l=M$ in \eqref{cells}, the total for $Z<P'\le Y^{1/10}$ is
+\[
+ \ll n(2^{-m}Y/\sqrt Z+Y^{3/4}M^{1/2})=o(2^{-m}Y/V).
+\]
+
+\subsection{Recovering the dropped condition}
+If $v=v_0$ then $P'\le Z$. Sieve the norm for primality outside
+$\mathcal V$ and $2,w,v_0$ up to $z=Y^\epsilon$ with small fixed
+$\epsilon$. The divisibility density at $v'$ is
+$g=1-(1-1/L')(1-\chi(v')/L')\in(0,2/L']$.
+Use the square weights above with cutoff $D_0=Y^{.01}$ and only
+these sieving primes. Their main factor $1/G(D_0)\ll\prod(1-g)$.
+Indeed normalize the expansion of $\prod(1+h_g)$ to a probability
+distribution selecting each prime independently with probability
+$g$. The expected log product is $\le2\sum_{L'\le z}\log L'/L'
+\ll\log z$ by Chebyshev. Markov's inequality puts at least half
+the mass below the cutoff for small $\epsilon$.
+For each pair of weights $l\le MD_0^2$ in \eqref{cells}, so the
+total error is $O(Y^{3/4}M^{1/2}D_0^3)\ll Y^{.8}$, since there
+are $O(D_0^2)$ pairs and $\sqrt l D\ll R'$ throughout.
+All primes of $\mathcal V$ eventually lie below $z$ and their
+sign factors restore exactly the missing densities times $2^{-m}$.
+The three remaining omissions cost bounded factors. Thus we obtain
+\begin{equation}\label{return}
+ \ll 2^{-m}\frac{Y}{\sqrt{P'}V}
+       \prod_{Nv'\le z}(1-\chi(v')/Nv')+Y^{.8}.
+\end{equation}
+Here the ordinary Mertens factor follows by comparison with
+$\zeta_k(1+1/\log z)\asymp\log z$. For either Euler product the
+logarithmic comparison costs
+$O(1+\sum_{L'\le z}\log L'/(L'\log z)+
+\sum_{L'>z}(L')^{-1-1/\log z})=O(1)$ by Chebyshev. Hence the
+remaining product is $\ll1/L(1+1/\log z,\chi)$.
+
+If $v_0^\tau\ne v_0$, ramification distinguishes $\chi,\chi^\tau$
+but their functions agree, so Page excludes an exceptional zero.
+Otherwise $v_0=(p)$ and take $\pi_v=p$. The field
+$k(\sqrt{-wp})/\Q$ is cyclic quartic. A lift of $\tau$ divides
+the root by $u$ and its square negates it since $Nu=-1$.
+Factoring Dedekind zeta functions gives $L(s,\chi)$ as a product
+of conjugate nonreal quartic Dirichlet functions, again free of
+exceptional zeros. The log conductors are $O(\log(3P'))$ by the
+relative discriminant bound $(4w\pi_v)$ and conductor-discriminant
+formula. As in Section~\ref{height} the logarithmic derivative
+is $O(\log(3P'))$ throughout $[1,1+1/\log(3P')]$. At the right
+endpoint the Euler product is $\gg1/\log(3P')$ by comparison with
+$1/\zeta_k$. Integrating proves that \eqref{return} divided by
+\eqref{onesupply} is $O_J(\log(3P')/\sqrt{P'})+o(1)=o(1)$.
+This contradiction proves Theorem~\ref{single} without a Siegel
+lower bound. Finally even the smallest $n$ distinct primes of $k$
+have log product $\gg n\log n$ since at most two lie over a rational
+prime. Thus pointwise full exclusion with polynomial conductor in
+$Y$ has structural ceiling $O(V/\log V)$ on its number of conditions.
+
+\section{Extension beyond \texorpdfstring{$v_w(J)<5$}{the wild bound}
+and to general algebraic \texorpdfstring{$J$}{J}}\label{wild}
+Only here do we increase the fixed ray exponent $d$ of
+Section~\ref{cycles}. We keep all its other conventions.
+
+\begin{lemma}[Concentration]\label{concentration}
+Given $B_0'\ge0$, for all sufficiently large $d$, every root
+$\beta\in k_w$ of every such $P_\lambda$ satisfies
+$v_w(\beta)>B_0'$, uniformly in the number of factors.
+\end{lemma}
+\begin{proof}
+By Section~\ref{local}, $\beta$ is integral. In its good geometric
+model put $(d')^3=B\delta^5$ in the depressed cubic calculation.
+The reduced equation and the cube of its linear coefficient are
+\[
+ X_b:\ Y^5-Y=Z^3+bZ,\qquad
+ b^3=\overline{A^3/(B^2\delta^{10})},
+\]
+where here the bar means reduction. Indeed
+$A^3/B^2=27w^5\beta/(27-4w^5\beta)$, and $\delta^{10}/w^5$
+is a unit in the totally ramified cyclotomic field. Thus the cube
+lies in $\F_5$ and vanishes precisely for $v_w(\beta)>0$.
+Cubing permutes $\F_5$, so a choice of $d'$ gives $b\in\F_5$.
+The deck generator becomes a nonzero translation in $Y$.
+
+Lift arithmetic Frobenius fixing $\zeta$, possible by total
+ramification. It negates $s$ by the active eigenvalue rule and
+inertness in $K$. On the special fiber its action on geometric
+points is fifth power $\Pi$ followed by a deck-preserving
+automorphism, by uniqueness of stable reduction. Such an
+automorphism fixes the unique branch point on the quotient,
+so acts by $Z\mapsto aZ+c_1$, $Y\mapsto Y+g(Z)$.
+The difference of the cubics is $g^5-g$, with no finite pole
+and degree at most three. Thus $g$ is constant, $c_1=0$,
+$a^3=1$, $ab=b$, and $g\in\F_5$. For $b=0$ a change of
+identification by a cube root removes the multiplier since
+Frobenius inverts cube roots and squaring permutes them.
+Translations commute with $s$. Consequently $\Pi s=-s\Pi$.
+
+On each nontrivial deck eigenspace of the rational Tate module
+with scalars extended, invertible $s$ forces trace zero for $\Pi$.
+For $j'\in\F_5^\times$ the traces, up to relabeling, are
+\[
+ -\sum_{z\in\F_5}\zeta^{j'(z^3+bz)} .
+\]
+Indeed composing with translation by $a'$ gives one fixed point
+at infinity and five for each $z$ with $z^3+bz=-a'$.
+Fourier inversion of the curve trace formula gives the assertion.
+By the fifth cyclotomic polynomial vanishing requires a permutation.
+For $b=1,2,3,4$ the images of $0,\pm1,\pm2$ have cardinality
+three in each case. Hence $b=0$.
+
+On $X_0$ take $\rho(Z,Y)=(\zeta_3 Z,Y)$ with $\zeta_3$ primitive,
+and put $s_0=1+2\rho$ on its Jacobian. The quotient is the
+$Y$-line, so $1+\rho+\rho^2=0$ by pullback of the norm.
+Thus $s_0^2=-3$, $s_0^\dagger=-s_0$ and $\Pi s_0=-s_0\Pi$.
+Over $\F_{25}$ the trace of $Z^3$ vanishes precisely for $Z=0$
+or $Z^{12}=-1$. These thirteen inputs give five solutions each,
+so $\#X_0(\F_{25})=66$. Equality in the Weil bound and
+semisimplicity \cite{Tate} give $\Pi^2=-5$. Hence $I=\Pi/r$
+has square $-1$ and is skew-adjoint since $\Pi^\dagger\Pi=5$.
+Both $I,s_0$ commute with $F$. They generate the full centralizer
+\[
+ F+FI+Fs_0+FIs_0 .
+\]
+Indeed the quaternion algebra is simple and the Tate space has
+rank two over the scalar extension of $F$, bounding the dimension
+over $F$ by four. Anticommutation with $I$ leaves just the last
+two terms and skew-adjointness makes their coefficients real.
+Therefore
+\[
+ s=y s_0,\qquad y\in U_0=k(I),\qquad N_{U_0/k}y=\lambda/3 .
+\]
+Since $s_0^{-1}=-s_0/3$, $y$ is integral away from 3.
+Both $s,s_0$ are 1 modulo 2, so $y$ is also 1 locally modulo 2.
+
+Identify $U_0$ with $k(i)$ by $I\mapsto i$. Form $g$ as the
+product of $N_{T/U_0}b$ and all $N_{T/U_0}b_i$ from the ray
+construction, allowing independent conjugation of each norm.
+Above $q,r_i$ choose the branch supporting $y$, possible by
+splitting and norm valuation one. Then
+\[
+ N_{U_0/k}g=\lambda/3,\qquad
+ g\equiv1\pmod{8\cdot5^d}\quad\text{at 2 and 5}.
+\]
+At 3 the ideal of $g^{-1}$ is one prime over 3, whichever
+orientation was forced at $q$. Put $s'=g^{-1}s$. At $q,r_i$
+use $s'=(y/g)s_0$ to see integrality and elsewhere away from 5
+use $g^{-1}s$, since $O_{U_0}=O[I]$ by coprime discriminants
+and $I$ is integral as an endomorphism away from 5.
+At 5 only $5I=r\Pi$ is needed. Thus for $d\ge2$ we have
+$s'-s\in5^{d-1}(\End(\Jac X_0)\otimes\Z_5)$ and at 2
+$s'\equiv s\bmod2$. This proves global integrality of
+$(s'-1)/2$. Since $s$ induces conjugation on $U_0$, we have
+$(s')^2=-3$ and $(s')^\dagger=-s'$. Hence $(s'-1)/2$ is a
+polarized automorphism of order three commuting with the deck
+group. By strong Torelli \cite{Weil} it comes from the curve
+(the possible sign disappears for odd order). The automorphism
+calculation above leaves only $\rho^{\pm1}$. Changing the sign
+of $s$ if necessary gives
+\begin{equation}\label{lift}
+ (s-1)/2\equiv\rho\pmod{5^{d-1}\End(\Jac X_0)} .
+\end{equation}
+
+Suppose now that $d\to\infty$ along counterexamples. Compactness
+gives a subsequence $\beta_n\to\beta_*\ne0$ in $O_{k_w}$.
+Since $v_w(c)=-5$, the characteristic-zero cubic model is smooth
+near $\beta_*$. A single finite local extension suffices for good
+reduction of all the Jacobians, their endomorphisms $s$, deck
+actions and full symplectic level 7 structures. Indeed $s$ needs
+at most a quadratic extension, and trivializing 7-torsion costs
+at most $|\mathrm{GL}_8(\F_7)|$. Potential good reduction makes
+inertia finite on the Tate module. Its intersection with the
+torsion-free principal congruence kernel is trivial, so good
+reduction follows by the criterion of \cite{ST}. There are only
+finitely many extensions of bounded degree of a local number
+field. Over the resulting finite residue field the polarized
+level structures on the special fibers give finitely many moduli
+points. A further common unramified extension realizes their
+geometric identifications with $\Jac X_0$ and generators of its
+finitely generated endomorphism group. Denote the resulting
+valuation ring by $R_0$ and its maximal ideal by $\fr n$.
+
+Modulo $\fr n^m$ any special endomorphism multiplied by $5^{m-1}$
+lifts. Indeed at each successive square-zero thickening smoothness
+gives local lifts as maps. Differences take values in the tangent
+space tensored with the kernel, killed by 5. Postcomposition
+with $[5]$ therefore glues the maps and kills the defect in the
+group law as well. A group lift when it exists is unique, since
+a difference at one step is a homomorphism from a proper connected
+special fiber to a vector group. This also applies to maps to the
+dual. For $m\le d$, subtracting a lift of the multiple in
+\eqref{lift} from the actual lift of $(s-1)/2$ lifts $\rho$.
+Uniqueness preserves its order relation, polarization and
+commutation with the deck action.
+
+Use the separated fine moduli scheme of principally polarized
+fourfolds with full symplectic level 7 over $R_0$, fixing a
+primitive seventh root \cite{CO}. Pass to a subsequence with
+constant special point and constant matrices for $\rho$ and
+the deck generator on level structures. These matrices commute
+and have orders three and five by faithfulness on finite order
+automorphisms. All the integral points lie in one affine open
+about the special point. Its $R_0$-points are a closed subset
+of a finite power of $R_0$, so pass to a convergent subsequence.
+For each $m$ the limit modulo $\fr n^m$ is fixed by the first
+level change by the lifts just proved. The equalizer is closed
+and $\bigcap_m\fr n^m=0$, so the generic limit is fixed too.
+
+To identify the limit in characteristic zero, choose levels
+continuously on the smooth family near $\beta_*$ by a local inverse of
+the finite etale level cover, extending the field once if needed.
+The original choices differ by a finite group, hence by a constant
+after extraction. Separatedness identifies the generic limit
+with the Jacobian at $\beta_*$ and the second matrix with its
+deck action. The first level change gives a polarized automorphism
+of order three commuting with it, by faithfulness. Torelli again
+gives a curve automorphism. Its affine action permutes the three
+finite roots cyclically since the kernel has order five.
+Centering the roots makes this a multiplication of order three,
+forcing $A=0$ and $J_*=0$, a contradiction.
+\end{proof}
+
+\subsection{Norm products and proof of Theorem~\ref{extension}}
+By \eqref{orbit} the local root degrees at $w$ are one or two,
+unramified, since Frobenius is a reflection. For $j\in k^\times$
+take $B_0'\ge\max(0,v_w(j))$. Each linear root contributes
+$v_w(j)$ by Lemma~\ref{concentration} and each quadratic orbit
+an even integer. Thus
+\[
+ v_w(P_\lambda(j))\equiv n_\lambda v_w(j)\pmod2 .
+\]
+This suffices both for \eqref{sign} and for \eqref{singleSign}.
+The enlarged modulus is fixed before counting and coprime to
+all variable character primes. Thus the two counts over $k$
+continue to hold under their real hypotheses.
+
+Now write $M'=k(J)$ and apply the composite argument to
+\[
+ U_\lambda=N_{M'/k}P_\lambda(j).
+\]
+The product over pairs of embeddings computes this norm even when
+the tensor product of the two fields is disconnected. No factor
+vanishes by the non-CM hypothesis. Above each real place of $k$
+nonreal targets pair positively. The real targets are distinct
+since $J$ generates $M'$ over $k$. Those above $27/4$ give
+positive factors and those below give the distinct thresholds
+of Section~\ref{amp}, since the corresponding image of $w$ is
+positive. At least one side has a jump. On a side without jumps
+use any fixed open interval. The rectangle construction therefore
+gives negative absolute-field norm sign.
+
+Enlarge $S$ downstairs to include the primes below all exclusions,
+ramification of $M'/k$, and the denominators and local index
+primes of the generator $j$ (after clearing denominators).
+For $W\mid w$ choose the common $B_0'$ larger than every
+$v_W(j)/e(W/w)$ and zero. If $f(W/w)$ is even the norm
+valuation is even automatically. Otherwise unramified quadratic
+orbits stay quadratic and each linear term has valuation $v_W(j)$.
+Their number is even since $t>0$. At the other prescribed
+odd primes the nonsquare fixed factor makes every original
+root degree have even residue degree. After tensoring, every
+component still has even residue degree over the base since it
+contains the original local root field. This also excludes
+prescribed small inert outputs. Dyadic splitting persists.
+
+At $(r_i)$ containment of $K_v$ persists in every component.
+At $(q)$ the same applies for $e_D=2$. For $e_D=1$ the
+unramified quadratic pair reduces to $c$ and $j-c$ is a unit.
+Over each completion of $M'$ it either stays quadratic with
+even residue degree or separates into two linear terms with
+identical residue symbol, giving product one. This proves
+\eqref{sign} with $U_\lambda$ in place of $P_\lambda(j)$.
+
+An inert odd valuation now selects a place $W$ of odd residue
+degree and an odd relative orbit with positive odd contact by
+Lemma~\ref{den}, since the base change is unramified there.
+In fact the original orbit must be linear since a quadratic
+unramified orbit stays quadratic over odd residue degree.
+Thus $j$ reduces into the base residue field, forcing $f(W/v)=1$
+by the index exclusion. The descent and lattice calculation of
+Section~\ref{lattice} applies at $W$ with the same Frobenius
+on $F$. There are at most $[M':k]$ choices per base prime.
+The height sums in \eqref{heights} acquire at most a fixed
+degree factor by summing over the target embeddings. Hence the
+same supply and collision contradiction applies on prescribing
+the base primes below the putative short list. Since $NW=Nv$,
+this proves Theorem~\ref{extension}. For a fixed larger field
+of definition one can start with $x^{1/[M'':k]}$ for the
+compositum $M''$, since extension preserves geometric slopes.
+
+\subsection{CM values and scope}
+The point $P$ is a degeneration. At $Q,M,R$ the respective
+values $0,-625/32,27/4$ give actions by $F(\sqrt{-3})$,
+$F(\sqrt{-2})$ and $F\times F$. Indeed $s_R^2=-w$ splits
+over $F$ and trace zero excludes a scalar. These are CM actions
+of dimension eight. For any CM member take a CM algebra of
+maximal dimension containing the deck field (extend it inside
+the matrix factors of the CM endomorphism algebra). In a common
+normal closure take the conjugacy class of complex conjugation.
+Away from bad and ramified primes its orbits on embeddings are
+conjugate pairs, each meeting the type once. The slope formula
+of Section~\ref{lattice} gives only halves. Chebotarev thus gives
+positive density among rational primes, also for non-endpoint CM
+members. They can alternatively avoid equality with a moving
+cycle by deleting the one possible determinant square class
+on the characteristic-zero stabilizer line. At $R$ there is
+no interior jump. Without any real embedding below $27/4$
+the sign argument supplies no negative jump.
+
+\section{Software verification}
+Run \texttt{python -B scripts/verify\_certificates.py} with
+assertions enabled. Four groups check exact arithmetic.
+The real lists give $2+2$ and $4+4$ roots, four isolated flips
+per side and three Lucas-certified ray norms. There are 32 CM
+orbit tests, four quaternion examples and Cartier ranks $2,0$
+at $11,29$ for $Q$. The Dieudonn\'e counts modulo five are
+$16,32,32,16$ in residue order. Only $b=0$ passes the permutation
+test. The 192 ideal candidates give 78 classes split $39+39$.
+The sieve checks 104 binary forms. Additional checks cover
+8 cyclotomic norms, 625 field pairs, 6 sextic samples, 3 exponent
+margins and the nonmaximal example $3\pi^2$. Over $\F_4$ the
+20 nontrivial idempotents give 180 pairs with an invertible
+exchange matrix, none scalar. This checks the residue calculation
+for $\fr d=(4w\pi_v)$: independence of $1,b$ modulo $2$ excludes
+dyadic denominators by clearing a minimal power of $2$.
+Exact arithmetic checks the squared constants in the norm covolume
+$5\sqrt{5Nv}$ and separation bound $2\sqrt{5Nv}/Y$.
+Isolated reruns reject all 20 mutations, comprising 9 regression
+tests changing expected results and 11 changing computations
+(including numerical inputs).
+These finite tests do not establish uniform estimates.
+
+\begin{thebibliography}{99}
+\bibitem{CO} C.-L. Chai and F. Oort, Moduli of abelian varieties
+and $p$-divisible groups, \emph{Clay Math. Proc.} 8 (2009), 439--536.
+\bibitem{Deligne} P. Deligne, Vari\'et\'es de Shimura, interpr\'etation
+modulaire, et techniques de construction de mod\`eles canoniques,
+\emph{Proc. Sympos. Pure Math.} 33, part 2 (1979), 247--289.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ. 53, American Mathematical Society, 2004.
+\bibitem{Kneser} M. Kneser, Strong approximation,
+\emph{Proc. Sympos. Pure Math.} 9 (1966), 187--196.
+\bibitem{LMPT} W. Li, E. Mantovan, R. Pries and Y. Tang,
+Infinitely many primes of basic reduction for some abelian fourfolds,
+arXiv:2511.05322 (2025), for comparison only.
+\bibitem{Lipman} J. Lipman, Desingularization of two-dimensional
+schemes, \emph{Ann. of Math.} 107 (1978), 151--207.
+\bibitem{Pazuki} F. Pazuki, Theta height and Faltings height,
+\emph{Bull. Soc. Math. France} 140 (2012), 19--49.
+\bibitem{ST} J.-P. Serre and J. Tate, Good reduction of abelian
+varieties, \emph{Ann. of Math.} 88 (1968), 492--517.
+\bibitem{Hecke} J. Tate, Fourier analysis in number fields and
+Hecke's zeta-functions, \emph{Algebraic Number Theory},
+ed. J. W. S. Cassels and A. Fr\"ohlich, Academic Press, 1967, 305--347.
+\bibitem{Tate} J. Tate, Endomorphisms of abelian varieties over
+finite fields, \emph{Invent. Math.} 2 (1966), 134--144.
+\bibitem{TateGroups} J. Tate, $p$-divisible groups,
+\emph{Proc. Conf. Local Fields} (Driebergen, 1966),
+Springer, 1967, 158--183.
+\bibitem{Weil} A. Weil, Zum Beweis des Torellischen Satzes,
+\emph{Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II}
+(1957), 33--53.
+\bibitem{YZ} X. Yuan and S.-W. Zhang, On the averaged Colmez
+conjecture, \emph{Ann. of Math.} 187 (2018), 533--638.
+\end{thebibliography}
+\end{document}
