@@ -32,7 +32,7 @@
 \setcounter{tocdepth}{1}
 \title[Quantitative basic reduction in genus four]{Quantitative Basic Reduction for the Genus-Four Family $y^5 = x(x-1)(x-t)$}
 \author{omoriray}
-\date{December 30, 2026 (v2.0.0)}
+\date{December 31, 2026 (v3.0.0)}
 \subjclass[2020]{Primary 11G10, 11G18. Secondary 11M41, 11N36, 14H40}
 \keywords{Basic reduction, cyclic covers, CM cycles, quaternion orders, Hecke characters}
 \begin{document}
@@ -47,8 +47,11 @@ composite CM cycles. Theorem B gives an independent single-prime
 bound in the same range without Siegel's theorem. Theorem C determines
 the canonical orbit, arc midpoint and exact lattice discriminant.
 For rational moduli these primes satisfy $p\equiv\pm1\bmod5$.
-We prove a linear $5$-adic depth estimate and give a separate
-improvement under Hecke GRH.
+We prove a linear $5$-adic depth estimate. A fixed zero-free strip
+for finite order Hecke characters of the auxiliary octic field
+improves the bound to $\exp(c\log_2 x/\log_3 x)$ and allows a
+growing list of auxiliary signs. The specialization at $31/32$
+relies on the Cureton--Thorner report.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -1836,52 +1839,241 @@ and \eqref{return}, whose total relative cost at the dropped
 prime is still $O_J(\log(3P')/\sqrt{P'})+o(1)=o(1)$.
 This completes Theorems~\ref{extension} and~\ref{single}.
 
-\subsection{A conditional improvement}
-\begin{conditional}[Hecke GRH]
-Assume GRH for the finite order Hecke characters of $T$, including
-the principal character. In Theorem~\ref{extension} the lower bound
-can be replaced by $\exp(c_1 V/\log V)$ with an absolute effective
-$c_1>0$, retaining the residue restrictions.
-\end{conditional}
-\begin{proof}
-Only the fixed-factor selection in Section~\ref{amp} changes.
-Use one principal ray pool at $X_1=s^A$ for a sufficiently large
-absolute $A$, with the same fixed exclusions. For any $v\nmid10$
-of norm at most $e^s$, impose $\chi_v^T=-1$. In the smooth
-prime sum of Section~\ref{supply} at $X_1$, the principal term
-is $X_1/(2h_{\fr m})$ by \eqref{chars}. The error is
-\[
- O_{\fr m}\bigl(X_1^{1/2}(s+\log X_1)^2\bigr).
-\]
-Indeed the log conductor is $O_{\fr m}(1+s)$ and each zero
-contributes $O_N(X_1^{1/2}(1+|\gamma|)^{-N})$ under GRH.
-Sum by the unit-height count and include the deleted prime factors,
-powers and higher degrees as in the Mellin argument. The same
-estimate without the symbol has twice the main term. Sample with
-weights $\psi_0(N\fr R/X_1)\log N\fr R$ on degree-one primes.
-Thus the probability of a nonsquare is at least $1/3$ uniformly
-for large $s$, and every atom costs $O_{\fr m}(\log X_1/X_1)$.
+\section{A fixed zero-free strip and auxiliary primes}\label{strip}
+For fixed $1/2\le\theta<1$ let $\mathcal H_T(\theta)$ mean that
+every primitive finite order Hecke $L$-function over $T$, including
+$\zeta_T$, is nonzero in $\Re z>\theta$ wherever holomorphic.
+Only the principal function has a pole there, simple at one.
 
-Draw $h=\lceil c_2s\rceil$ times independently, $0<2c_2<10^{-5}$,
-keeping the fixed $r_0$. For $\delta_0<c_2\log(3/2)$ the probability
-of any miss among the prescribed primes or $r_0$ is at most
-$(e^{\delta_0s}+1)(2/3)^h$. Conditioning on each draw, the chance
-that some draw has no nonsquare neighbor among the others is at
-most $h(2/3)^{h-1}$ since $2X_1<e^s$. Repeated rational primes
-cost $O_{\fr m}(h^2\log X_1/X_1)=o(1)$. This gives the first
-condition of \eqref{neighbors}, with the second imposed as before.
-The separation proof uses only independence, the atom bound and
-scales between $A_0\log s$ and $C_8s$. Take $A\ge A_0$, increasing
-it if necessary for the prefix estimate. The same pairwise argument
-handles all shifts. Now $\log Na=O(s\log s)$ with absolute leading
-bound. Put $s=\kappa V/\log V$ with $\kappa$ sufficiently small
-to ensure $Na\le Y^{.01}$ and $\kappa< b_2$. Then
-$e^{-s/16}/8\ge e^{-H/2}$ in the first supply. The moving-prime
-count and collision contradiction use only these bounds,
-$t\le10^{-5}s$ and $\log V=o(s)$, proving the claim.
+\begin{conditional}[Fixed strip]
+Under $\mathcal H_T(\theta)$ the bound in Theorem~\ref{extension}
+improves to
+\[
+ B_J(x,S)\ge\exp(c_\theta V/\log V)
+\]
+with the same residue conditions and an effective $c_\theta>0$
+depending only on $\theta$.
+\end{conditional}
+
+\noindent\textbf{Consequence of the Cureton--Thorner report.}
+Taking \cite[p.~3, Theorem 1.1 and Corollary 1.2]{CT} as input
+gives this improvement with an absolute effective constant.
+Their theorem concerns Dedekind zeta functions of all number fields.
+Their corollary gives $\mathcal H_T(31/32)$ directly, including
+the nonprincipal factors at one. We have not independently replayed
+the reported formal proof. This consequence depends on that preprint.
+Theorems~\ref{extension}--\ref{common} use neither this input nor
+the strip hypothesis.
+
+\subsection{One logarithm in the auxiliary prime estimate}
+Keep the ray $\fr m$ of Section~\ref{wild} fixed. Locally write
+$j$ for a sign count and $L$ for a logarithmic bound. Prescribe
+one ray class and signs $\epsilon_v$ at a set $\mathcal P$ of $j$
+distinct primes of $k$ away from $2,5$. Put
+\[
+ D=h_{\fr m}2^j,\qquad L=1+\log N\fr f,\qquad
+ \fr f=\fr m\prod_{v\in\mathcal P}v\OO_T .
+\]
+Indeed the quadratic discriminant divides $4\pi_v\OO_T$, and
+$T/k$ is unramified at $v$. Odd valuation forces ramification at
+each prime above $v$ for its character alone among the generators
+in \eqref{chars}, even modulo the ray characters. Thus every
+nonempty product remains nonprincipal after any ray twist. The
+ray quotient for $\fr f$ maps onto that for $\fr m$ by approximation.
+Consequently the indicator on coprime ideals expands into $D$
+distinct characters with coefficients of modulus $1/D$, principal
+coefficient $1/D$. Also $L=1+\log N\fr m+4\sum_{v\in\mathcal P}\log Nv$.
+
+\begin{lemma}\label{smoothstrip}
+Assume $\mathcal H_T(\theta)$. With the fixed weight in
+Section~\ref{supply}, uniformly for $X\ge2$,
+\[
+ \sum_{\fr R}^{*}\psi_0(N\fr R/X)\log N\fr R
+ =X/D+O_T(X^\theta L).
+\]
+The star selects absolute degree-one primes of $T$ coprime to
+$\fr f$ in the given class with $\chi_v^T(\fr R)=\epsilon_v$
+for every $v\in\mathcal P$.
+\end{lemma}
+\begin{proof}
+For each primitive representative of conductor dividing $\fr f$
+use the contour of Section~\ref{supply} at frequency zero, first
+including prime powers. The completed function is regularized by
+$z(z-1)$ for the principal character and by $1$ otherwise.
+The pole of the principal finite function contributes
+$X\widehat\psi_0(1)=X$. By \eqref{had} at $2+in$ the number of
+nontrivial zeros with $|\Im\rho-n|\le1$ is
+$O_T(L+\log(2+|n|))$ for each integer $n$. Thus
+\[
+ \sum_\rho |X^\rho\widehat\psi_0(\rho)|
+ \ll_T X^\theta\sum_{n\in\Z}
+ \frac{L+\log(2+|n|)}{(1+|n|)^3}\ll_T X^\theta L .
+\]
+A zero of the finite function at the origin costs
+$O_T(1)$ by the gamma factors and nonvanishing at one for the
+dual after removing its possible pole. The new vertical integral
+costs $O_T(X^{-1/2}L)$ by reflection and Stirling.
+
+Deleting Euler factors to return to $\fr f$ costs $O_T(\log N\fr f)$.
+Indeed each omitted prime has at most one power in $(X,2X)$,
+of weight $O(\log N\fr p)$, and any extra factor zeros lie on
+$\Re z=0$. For powers of exponent at least two or primes of higher
+residue degree the rational base is at most $\sqrt{2X}$. Each base
+$p$ contributes $O_T(\log p)$ by the same observation, hence the
+total is $O_T(\sqrt X)$ by Chebyshev. This fits even at $\theta=1/2$.
+Summing with absolute coefficient mass one proves the formula.
 \end{proof}
 
-\subsection{CM values and scope}
+\subsection{Simultaneous signs and exclusion}
+In this section $A$ denotes a fixed exponent. Take
+\[
+ A\ge128,\quad A(1-\theta)>1,\quad
+ s=\kappa V/\log V,\qquad X=s^A,\qquad
+ \kappa=1/(100A).
+\]
+Use $b_2=1/2$ in the first supply of Section~\ref{supply}.
+Choose the fixed $r_0$ as in Section~\ref{amp}. We prove the
+corollary together with the following variant. The principal
+auxiliary pool may carry a varying sign list $\mathcal P$ as above,
+omitting $(r_0)$, provided
+\begin{equation}\label{poolcost}
+ D(L+V)=o(X^{1-\theta}),\qquad
+ \limsup_{x\to\infty}\frac{\log D}{\log X}
+ +\frac1A+1024\cdot10^{-5}\log 5<\frac14 .
+\end{equation}
+More precisely, fix any exclusion set $\mathcal E$ of at most
+$e^{\delta_0 s}$ primes $v\nmid10$ with $Nv\le e^s$, including the
+enlarged fixed $S$ away from $2,5$, where $\delta_0=10^{-7}$.
+For all sufficiently large $x$ one can choose a common $a$ giving
+$\gg_{J,S}e^{-s/8}Y/V$ distinct moving ideals, each forcing an
+output counted by $B_J(x,S)$ over some $v\notin\mathcal E$.
+The sets $\mathcal P,\mathcal E$ are fixed before sampling and
+may overlap. All random factors of $a$ obey the prescribed signs
+with at most one exception specified below. The list imposes
+no conditions on $r_0$ or the moving prime.
+For $\theta=31/32$ the sole size condition is
+$D(L+V)=o(X^{1/32})$, since then the limsup is at most $1/32$.
+For instance $A=128$, $j=\lfloor(\log s)/\log 2\rfloor$ and
+$Nv\le s$ on the list give
+$D\ll_{\fr m}s$ and $L\ll_{\fr m}1+(\log s)^2$.
+
+\begin{proof}[Proof of the corollary and variant]
+Let $c_2=10^{-6}$ and $h=\lceil c_2s\rceil$.
+Draw independently $h$ times in the principal ray with the prescribed
+signs, proportionally to the weights of Lemma~\ref{smoothstrip}.
+Keep the original fixed exclusions, which fall below $X$ eventually.
+Each draw has mass at most $O_T(D\log X/X)$ at any atom, as the
+normalizing sum is $(1+o(1))X/D$. At any one $v\notin\mathcal P$,
+$v\nmid10$, $Nv\le e^s$, requiring a negative symbol replaces
+$(D,L)$ by $(2D,L+4\log Nv)$. The resulting probability is
+$1/2+o(1)\ge1/3$ uniformly by \eqref{poolcost} and \eqref{chars}.
+This estimate includes the effect of omitting primes above $v$.
+
+At $\mathcal E\cap\mathcal P$ a prescribed negative sign already
+gives exclusion. Where the sign is positive we need a separate
+negative witness. If $r_0$ supplies it at every such prime, all
+draws may obey the list. Otherwise add one independent draw with
+the signs reversed at precisely the uncovered positive overlaps,
+keeping the other signs. The same estimates apply to it. Without
+this exemption or a separate negative factor, all positive symbols
+cannot provide the exclusion used in \eqref{sign}.
+
+The probability of missing any prime in $\mathcal E\setminus\mathcal P$
+or $(r_0)$ is at most $(e^{\delta_0s}+1)(2/3)^h=o(1)$ since
+$\delta_0<c_2\log(3/2)$. Condition on any random factor. Its prime
+lies outside $\mathcal P$ and has norm at most $2X<e^s$, so the
+probability that some random factor lacks a negative neighbor
+among the others is at most $(h+1)(2/3)^{h-1}=o(1)$.
+This proves the first requirement of \eqref{neighbors} with high
+probability, including $r_0$. Even across two runs, repeated
+rational primes cost $O_T(h^2D\log X/X)=o(1)$ by bounded lifting
+and \eqref{poolcost}. Thus $a$ is squarefree, and $2X<Y$ keeps
+$q$ distinct. We impose $(r_0/(q))=-1$ by the original fixed
+moving ray and character in the first supply.
+
+For clarity, redo the probabilistic part of \eqref{sep} on two
+runs with tolerance $4\xi$. There are at most $10^{-5}s$ random
+indices together for large $s$. When both group products are below
+$D_*=e^{s/1024}$, the deterministic lower bound is
+$\gg D_*^{-8}>4\xi$ on distinct primes for large $s$. Otherwise the chosen prefix has
+length $\ell\le s/(1024 A\log s)+1$ and product norm at least
+$2^{-\ell}D_*$. Conditional on the
+remaining draws, for each product ideal the at most $4^\ell\ell!$
+ordered lifts each cost at most $(C D\log X)^\ell$ divided by
+the product norm. Thus the interval count of Section~\ref{amp}
+on $O(s)$ dyadic ranges bounds failure on the distinctness event
+for one vector on one side by
+\[
+ O_T\left(s\,\ell!(C D\log X)^\ell
+       (\xi+2^{\ell/4}e^{-s/4096})\right).
+\]
+The cost includes $D^\ell$. With
+$\alpha=\limsup_{x\to\infty}(\log D/\log X)$, we have
+\[
+ \log\big(\ell!(C D\log X)^\ell 2^{\ell/4}\big)
+ \le (\alpha+1/A+o(1))s/1024
+\]
+by $\log(\ell!)\le\ell\log s$. The second inequality in
+\eqref{poolcost} absorbs both sides and all $5^{10^{-5}s}$
+vectors. The shifts in \eqref{shift} depend only on the targets
+and $r_0$. Taking a fixed number of runs exceeding the number
+of shifts gives a successful run by the same subtraction argument.
+
+Now $t\le h+2\le10^{-5}s$ and
+\[
+ \log Na\le\log Nr_0+(h+1)\log(2X)
+ \le(c_2 A\kappa+o(1))V<.01V .
+\]
+Thus $N\lambda\le2Y^{1.01}$ and \eqref{heights} with its tensor
+product bound gives $NW\le x$. The sign rectangle has widths
+at least $\xi/8\ge e^{-H/2}$ for $H=b_2V/\log V$.
+The first supply therefore gives $\gg_{J,S}e^{-s/8}Y/V$ moving
+ideals. By \eqref{sign} and the local argument of Section~\ref{wild},
+each forces an output outside $\mathcal E$ since every prime in
+$\mathcal E$ has a negative witness. This proves the variant.
+
+If $B_J(x,S)<e^{\delta_0s/2}$, take $\mathcal E$ to include all
+base primes away from $2,5$ below these outputs with $Nv\le e^s$,
+besides the fixed exclusions. This fits the size bound eventually.
+The forced inert contacts are away from $2,w$ and must now have
+$Nv>e^s$. By \eqref{collision}, allowing at most $[M':k]$
+lattices per base prime, the total capacity is
+\[
+ \ll_J e^{(\delta_0/2+10^{-5}\log 2)s}(1+Ye^{-s/2})
+ =o(e^{-s/8}Y/V),
+\]
+since $\delta_0/2+10^{-5}\log 2+1/8<1/2$, $s=o(V)$ and
+$\log V=o(s)$. This contradiction proves the assertion. For the
+corollary use the empty list and, for example,
+$A=\max(128,2/(1-\theta))$, giving $c_\theta=\delta_0\kappa/2$.
+\end{proof}
+
+\noindent\textbf{Limits of the argument.}
+For the pool alone the error divided by the main term is bounded
+by $O_T(DL/X^{1-\theta})$. One extra test up to $e^s$ replaces
+$L$ by at most $L+4s$ and doubles $D$. Thus $D(L+s)=o(X^{1-\theta})$
+also suffices in the first condition of \eqref{poolcost}.
+We stated the simpler budget using $V$.
+At the reported strip the condition with $V$ is equivalent to
+\[
+ (\log X)/32-j\log 2-\log(h_{\fr m}(L+V))\to+\infty .
+\]
+Even with no signs the stated relative error bound for one extra
+test tends to zero uniformly by this calculation only if
+$A(1-\theta)>1$. For fixed $A$, the $h$ factors of norm at least
+$X$ cost at least $c_2 A s\log s$ in log norm. Thus the height
+budget $\log Na\le .01V$ forces $s=O(V/\log V)$ in this construction.
+The width requirement $\xi/8\ge e^{-H/2}$ also gives
+$s\le 8H-16\log 8$ for the chosen supply.
+These restrictions concern the estimates used here. They give no
+converse about prime counts.
+The exponentially many exclusion tests are individual marginal
+estimates. Only the simultaneous list incurs $2^j$. The finite
+order hypothesis gives no corresponding estimate here for the
+nonzero angular frequencies. We keep the base ray, shifts and
+moving-prime conditions fixed throughout.
+
+\section{CM values and scope}
 The point $P$ is a degeneration. At $Q,M,R$ the respective
 values $0,-625/32,27/4$ give actions by $F(\sqrt{-3})$,
 $F(\sqrt{-2})$ and $F\times F$. Indeed $s_R^2=-w$ splits
@@ -1902,7 +2094,7 @@ the sign argument supplies no negative jump.
 
 \section{Software verification}
 Run \texttt{python -B scripts/verify\_certificates.py} with
-assertions enabled. Four groups check exact arithmetic.
+assertions enabled. Five groups check exact arithmetic.
 The real lists give $2+2$ and $4+4$ roots, four isolated flips
 per side and three Lucas-certified ray norms. There are 32 CM
 orbit tests, four quaternion examples and Cartier ranks $2,0$
@@ -1920,8 +2112,13 @@ Exact arithmetic checks the squared constants in the norm covolume
 $5\sqrt{5Nv}$ and separation bound $2\sqrt{5Nv}/Y$.
 We also check 240 permutation-matrix pairs, eight residue fields,
 nine bicanonical orders and 588 depth comparisons.
-Isolated reruns reject all 28 mutations, comprising 11 regression
-tests changing expected results and 17 changing computations
+For Section~\ref{strip} a model ray group of order three with up to
+four sign coordinates gives 1023 indicator tests, each including
+one further negative test. Of 4096 four-coordinate overlap patterns,
+1695 require an exemption in the stated rule. We check the exponent
+margins at $A=128$ by rational bounds.
+Isolated reruns reject all 40 mutations, comprising 13 regression
+tests changing expected results and 27 changing computations
 (including numerical inputs).
 These finite tests do not establish uniform estimates.
 
@@ -1933,6 +2130,9 @@ abelian varieties parametrized by Shimura curves,
 arXiv:2612.35850v1 (2026).
 \bibitem{CO} C.-L. Chai and F. Oort, Moduli of abelian varieties
 and $p$-divisible groups, \emph{Clay Math. Proc.} 8 (2009), 439--536.
+\bibitem{CT} D. Cureton and J. Thorner, Report: A quasi-Riemann
+hypothesis for Dedekind zeta functions, Hexagon 2610.00200v2
+(October 14, 2026), \url{https://hexagonmath.org/pdf/2610.00200v2}.
 \bibitem{Deligne} P. Deligne, Vari\'et\'es de Shimura, interpr\'etation
 modulaire, et techniques de construction de mod\`eles canoniques,
 \emph{Proc. Sympos. Pure Math.} 33, part 2 (1979), 247--289.

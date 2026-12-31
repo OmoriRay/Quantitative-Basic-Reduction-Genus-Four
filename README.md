@@ -2,9 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775453.svg)](https://doi.org/10.5281/zenodo.25775453)
 
-Preprint v2.0.0, December 30, 2026.
+Preprint v3.0.0, December 31, 2026.
 
-[Version DOI for v2.0.0](https://doi.org/10.5281/zenodo.25792454)
+**Local candidate pending independent review.**
+
+[Previous version DOI for v2.0.0](https://doi.org/10.5281/zenodo.25792454)
 
 Concept DOI: `10.5281/zenodo.25775453` (`v1.0.0`: `10.5281/zenodo.25775454`).
 
@@ -25,7 +27,17 @@ The nonsquare condition need not persist over a field containing t.
 | A | At least exp(c L2/L3^2) primes by composite CM cycles, unconditionally. |
 | B | Independent single-prime bound of order L2/L3 in the same range. |
 | C | Canonical CM orbit, midpoint and exact lattice discriminant. |
-| Conditional corollary | Under finite-order Hecke GRH over T, at least exp(c L2/L3) primes. |
+| Fixed-strip corollary | At least exp(c L2/L3) primes if finite-order Hecke L-functions over T, including zeta, have no zeros in Re z > theta for some fixed 1/2 <= theta < 1. |
+| Preprint-dependent consequence | The same improvement follows at theta = 31/32 from [Cureton and Thorner, v2, October 14, 2026, p. 3, Theorem 1.1 and Corollary 1.2](https://hexagonmath.org/pdf/2610.00200v2#page=3). We have not independently replayed their proof. |
+
+Theorems A, B and C are independent of that report. The smooth
+degree-one estimate has error O_T(X^theta L) against main term X/D,
+where L = 1 + log Nf and D = h_m 2^j for j simultaneous signs.
+At 31/32, D(L + V) = o(X^(1/32)) suffices for the auxiliary pool
+at X = s^A, A >= 128, s = kappa V/log V and V = L2. Exclusions
+use separate tests. A positive prescription at an exclusion prime
+needs a negative witness from the fixed factor or one exempt draw.
+The base ray and moving-prime conditions stay fixed.
 
 The direct argument for J in k with both values below 27/4 and
 v_w(J) < 5 avoids concentration. The general argument proves
@@ -45,7 +57,7 @@ examples and identities and do not certify the general proofs.
 ## Verification results
 
 Both editions have identical decoded page streams.
-The four certificate groups report the following results.
+The five certificate groups report the following results.
 
 - Real lists of 2+2 and 4+4 roots, 4 isolated flips per side, 4 parity
   pairs and 3 Lucas-certified ray norms.
@@ -61,12 +73,15 @@ The four certificate groups report the following results.
   and (2,1) at 27281.
 - 104 split/nonsplit binary forms, 8 cyclotomic norms,
   625 field pairs, 6 sextic samples and 3 additional exponent margins.
+- 1,023 indicator tests in a cyclic ray model of order three with up to
+  four signs and one extra test, 4,096 overlap patterns with 1,695
+  exemptions, and exact exponent checks at A = 128.
 
 Additional checks cover 240 permutation pairs, eight residue fields,
 nine pole orders and 588 depth comparisons (1 <= e <= 12, 2 <= d <= 50).
 
-All 28/28 negative mutations were rejected. Eleven regression tests change
-expected results. Seventeen change computations, including numerical inputs.
+All 40/40 negative mutations were rejected. Thirteen regression tests change
+expected results. Twenty-seven change computations, including numerical inputs.
 
 ## Reproduce
 

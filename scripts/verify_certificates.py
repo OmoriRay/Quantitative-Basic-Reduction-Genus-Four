@@ -55,9 +55,53 @@ def refinements():
     print("refinements: 240 permutation pairs, 8 residue fields, 9 pole orders, 588 depth checks")
 
 
+def strip_pool():
+    # Model ray group C_3. Pair its conjugate characters exactly.
+    indicators = 0
+    for j in range(5):
+        D = 3 * 2**j
+        for target in range(2**j):
+            for ray, signs in product(range(3), range(2**j)):
+                ray_sum = 1 + (2 if ray == 0 else -1)
+                walsh = sum((-1)**((signs ^ target) & mask).bit_count()
+                            for mask in range(2**j))
+                indicator = Q(ray_sum * walsh, D)
+                assert indicator == (ray == 0 and signs == target)
+                # Test an additional, independent negative symbol.
+                both = [Q(ray_sum * walsh * (1 - z), 2*D) for z in (-1, 1)]
+                assert both == [indicator, 0] and sum(both)/2 == indicator/2
+                indicators += 1
+    assert indicators == 1023
+
+    # Four simultaneous coordinates. A set bit records a negative sign.
+    exemptions = 0
+    for excluded, fixed, prescribed in product(range(16), repeat=3):
+        missing = excluded & ~(fixed | prescribed)
+        extra = prescribed ^ missing
+        assert excluded & (fixed | prescribed | extra) == excluded
+        assert (extra ^ prescribed) & ~excluded == 0
+        exemptions += bool(missing)
+    assert exemptions == 16**3 - 7**4
+
+    # log(3/2) > 1/3, log(2) < 1 and log(5) < 2.
+    gap, A = Q(1, 32), 128
+    c2, delta, cap = Q(1, 10**6), Q(1, 10**7), Q(1, 10**5)
+    kappa = Q(1, 100*A)
+    assert A*gap > 2  # D of order s and L+V of order s log s
+    assert Q(2, A) + gap < 1  # repeated rational primes
+    assert 0 < delta < c2/3 and 2*c2 < cap
+    prefix = (gap + Q(1, A))/1024
+    assert Q(1, 32*1024) < prefix and prefix + 2*cap < Q(1, 4096)
+    assert c2*A*kappa < Q(1, 100) and kappa/16 < Q(1, 4)
+    assert delta/2 + cap + Q(1, 8) < Q(1, 2)
+    print(f"strip: {indicators} indicators, 4096 overlaps, {exemptions} exemptions, margins OK")
+
+
 def mutations():
     # Recompile only the selected function, with an isolated global namespace.
     regression = [
+        (strip_pool, "== 1023", "== 1024"),
+        (strip_pool, "7**4", "6**4"),
         (refinements, "== 9", "== 8"),
         (refinements, "== 40", "== 39"),
         (first.quaternion_checks, "hilbert_w(-lam, -d) == -1", "hilbert_w(-lam, -d) == 1"),
@@ -71,6 +115,16 @@ def mutations():
         (nonmaximal, "514+168*u", "515+168*u"),
     ]
     logic = [
+        (strip_pool, "3 * 2**j", "3 * 2**(j+1)"),
+        (strip_pool, "signs ^ target", "signs | target"),
+        (strip_pool, "1 - z", "1 + z"),
+        (strip_pool, "2*D", "D"),
+        (strip_pool, "prescribed ^ missing", "prescribed"),
+        (strip_pool, "gap + Q(1, A)", "Q(1, A)"),
+        (strip_pool, "128", "64"),
+        (strip_pool, "10**7", "10**6"),
+        (strip_pool, "Q(1, 100*A)", "Q(100)"),
+        (strip_pool, "Q(1, 8)", "Q(1, 2)"),
         (refinements, "54**2", "53**2"),
         (refinements, "sign = -1", "sign = 1"),
         (refinements, "p*p-1", "p-1"),
@@ -234,5 +288,7 @@ if __name__ == "__main__":
     second.sieve()
     additional()
     refinements()
+    print("5. Fixed strip and auxiliary signs")
+    strip_pool()
     mutations()
     print("PASS (finite certificates only)")
