@@ -79,7 +79,7 @@ def strip_pool():
         missing = excluded & ~(fixed | prescribed)
         extra = prescribed ^ missing
         assert excluded & (fixed | prescribed | extra) == excluded
-        assert (extra ^ prescribed) & ~excluded == 0
+        assert (extra ^ prescribed) == missing
         exemptions += bool(missing)
     assert exemptions == 16**3 - 7**4
 
@@ -120,6 +120,7 @@ def mutations():
         (strip_pool, "1 - z", "1 + z"),
         (strip_pool, "2*D", "D"),
         (strip_pool, "prescribed ^ missing", "prescribed"),
+        (strip_pool, "prescribed ^ missing", "prescribed ^ excluded"),
         (strip_pool, "gap + Q(1, A)", "Q(1, A)"),
         (strip_pool, "128", "64"),
         (strip_pool, "10**7", "10**6"),

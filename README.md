@@ -4,8 +4,6 @@
 
 Preprint v3.0.0, December 31, 2026.
 
-**Local candidate pending independent review.**
-
 [Previous version DOI for v2.0.0](https://doi.org/10.5281/zenodo.25792454)
 
 Concept DOI: `10.5281/zenodo.25775453` (`v1.0.0`: `10.5281/zenodo.25775454`).
@@ -80,8 +78,8 @@ The five certificate groups report the following results.
 Additional checks cover 240 permutation pairs, eight residue fields,
 nine pole orders and 588 depth comparisons (1 <= e <= 12, 2 <= d <= 50).
 
-All 40/40 negative mutations were rejected. Thirteen regression tests change
-expected results. Twenty-seven change computations, including numerical inputs.
+All 41/41 negative mutations were rejected. Thirteen regression tests change
+expected results. Twenty-eight change computations, including numerical inputs.
 
 ## Reproduce
 
