@@ -4,6 +4,8 @@
 
 Preprint v3.0.0, December 31, 2026.
 
+[Version DOI for v3.0.0](https://doi.org/10.5281/zenodo.25820005)
+
 [Previous version DOI for v2.0.0](https://doi.org/10.5281/zenodo.25792454)
 
 Concept DOI: `10.5281/zenodo.25775453` (`v1.0.0`: `10.5281/zenodo.25775454`).
