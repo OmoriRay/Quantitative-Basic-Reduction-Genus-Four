@@ -113,8 +113,11 @@ def oriented_products():
     pairs = 0
     for z, y in combinations(products, 2):
         w = second.mul(z, second.conj(y))
+        translates = []
         for shift in (second.identity, second.period, second.conj(second.period)):
             a, d = second.mul(w, shift)
+            assert (a, d) not in translates
+            translates.append((a, d))
             assert abs(d.norm()) >= 1
             assert a*a - first.r*d*d == second.mul(w, second.conj(w))[0]
         pairs += 1
@@ -167,6 +170,7 @@ def mutations():
         (nonmaximal, "514+168*u", "515+168*u"),
     ]
     logic = [
+        (oriented_products, "second.mul(w, shift)", "w"),
         (oriented_products, "sign > 0", "sign != 0"),
         (oriented_products, "second.conj(y)", "y"),
         (oriented_products, "a*a -", "a*a +"),
