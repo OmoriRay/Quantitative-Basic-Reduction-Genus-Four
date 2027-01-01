@@ -2,14 +2,14 @@
   "title": "Quantitative Basic Reduction for the Genus-Four Family y^5 = x(x-1)(x-t)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "3.0.0",
-  "publication_date": "2026-12-31",
+  "version": "4.0.0",
+  "publication_date": "2027-01-01",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "We count good basic primes W of k(J), k = Q(sqrt(5)), for non-CM algebraic moduli with a real conjugate below 27/4. Both the composite bound exp(c log_2(x)/(log_3(x))^2) and the single-prime bound of order log_2(x)/log_3(x) require 4J-27 nonsquare at W and relative residue degree one. A fixed zero-free strip for finite-order Hecke L-functions over T gives exp(c log_2(x)/log_3(x)) and permits growing auxiliary sign lists. The specialization at 31/32 relies on the Cureton-Thorner v2 report, whose proof we have not independently replayed. We give an explicit 5-adic depth bound and an independent coarse collision proof alongside the exact lattice calculation. OpenAI Codex and Gemini assisted with research, drafting, auditing and verification. Sole responsibility rests with omoriray. Finite checks cover examples and identities.",
+  "description": "We count good basic primes W of k(J), k = Q(sqrt(5)), for non-CM algebraic moduli with a real conjugate below 27/4. Both the composite bound exp(c log_2(x)/(log_3(x))^2) and the single-prime bound of order log_2(x)/log_3(x) require 4J-27 nonsquare at W and relative residue degree one. A fixed zero-free strip for finite-order Hecke L-functions over T gives exp(c log_2(x)/log_3(x)) and permits growing auxiliary sign lists. Spacing oriented products permits D(L+s) = o(X^(1-theta)) without a separate prefix restriction. The specializations at 31/32 and 1/2 rely separately on preprints of Cureton and Thorner and of OpenAI (The arithmetic tensor curve II, Theorem 1.2). Neither preprint proof has been independently verified here. We give an explicit 5-adic depth bound and an independent coarse collision proof alongside the exact lattice calculation. OpenAI Codex and Gemini assisted with research, drafting, auditing and verification. Sole responsibility rests with omoriray. Finite checks cover examples and identities.",
   "license": "MIT",
   "keywords": [
     "basic reduction",

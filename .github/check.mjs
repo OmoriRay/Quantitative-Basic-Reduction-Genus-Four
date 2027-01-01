@@ -9,9 +9,9 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Quantitative Basic Reduction for the Genus-Four Family y^5 = x(x-1)(x-t)';
 const url = 'https://github.com/OmoriRay/Quantitative-Basic-Reduction-Genus-Four';
-const version = '3.0.0';
-const iso = '2026-12-31';
-const date = 'December 31, 2026';
+const version = '4.0.0';
+const iso = '2027-01-01';
+const date = 'January 1, 2027';
 const author = 'omoriray';
 const release = 'Preprint v' + version + ', ' + date + '.';
 const editions = ['paper/main', 'paper/tlms-submission'];
@@ -77,7 +77,7 @@ function metadata() {
   assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  title: "' + title + '"']);
   assert.deepEqual(cff.match(/^ *(?:version|date-released|license|year|month|notes|url|repository-code):.*$/gm),
     ['version: "' + version + '"', 'date-released: "' + iso + '"', 'repository-code: "' + url + '"',
-      'license: MIT', '  year: 2026', '  month: 12', '  notes: "' + release + '"', '  url: "' + url + '"']);
+      'license: MIT', '  year: 2027', '  month: 1', '  notes: "' + release + '"', '  url: "' + url + '"']);
   const byline = '- family-names: "' + author + '"';
   assert.deepEqual(cff.match(/^ *authors:.*(?:\n *-.*)*/gm),
     ['authors:\n  ' + byline, '  authors:\n    ' + byline]);

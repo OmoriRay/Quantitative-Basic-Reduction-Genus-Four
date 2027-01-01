@@ -2,7 +2,7 @@
 from contextlib import redirect_stdout
 from fractions import Fraction as Q
 from io import StringIO
-from itertools import product
+from itertools import combinations, product
 from math import gcd
 from inspect import getsource
 
@@ -97,9 +97,61 @@ def strip_pool():
     print(f"strip: {indicators} indicators, 4096 overlaps, {exemptions} exemptions, margins OK")
 
 
+def oriented_products():
+    # Exact arithmetic in O[h]. Include shared and reversed factors.
+    factors = [(first.K(x), first.K(y)) for x, y in [(9, 2), (9, 4), (13, 4)]]
+    norms = [second.mul(z, second.conj(z))[0] for z in factors]
+    assert [n.norm() for n in norms] == [6481, 5281, 27281]
+    assert all(n.tp() and second.prime(int(n.norm())) for n in norms)
+    products = []
+    for signs in product((-1, 0, 1), repeat=3):
+        z = second.identity
+        for sign, f in zip(signs, factors):
+            if sign:
+                z = second.mul(z, f if sign > 0 else second.conj(f))
+        products.append(z)
+    pairs = 0
+    for z, y in combinations(products, 2):
+        w = second.mul(z, second.conj(y))
+        for shift in (second.identity, second.period, second.conj(second.period)):
+            a, d = second.mul(w, shift)
+            assert abs(d.norm()) >= 1
+            assert a*a - first.r*d*d == second.mul(w, second.conj(w))[0]
+        pairs += 1
+    assert pairs == 351
+    # Both orientations together give a k-multiple with the same angle.
+    z = factors[0]
+    assert second.mul(z, second.conj(z)) == (norms[0], first.zero)
+    print(f"spacing: {pairs} oriented pairs, three unit translates each")
+
+
+def sign_budget():
+    A, theta = Q(128), Q(1, 2)
+    cap = Q(1, 10**5)
+    # 1 < log(5) < 2. Bound the old cutoff on both sides.
+    old = Q(1, 4) - Q(1, A)
+    assert Q(1, 5) < old - 2048*cap < old - 1024*cap < Q(1, 4)
+    endpoint = A*(1-theta) - 1
+    assert endpoint == 63 and endpoint/A > old
+    prefix, width = Q(1, 1024), Q(1, 16)
+    assert 8*prefix < width
+    for a, t in [(A, theta), (A, Q(31, 32)), (Q(201, 100), theta)]:
+        alpha = 1-t-1/a
+        assert alpha > 0 and 2/a + alpha < 1  # repeat cost
+        assert 1-alpha-1/a == t  # prefix saving after orderings
+        assert 2*cap < t*prefix
+    # D=s^63/(log s)^b, L=O(s). Compare the log powers after division.
+    for b, passes_V in [(2, True), (1, False)]:
+        assert -b < 0 and (1-b < 0) == passes_V
+    print("sign budget: old cutoff, new prefix, repeats, both logarithmic endpoints OK")
+
+
 def mutations():
     # Recompile only the selected function, with an isolated global namespace.
     regression = [
+        (oriented_products, "== 351", "== 350"),
+        (oriented_products, "6481", "6482"),
+        (sign_budget, "== 63", "== 64"),
         (strip_pool, "== 1023", "== 1024"),
         (strip_pool, "7**4", "6**4"),
         (refinements, "== 9", "== 8"),
@@ -115,6 +167,15 @@ def mutations():
         (nonmaximal, "514+168*u", "515+168*u"),
     ]
     logic = [
+        (oriented_products, "sign > 0", "sign != 0"),
+        (oriented_products, "second.conj(y)", "y"),
+        (oriented_products, "a*a -", "a*a +"),
+        (oriented_products, "second.mul(w, shift)", "second.mul(w, factors[0])"),
+        (sign_budget, "Q(1, 5)", "Q(1, 4)"),
+        (sign_budget, "8*prefix", "64*prefix"),
+        (sign_budget, "2/a +", "3/a +"),
+        (sign_budget, "1-alpha-1/a", "1-alpha"),
+        (sign_budget, "1-b < 0", "1-b <= 0"),
         (strip_pool, "3 * 2**j", "3 * 2**(j+1)"),
         (strip_pool, "signs ^ target", "signs | target"),
         (strip_pool, "1 - z", "1 + z"),
@@ -291,5 +352,7 @@ if __name__ == "__main__":
     refinements()
     print("5. Fixed strip and auxiliary signs")
     strip_pool()
+    oriented_products()
+    sign_budget()
     mutations()
     print("PASS (finite certificates only)")

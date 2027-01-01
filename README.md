@@ -2,9 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775453.svg)](https://doi.org/10.5281/zenodo.25775453)
 
-Preprint v3.0.0, December 31, 2026.
+Preprint v4.0.0, January 1, 2027.
 
-[Version DOI for v3.0.0](https://doi.org/10.5281/zenodo.25820005)
+Independent review of v4.0.0 is pending.
+
+[Previous version DOI for v3.0.0](https://doi.org/10.5281/zenodo.25820005)
 
 [Previous version DOI for v2.0.0](https://doi.org/10.5281/zenodo.25792454)
 
@@ -28,16 +30,30 @@ The nonsquare condition need not persist over a field containing t.
 | B | Independent single-prime bound of order L2/L3 in the same range. |
 | C | Canonical CM orbit, midpoint and exact lattice discriminant. |
 | Fixed-strip corollary | At least exp(c L2/L3) primes if finite-order Hecke L-functions over T, including zeta, have no zeros in Re z > theta for some fixed 1/2 <= theta < 1. |
-| Preprint-dependent consequence | The same improvement follows at theta = 31/32 from [Cureton and Thorner, v2, October 14, 2026, p. 3, Theorem 1.1 and Corollary 1.2](https://hexagonmath.org/pdf/2610.00200v2#page=3). We have not independently replayed their proof. |
+| Strip at 31/32 | Depends on [Cureton and Thorner, v2, October 14, 2026, p. 3, Theorem 1.1 and Corollary 1.2](https://hexagonmath.org/pdf/2610.00200v2#page=3). |
+| Strip at 1/2 | Depends separately on [OpenAI, The arithmetic tensor curve II, December 30, 2026, p. 2, Theorem 1.2, (1.1), proof p. 282](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf#page=2). Only the finite-order case over T is needed. |
 
-Theorems A, B and C are independent of that report. The smooth
-degree-one estimate has error O_T(X^theta L) against main term X/D,
-where L = 1 + log Nf and D = h_m 2^j for j simultaneous signs.
-At 31/32, D(L + V) = o(X^(1/32)) suffices for the auxiliary pool
-at X = s^A, A >= 128, s = kappa V/log V and V = L2. Exclusions
-use separate tests. A positive prescription at an exclusion prime
-needs a negative witness from the fixed factor or one exempt draw.
-The base ray and moving-prime conditions stay fixed.
+Theorems A, B and C are independent of both preprints. Neither
+preprint proof has been independently verified here.
+
+## Auxiliary signs in v4
+
+For j simultaneous signs write D = h_m 2^j and L = 1 + log Nf.
+The smooth degree-one estimate has error O_T(X^theta L) against
+main term X/D. At X = s^A with A(1-theta) > 1, s = V/(100 A log V)
+and V = L2, the single condition D(L + s) = o(X^(1-theta)) suffices.
+Distinct oriented product ideals of norm at most M have angles
+separated by at least a constant times 1/M. This removes the
+separate restriction from counting products in short intervals.
+
+At theta = 1/2 and A = 128, D <= X^(1/5) with D(L + V) = o(sqrt X)
+already fit v3. For L = O(s), v4 permits D = o(s^63), with limiting
+exponent 63/128 in X. This increases the sign budget at fixed scale.
+The order of the composite count is unchanged.
+
+Exclusions use separate tests. A positive prescription at an
+exclusion prime needs a negative witness from the fixed factor
+or one exempt draw. The base ray and moving-prime conditions stay fixed.
 
 The direct argument for J in k with both values below 27/4 and
 v_w(J) < 5 avoids concentration. The general argument proves
@@ -75,13 +91,14 @@ The five certificate groups report the following results.
   625 field pairs, 6 sextic samples and 3 additional exponent margins.
 - 1,023 indicator tests in a cyclic ray model of order three with up to
   four signs and one extra test, 4,096 overlap patterns with 1,695
-  exemptions, and exact exponent checks at A = 128.
+  exemptions, 351 pairs of oriented products at three unit translates
+  each, and checks of the old and new exponent budgets.
 
 Additional checks cover 240 permutation pairs, eight residue fields,
 nine pole orders and 588 depth comparisons (1 <= e <= 12, 2 <= d <= 50).
 
-All 41/41 negative mutations were rejected. Thirteen regression tests change
-expected results. Twenty-eight change computations, including numerical inputs.
+All 53/53 negative mutations were rejected. Sixteen regression tests change
+expected results. Thirty-seven change computations, including numerical inputs.
 
 ## Reproduce
 

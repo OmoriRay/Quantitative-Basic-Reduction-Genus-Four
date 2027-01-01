@@ -32,7 +32,7 @@
 \setcounter{tocdepth}{1}
 \title[Quantitative basic reduction in genus four]{Quantitative Basic Reduction for the Genus-Four Family $y^5 = x(x-1)(x-t)$}
 \author{omoriray}
-\date{December 31, 2026 (v3.0.0)}
+\date{January 1, 2027 (v4.0.0)}
 \subjclass[2020]{Primary 11G10, 11G18. Secondary 11M41, 11N36, 14H40}
 \keywords{Basic reduction, cyclic covers, CM cycles, quaternion orders, Hecke characters}
 \begin{document}
@@ -50,8 +50,10 @@ For rational moduli these primes satisfy $p\equiv\pm1\bmod5$.
 We prove a linear $5$-adic depth estimate. A fixed zero-free strip
 for finite order Hecke characters of the auxiliary octic field
 improves the bound to $\exp(c\log_2 x/\log_3 x)$ and allows a
-growing list of auxiliary signs. The specialization at $31/32$
-relies on the Cureton--Thorner report.
+growing list of auxiliary signs. Spacing oriented products removes
+a second size restriction on this list. The specializations at
+$31/32$ and $1/2$ depend separately on preprints of Cureton--Thorner
+and OpenAI.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -1862,8 +1864,20 @@ Their theorem concerns Dedekind zeta functions of all number fields.
 Their corollary gives $\mathcal H_T(31/32)$ directly, including
 the nonprincipal factors at one. We have not independently replayed
 the reported formal proof. This consequence depends on that preprint.
-Theorems~\ref{extension}--\ref{common} use neither this input nor
-the strip hypothesis.
+
+\noindent\textbf{Consequence of the Hecke zeros preprint.}
+OpenAI \cite[p.~2, Theorem 1.2, (1.1)]{II} reports a divisor
+formula for the completed function of every continuous unitary
+idele class character over any number field. For a finite order
+character over $T$ the restriction to the connected positive
+diagonal is trivial, so the norm twist parameter is zero.
+The reported zeros lie on
+$\Re z=1/2$, with poles at zero and one only in the principal
+case. The conductor and gamma factors are regular and nonzero
+in $\Re z>1/2$. Taking this preprint as input therefore gives
+$\mathcal H_T(1/2)$, including the principal case. We have not
+independently verified its proof. Theorems~\ref{extension}--\ref{common}
+use neither preprint nor any strip hypothesis.
 
 \subsection{One logarithm in the auxiliary prime estimate}
 Keep the ray $\fr m$ of Section~\ref{wild} fixed. Locally write
@@ -1924,10 +1938,56 @@ total is $O_T(\sqrt X)$ by Chebyshev. This fits even at $\theta=1/2$.
 Summing with absolute coefficient mass one proves the formula.
 \end{proof}
 
+\subsection{Spacing oriented products}\label{orientedspacing}
+Write $L_0=k(5^{1/4})$ for the quartic field, reserving $L$
+here for the logarithmic bound. Use $v$ for the angle of
+Section~\ref{geometry} and $*$ for conjugation over $k$.
+
+\begin{lemma}\label{primitivegap}
+Consider products $z$ of the integral generators $B_{j'}(b_i)$
+of \eqref{angles} or their conjugates, on either one fixed side.
+Require distinct underlying rational primes within each product.
+For two such products with different ideals,
+\[
+ \|v(z)-v(y)\|\gg |N_{L_0/\Q}(zy)|^{-1/2}.
+\]
+Consequently an interval of length $b'$ contains angles from at
+most $O(1+b'M)$ distinct such ideals of norm at most $M$.
+\end{lemma}
+\begin{proof}
+Each factor generates one degree-one prime over a split prime of
+$k$ by the ideal norm and the exclusions in Section~\ref{cycles}.
+On the second side the base prime is conjugated by $\tau$.
+At every split pair the two valuations of a product are
+$(0,0),(1,0)$ or $(0,1)$. Their difference determines the pair.
+Thus no unit multiple of $z/y$ lies in $k$ for different ideals,
+even with shared factors. A $k$-multiple shifts both valuations
+equally and a unit changes neither.
+
+Put $h_0=5^{1/4}$ and choose $n$ so that
+$w'=zy^*\eta^{2n}=a'+h_0 d'$ has unreduced angle $t'$ in
+$[-1/2,1/2]$. Indeed conjugation negates the angle and $\eta^2$
+adds one, so $|t'|=\|v(z)-v(y)\|$. Here $a',d'\in O$ and
+$d'\ne0$ by the preceding observation applied to
+$w'/(yy^*)$. The two real images of
+$w'$ have like signs by total positivity of the relative norms.
+Their absolute ratio is $\exp(4t'\log\eta)$. Taking their
+difference and using $|t'|\le1/2$ gives
+\[
+ |d'|\ll |t'|\,|w'(w')^*|^{1/2},\qquad
+ |(d')^\tau|\le |(w'(w')^*)^\tau|^{1/2}/h_0 ,
+\]
+the latter by the imaginary part at the complex place.
+Multiplication and $|N_{k/\Q}d'|\ge1$ give the claim.
+For the interval choose one representative per ideal and pack
+with separation $\gg1/M$. Without the orientation restriction,
+integer multiples give different ideals with identical angles.
+\end{proof}
+
 \subsection{Simultaneous signs and exclusion}
 In this section $A$ denotes a fixed exponent. Take
 \[
- A\ge128,\quad A(1-\theta)>1,\quad
+ A(1-\theta)>1,\quad
  s=\kappa V/\log V,\qquad X=s^A,\qquad
  \kappa=1/(100A).
 \]
@@ -1937,13 +1997,12 @@ corollary together with the following variant. The principal
 auxiliary pool may carry a varying sign list $\mathcal P$ as above,
 omitting $(r_0)$, provided
 \begin{equation}\label{poolcost}
- D(L+V)=o(X^{1-\theta}),\qquad
- \limsup_{x\to\infty}\frac{\log D}{\log X}
- +\frac1A+1024\cdot10^{-5}\log 5<\frac14 .
+ D(L+s)=o(X^{1-\theta}).
 \end{equation}
+Put $c_2=10^{-6}$ and $\delta_0=10^{-7}$.
 More precisely, fix any exclusion set $\mathcal E$ of at most
 $e^{\delta_0 s}$ primes $v\nmid10$ with $Nv\le e^s$, including the
-enlarged fixed $S$ away from $2,5$, where $\delta_0=10^{-7}$.
+enlarged fixed $S$ away from $2,5$.
 For all sufficiently large $x$ one can choose a common $a$ giving
 $\gg_{J,S}e^{-s/8}Y/V$ distinct moving ideals, each forcing an
 output counted by $B_J(x,S)$ over some $v\notin\mathcal E$.
@@ -1951,14 +2010,10 @@ The sets $\mathcal P,\mathcal E$ are fixed before sampling and
 may overlap. All random factors of $a$ obey the prescribed signs
 with at most one exception specified below. The list imposes
 no conditions on $r_0$ or the moving prime.
-For $\theta=31/32$ the sole size condition is
-$D(L+V)=o(X^{1/32})$, since then the limsup is at most $1/32$.
-For instance $A=128$, $j=\lfloor(\log s)/\log 2\rfloor$ and
-$Nv\le s$ on the list give
-$D\ll_{\fr m}s$ and $L\ll_{\fr m}1+(\log s)^2$.
+In particular $D(L+V)=o(X^{1-\theta})$ suffices.
 
 \begin{proof}[Proof of the corollary and variant]
-Let $c_2=10^{-6}$ and $h=\lceil c_2s\rceil$.
+Let $h=\lceil c_2s\rceil$.
 Draw independently $h$ times in the principal ray with the prescribed
 signs, proportionally to the weights of Lemma~\ref{smoothstrip}.
 Keep the original fixed exclusions, which fall below $X$ eventually.
@@ -1987,35 +2042,44 @@ among the others is at most $(h+1)(2/3)^{h-1}=o(1)$.
 This proves the first requirement of \eqref{neighbors} with high
 probability, including $r_0$. Even across two runs, repeated
 rational primes cost $O_T(h^2D\log X/X)=o(1)$ by bounded lifting
-and \eqref{poolcost}. Thus $a$ is squarefree, and $2X<Y$ keeps
-$q$ distinct. We impose $(r_0/(q))=-1$ by the original fixed
-moving ray and character in the first supply.
+and \eqref{poolcost}, since $1/A<1-\theta\le\theta$ gives
+$s X^{-\theta}\log X=o(1)$.
+Thus $a$ is squarefree, and $2X<Y$ keeps $q$ distinct.
+For the second requirement of \eqref{neighbors} we impose
+$(r_0/(q))=-1$ by the original fixed moving ray and character
+in the first supply. This costs a fixed factor, independent of
+the number of draws and signs.
 
-For clarity, redo the probabilistic part of \eqref{sep} on two
-runs with tolerance $4\xi$. There are at most $10^{-5}s$ random
-indices together for large $s$. When both group products are below
-$D_*=e^{s/1024}$, the deterministic lower bound is
-$\gg D_*^{-8}>4\xi$ on distinct primes for large $s$. Otherwise the chosen prefix has
-length $\ell\le s/(1024 A\log s)+1$ and product norm at least
-$2^{-\ell}D_*$. Conditional on the
-remaining draws, for each product ideal the at most $4^\ell\ell!$
-ordered lifts each cost at most $(C D\log X)^\ell$ divided by
-the product norm. Thus the interval count of Section~\ref{amp}
-on $O(s)$ dyadic ranges bounds failure on the distinctness event
-for one vector on one side by
+For \eqref{sep} take two runs with tolerance $4\xi$, hence at
+most $10^{-5}s$ random indices together for large $s$. For each
+nonzero vector group the indices by absolute coefficient $2$ or
+$4$ and put
 \[
- O_T\left(s\,\ell!(C D\log X)^\ell
-       (\xi+2^{\ell/4}e^{-s/4096})\right).
+ \ell=\left\lceil\frac{s}{1024\log X}\right\rceil,\qquad
+ M=(2X)^\ell=\exp((1/1024+o(1))s).
 \]
-The cost includes $D^\ell$. With
-$\alpha=\limsup_{x\to\infty}(\log D/\log X)$, we have
+If both groups have fewer than $\ell$ terms, the deterministic
+bound of Section~\ref{amp} on distinct primes is
+$\gg M^{-8}>4\xi$. Otherwise choose the first $\ell$ indices
+of the first qualifying group before sampling. Condition on the
+remaining draws, without conditioning the law on distinctness.
+Form the prefix product with exponent one, conjugating for
+negative coefficients. Failure on one side puts its angle in
+at most four intervals of length $O(\xi)$ by taking the preimage
+under multiplication by $2$ or $4$. Since $\xi M=o(1)$,
+Lemma~\ref{primitivegap} leaves $O(1)$ product ideals on the
+distinctness event. Each ideal recovers the unordered rational
+primes, hence allows at most $4^\ell\ell!$ ordered lifts by the
+fixed side and prescribed conjugations. Thus the probability of
+failure together with distinctness is at most
 \[
- \log\big(\ell!(C D\log X)^\ell 2^{\ell/4}\big)
- \le (\alpha+1/A+o(1))s/1024
+ \ll_T \ell!(C D\log X/X)^\ell
+ \le \exp((-\theta/1024+o(1))s),
 \]
-by $\log(\ell!)\le\ell\log s$. The second inequality in
-\eqref{poolcost} absorbs both sides and all $5^{10^{-5}s}$
-vectors. The shifts in \eqref{shift} depend only on the targets
+since $\ell!\le s^\ell$, $sD\le X^{1-\theta}$ eventually and
+$\log\log X=o(\log X)$. Both sides and all $5^{10^{-5}s}$ vectors
+cost $o(1)$ in total since $10^{-5}\log5<\theta/1024$.
+The shifts in \eqref{shift} depend only on the targets
 and $r_0$. Taking a fixed number of runs exceeding the number
 of shifts gives a successful run by the same subtraction argument.
 
@@ -2045,19 +2109,39 @@ lattices per base prime, the total capacity is
 since $\delta_0/2+10^{-5}\log 2+1/8<1/2$, $s=o(V)$ and
 $\log V=o(s)$. This contradiction proves the assertion. For the
 corollary use the empty list and, for example,
-$A=\max(128,2/(1-\theta))$, giving $c_\theta=\delta_0\kappa/2$.
+$A=2/(1-\theta)$, giving $c_\theta=\delta_0\kappa/2$.
 \end{proof}
 
-\noindent\textbf{Limits of the argument.}
+\subsection{Size of the gain and limits}
 For the pool alone the error divided by the main term is bounded
 by $O_T(DL/X^{1-\theta})$. One extra test up to $e^s$ replaces
-$L$ by at most $L+4s$ and doubles $D$. Thus $D(L+s)=o(X^{1-\theta})$
-also suffices in the first condition of \eqref{poolcost}.
-We stated the simpler budget using $V$.
-At the reported strip the condition with $V$ is equivalent to
+$L$ by at most $L+4s$ and doubles $D$. Thus \eqref{poolcost}
+uses the full range in which this uniform relative error bound
+vanishes. Equivalently,
 \[
- (\log X)/32-j\log 2-\log(h_{\fr m}(L+V))\to+\infty .
+ (1-\theta)\log X-j\log 2-\log(h_{\fr m}(L+s))\to+\infty .
 \]
+At $\theta=31/32$ this permits $D\asymp s$ for $A=128$ and
+$L=O(s)$. At $\theta=1/2$ with the same $A$, compare the
+argument of \href{https://doi.org/10.5281/zenodo.25820005}{version 3}
+using the unrestricted $M^{3/4}$ boundary term of
+Section~\ref{amp}. With its two-run cap $10^{-5}s$ it also required
+\[
+ \limsup\frac{\log D}{\log X}
+ <\frac14-\frac1{128}-1024\cdot10^{-5}\log5.
+\]
+Thus $D\le X^{1/5}$ with $D(L+V)=o(\sqrt X)$ already worked.
+Even reducing the cap cannot reach exponent $1/4$ in that
+inequality. Now for $L=O(s)$ we allow $D=o(s^{63})$, reaching
+limiting exponent $63/128$. For example take
+$j=\lfloor(63\log s-2\log\log s)/\log2\rfloor$ primes of norm
+at most $s$, available by the prime ideal theorem. Then
+$L=O_{\fr m}((\log s)^2)$ and even $D(L+V)=o(\sqrt X)$.
+Replacing $2\log\log s$ by $\log\log s$ still satisfies
+\eqref{poolcost} but fails the condition with $V$, since
+$V\asymp s\log s$. This gain concerns simultaneous signs at a
+fixed auxiliary scale. The order of the composite count is unchanged.
+
 Even with no signs the stated relative error bound for one extra
 test tends to zero uniformly by this calculation only if
 $A(1-\theta)>1$. For fixed $A$, the $h$ factors of norm at least
@@ -2116,9 +2200,11 @@ For Section~\ref{strip} a model ray group of order three with up to
 four sign coordinates gives 1023 indicator tests, each including
 one further negative test. Of 4096 four-coordinate overlap patterns,
 1695 require an exemption in the stated rule. We check the exponent
-margins at $A=128$ by rational bounds.
-Isolated reruns reject all 41 mutations, comprising 13 regression
-tests changing expected results and 28 changing computations
+margins at $A=128$ by rational bounds. We test the spacing
+argument on 351 pairs of oriented products at three unit translates
+each, and compare the prefix, repetition and logarithmic costs.
+Isolated reruns reject all 53 mutations, comprising 16 regression
+tests changing expected results and 37 changing computations
 (including numerical inputs).
 These finite tests do not establish uniform estimates.
 
@@ -2150,6 +2236,10 @@ Infinitely many primes of basic reduction for some abelian fourfolds,
 arXiv:2511.05322v1 (2025), for comparison only.
 \bibitem{Lipman} J. Lipman, Desingularization of two-dimensional
 schemes, \emph{Ann. of Math.} 107 (1978), 151--207.
+\bibitem{II} OpenAI, Harmonic forms and Hilbert--P\'olya operators
+for Hecke $L$-functions, \emph{The arithmetic tensor curve}, II,
+preprint (December 30, 2026), Theorem 1.2, p.~2, proof p.~282.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf}{Archived source}.
 \bibitem{Pazuki} F. Pazuki, Theta height and Faltings height,
 \emph{Bull. Soc. Math. France} 140 (2012), 19--49.
 \bibitem{Hecke} J. Tate, Fourier analysis in number fields and
